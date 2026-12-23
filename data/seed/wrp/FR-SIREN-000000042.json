@@ -1,0 +1,96 @@
+{
+  "identifier": "FR-SIREN-000000042",
+  "legalName": "F\u00e9d\u00e9ration Passerelle EUDI SAS",
+  "tradeName": "Passerelle EUDI France",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000042"
+    },
+    {
+      "type": "VAT",
+      "value": "FR000000042"
+    },
+    {
+      "type": "EORI",
+      "value": "FR000000042"
+    }
+  ],
+  "country": "FR",
+  "url": "https://passerelle-eudi.example",
+  "isPSB": false,
+  "legalRepresentative": {
+    "name": "Marc Lemoine",
+    "email": "m.lemoine@passerelle-eudi.example",
+    "phone": "+33 1 99 00 70 10",
+    "role": "Pr\u00e9sident"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "6 Rue de l'Exemple",
+    "postalCode": "75009",
+    "locality": "Paris",
+    "stateOrProvince": "\u00cele-de-France",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@passerelle-eudi.example",
+    "phone": "+33 1 99 00 70 00",
+    "uri": "https://passerelle-eudi.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000042",
+  "isIntermediary": true,
+  "services": [
+    {
+      "serviceIdentifier": "srv-passerelle-hub",
+      "serviceTradeName": "Passerelle Hub Interm\u00e9diaire EUDI",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "Service d'agr\u00e9gation et de routage technique pour relying parties d\u00e9l\u00e9gataires"
+        },
+        {
+          "lang": "en",
+          "value": "Aggregation and technical routing service for relying party delegators"
+        }
+      ],
+      "supportURI": "https://support.passerelle-eudi.example",
+      "contact": {
+        "email": "support@passerelle-eudi.example"
+      },
+      "entitlements": [
+        "Service_Provider"
+      ],
+      "dnsNames": [
+        "gateway.passerelle-eudi.example"
+      ],
+      "servedWRPServices": [
+        "srv-acme-onboarding"
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-02b8a7ca82acc56d87f18e9dafead633",
+      "type": "WRPAC",
+      "serviceId": "srv-passerelle-hub",
+      "serialHex": "02b8a7ca82acc56d87f18e9dafead633",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    }
+  ],
+  "version": 7,
+  "status": "REGISTERED",
+  "registeredAt": "2026-09-10T11:00:00Z",
+  "updatedAt": "2026-10-15T02:46:15.920156Z"
+}

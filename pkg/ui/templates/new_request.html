@@ -1,0 +1,953 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "newreq.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a href="/declarant?lang={{.Lang}}">{{T .Lang "newreq.breadcrumb.portal"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "newreq.breadcrumb.current"}}</li>
+    </ol>
+  </nav>
+
+  <div class="mb-4">
+    <h1 style="font-size:26px; margin:0 0 8px;">
+      {{T .Lang "newreq.title"}}
+    </h1>
+    <p class="lead text-muted mb-0">
+      {{T .Lang "newreq.lead"}}
+    </p>
+  </div>
+
+  {{if .FormError}}
+  <div class="mb-4" role="alert">
+    {{template "alert" (dict "Type" "error" "Title" (T .Lang "newreq.refused_title") "Message" .FormError)}}
+  </div>
+  {{end}}
+
+  {{if .NothingChanged}}
+  <div class="mb-4">
+    {{template "alert" (dict "Type" "info" "Title" (T .Lang "newreq.nothing_changed_title") "Message" (T .Lang "newreq.nothing_changed"))}}
+  </div>
+  {{end}}
+
+  {{if .CatalogError}}
+  <div class="mb-4">
+    {{template "alert" (dict "Type" "error" "Title" (T .Lang "newreq.catalog_error_title") "Message" .CatalogError)}}
+  </div>
+  {{end}}
+
+  <!-- Stepper -->
+  {{if .AllowShortcut}}
+  <div class="card p-3 mb-4" style="background:#F0FDF4; border-left:4px solid #16A34A; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span style="font-size:18px;">🏢</span>
+          <h3 style="font-size:16px; margin:0; color:#166534; font-weight:700;">
+            {{T .Lang "newreq.shortcut.title" .ExistingWRP.LegalName}}
+          </h3>
+        </div>
+        <p class="text-sm mb-1" style="color:#1E293B;">
+          {{T .Lang "newreq.shortcut.identity" .ExistingWRP.Identifier .ExistingWRPValidatedDate .ExistingWRP.Version}}
+        </p>
+        <p class="text-xs mb-0" style="color:#15803D;">
+          ✅ {{T .Lang "newreq.shortcut.simplified"}}
+        </p>
+      </div>
+      {{template "badge" (dict "Lang" .Lang "Variant" "success" "Label" (T .Lang "newreq.shortcut.badge"))}}
+    </div>
+  </div>
+  {{else if .ExistingWRP}}
+  <div class="card p-3 mb-4" style="background:#FFFBEB; border-left:4px solid #F59E0B; border-radius:8px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-size:20px;">⚠️</span>
+      <div>
+        <h3 style="font-size:16px; margin:0; color:#B45309; font-weight:700;">
+          {{T .Lang "newreq.blocked.title" .ExistingWRP.LegalName}}
+        </h3>
+        <p class="text-sm mb-0" style="color:#78350F;">
+          {{.ShortcutBlockedReason}}
+        </p>
+      </div>
+    </div>
+  </div>
+  {{end}}
+
+  <!-- Stepper -->
+  <div class="mb-4" id="stepper">
+    {{if .AllowShortcut}}
+      {{template "steps" (dict "Lang" .Lang "CurrentStep" 1 "TotalSteps" 2 "CurrentTitle" (T .Lang "newreq.js.step_service") "NextTitle" (T .Lang "newreq.js.step_summary_confirm"))}}
+    {{else}}
+      {{template "steps" (dict "Lang" .Lang "CurrentStep" 1 "TotalSteps" 5 "CurrentTitle" (T .Lang "newreq.js.step_identity") "NextTitle" (T .Lang "newreq.stepper.rep_short"))}}
+    {{end}}
+  </div>
+
+  <noscript>{{template "alert" (dict "Type" "warning" "Class" "mb-3" "Message" (T .Lang "newreq.noscript"))}}</noscript>
+
+  <form method="POST" action="/declarant/new-request" enctype="multipart/form-data" id="wizard-form" class="card p-4" data-existing-wrp="{{if .ExistingWRP}}true{{else}}false{{end}}">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    {{if .AllowShortcut}}
+    <input type="hidden" name="from_wrp" value="{{.ExistingWRP.Identifier}}">
+    <input type="hidden" name="wrp_identifier" value="{{.ExistingWRP.Identifier}}">
+    {{if .ExistingService}}
+    <input type="hidden" name="service_id" value="{{.ExistingService.ServiceIdentifier}}">
+    {{if gt (len .ExistingService.IntendedUses) 0}}
+    <input type="hidden" name="intended_use_id" value="{{(index .ExistingService.IntendedUses 0).IntendedUseID}}">
+    {{end}}
+    {{end}}
+    <div style="display:none !important;" aria-hidden="true">
+      <input type="hidden" name="legal_name" id="inp-legal-name" value="{{.ExistingWRP.LegalName}}">
+      <input type="hidden" name="trade_name" id="inp-trade-name" value="{{.ExistingWRP.TradeName}}">
+      <input type="hidden" name="country" id="inp-country" value="{{.ExistingWRP.Country}}">
+      <input type="hidden" name="id_type" id="inp-id-type" value="{{if gt (len .ExistingWRP.Identifiers) 0}}{{(index .ExistingWRP.Identifiers 0).Type}}{{else}}SIREN{{end}}">
+      <input type="hidden" name="id_value" id="inp-id-value" value="{{if gt (len .ExistingWRP.Identifiers) 0}}{{(index .ExistingWRP.Identifiers 0).Value}}{{end}}">
+      <input type="hidden" name="url" id="inp-url" value="{{.ExistingWRP.URL}}">
+      <input type="hidden" name="is_psb" value="{{if .ExistingWRP.IsPSB}}true{{else}}false{{end}}">
+      <input type="hidden" name="rep_name" id="inp-rep-name" value="{{if .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Name}}{{end}}">
+      <input type="hidden" name="rep_role" id="inp-rep-role" value="{{if .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Role}}{{end}}">
+      <input type="hidden" name="rep_email" id="inp-rep-email" value="{{if .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Email}}{{end}}">
+      <input type="hidden" name="rep_phone" id="inp-rep-phone" value="{{if .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Phone}}{{end}}">
+      <input type="hidden" name="dpa_name" id="inp-dpa-name" value="{{.ExistingWRP.SupervisoryAuthority.Name}}">
+      <input type="hidden" name="dpa_country" id="inp-dpa-country" value="{{.ExistingWRP.SupervisoryAuthority.Country}}">
+      <input type="hidden" name="dpa_uri" id="inp-dpa-uri" value="{{.ExistingWRP.SupervisoryAuthority.URI}}">
+      <input type="hidden" name="dpa_email" id="inp-dpa-email" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Contact}}{{.ExistingWRP.SupervisoryAuthority.Contact.Email}}{{end}}">
+      <input type="hidden" name="dpa_phone" id="inp-dpa-phone" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Contact}}{{.ExistingWRP.SupervisoryAuthority.Contact.Phone}}{{end}}">
+    </div>
+    {{else}}
+    
+    <!-- Step 1: Organisation identity -->
+    <div class="step-pane" id="step-pane-1">
+      <h2 style="font-size:18px; margin:0 0 4px;">
+        {{T .Lang "newreq.identity.heading"}}
+      </h2>
+      <p class="text-sm text-muted mb-3">
+        {{T .Lang "newreq.identity.intro"}}
+      </p>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-legal-name">
+              {{T .Lang "newreq.identity.legal_name"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="text" name="legal_name" id="inp-legal-name" required value="{{if .ExistingWRP}}{{.ExistingWRP.LegalName}}{{end}}" placeholder="{{T .Lang "newreq.identity.legal_name_placeholder"}}">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-trade-name">
+              {{T .Lang "newreq.identity.trade_name"}}
+            </label>
+            <input class="input" type="text" name="trade_name" id="inp-trade-name" value="{{if .ExistingWRP}}{{.ExistingWRP.TradeName}}{{end}}" placeholder="{{T .Lang "newreq.identity.trade_name_placeholder"}}">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-4">
+          <div class="select-group">
+            <label class="label" for="inp-country">
+              {{T .Lang "newreq.identity.country"}} <span style="color:#ef4444;">*</span>
+            </label>
+            {{$deployed := deployment.CountryCode}}
+            <select class="select" name="country" id="inp-country" required data-deployment-country="{{$deployed}}" data-deployment-dpa-name="{{deployment.SupervisoryAuthorityName}}" data-deployment-dpa-uri="{{deployment.SupervisoryAuthorityURI}}">
+              {{if not (or (eq $deployed "FR") (eq $deployed "DE") (eq $deployed "BE") (eq $deployed "ES") (eq $deployed "IT") (eq $deployed "LU") (eq $deployed "NL") (eq $deployed "EL"))}}{{if $deployed}}<option value="{{$deployed}}" {{if not .ExistingWRP}}selected{{end}}>{{country .Lang $deployed}} ({{$deployed}})</option>{{end}}{{end}}
+              <option value="FR" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "FR"}}selected{{end}}{{else if eq $deployed "FR"}}selected{{end}}>{{country .Lang "FR"}} (FR)</option>
+              <option value="DE" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "DE"}}selected{{end}}{{else if eq $deployed "DE"}}selected{{end}}>{{country .Lang "DE"}} (DE)</option>
+              <option value="BE" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "BE"}}selected{{end}}{{else if eq $deployed "BE"}}selected{{end}}>{{country .Lang "BE"}} (BE)</option>
+              <option value="ES" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "ES"}}selected{{end}}{{else if eq $deployed "ES"}}selected{{end}}>{{country .Lang "ES"}} (ES)</option>
+              <option value="IT" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "IT"}}selected{{end}}{{else if eq $deployed "IT"}}selected{{end}}>{{country .Lang "IT"}} (IT)</option>
+              <option value="LU" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "LU"}}selected{{end}}{{else if eq $deployed "LU"}}selected{{end}}>{{country .Lang "LU"}} (LU)</option>
+              <option value="NL" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "NL"}}selected{{end}}{{else if eq $deployed "NL"}}selected{{end}}>{{country .Lang "NL"}} (NL)</option>
+              <option value="EL" {{if .ExistingWRP}}{{if eq .ExistingWRP.Country "EL"}}selected{{end}}{{else if eq $deployed "EL"}}selected{{end}}>{{country .Lang "EL"}} (EL)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="select-group">
+            <label class="label" for="inp-id-type">
+              {{T .Lang "newreq.identity.id_type"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <select class="select" name="id_type" id="inp-id-type" required>
+              <option value="" {{if not .ExistingWRP}}selected{{end}} disabled>{{T .Lang "newreq.identity.id_type_choose"}}</option>
+              {{range identifierTypes}}<option value="{{.Code}}" {{if and $.ExistingWRP (gt (len $.ExistingWRP.Identifiers) 0) (eq (index $.ExistingWRP.Identifiers 0).Type .Code)}}selected{{end}}>{{T $.Lang .LabelKey}}</option>
+              {{end}}
+            </select>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="input-group">
+            <label class="label" for="inp-id-value">
+              {{T .Lang "newreq.identity.id_value"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="text" name="id_value" id="inp-id-value" required value="{{if and .ExistingWRP (gt (len .ExistingWRP.Identifiers) 0)}}{{(index .ExistingWRP.Identifiers 0).Value}}{{end}}" placeholder="{{T .Lang "newreq.identity.id_value_placeholder"}}">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-8">
+          <div class="input-group">
+            <label class="label" for="inp-url">
+              {{T .Lang "newreq.identity.url"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="url" name="url" id="inp-url" required value="{{if .ExistingWRP}}{{.ExistingWRP.URL}}{{end}}" placeholder="https://www.example.com">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div style="margin-top:28px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" name="is_psb" id="chk-is-psb" {{if and .ExistingWRP .ExistingWRP.IsPSB}}checked{{end}}>
+              <span class="text-sm">{{T .Lang "newreq.identity.is_psb"}}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official contact details (Annex I §7) -->
+      <div class="card p-3 mb-3" style="background:#f8fafc;">
+        <h3 style="font-size:15px; margin:0 0 4px;">
+          {{T .Lang "newreq.identity.contact_heading"}} <span style="color:#ef4444;">*</span>
+        </h3>
+        <p class="text-xs text-muted mb-2">
+          {{T .Lang "newreq.identity.contact_help"}}
+        </p>
+        <div class="grid-row grid-row--gutters">
+          <div class="col-12 col-md-4">
+            <div class="input-group">
+              <label class="label" for="inp-contact-email">
+                {{T .Lang "newreq.identity.contact_email"}} <span style="color:#ef4444;">*</span>
+              </label>
+              <input class="input" type="email" name="contact_email" id="inp-contact-email" value="{{if and .ExistingWRP .ExistingWRP.Contact}}{{.ExistingWRP.Contact.Email}}{{end}}" placeholder="contact@example.com">
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="input-group">
+              <label class="label" for="inp-contact-phone">{{T .Lang "newreq.field.phone"}}</label>
+              <input class="input" type="tel" name="contact_phone" id="inp-contact-phone" value="{{if and .ExistingWRP .ExistingWRP.Contact}}{{.ExistingWRP.Contact.Phone}}{{end}}" placeholder="+00 0 00 00 00 00">
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="input-group">
+              <label class="label" for="inp-contact-uri">{{T .Lang "newreq.identity.contact_uri"}}</label>
+              <input class="input" type="url" name="contact_uri" id="inp-contact-uri" value="{{if and .ExistingWRP .ExistingWRP.Contact}}{{.ExistingWRP.Contact.URI}}{{end}}" placeholder="https://www.example.com/support">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <button type="button" class="btn" style="padding:10px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="2">
+          {{T .Lang "newreq.identity.next"}}
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Legal representative & mandate -->
+    <div class="step-pane" id="step-pane-2" style="display: none;">
+      <h2 style="font-size:18px; margin:0 0 4px;">
+        {{T .Lang "newreq.rep.heading"}}
+      </h2>
+      <p class="text-sm text-muted mb-3">
+        {{T .Lang "newreq.rep.intro"}}
+      </p>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-rep-name">
+              {{T .Lang "newreq.rep.name"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="text" name="rep_name" id="inp-rep-name" required value="{{if and .ExistingWRP .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Name}}{{end}}" placeholder="{{T .Lang "newreq.rep.name_placeholder"}}">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-rep-role">
+              {{T .Lang "newreq.rep.role"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="text" name="rep_role" id="inp-rep-role" required value="{{if and .ExistingWRP .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Role}}{{end}}" placeholder="{{T .Lang "newreq.rep.role_placeholder"}}">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-rep-email">
+              {{T .Lang "newreq.rep.email"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="email" name="rep_email" id="inp-rep-email" required value="{{if and .ExistingWRP .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Email}}{{end}}" placeholder="jane.doe@example.com">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-rep-phone">{{T .Lang "newreq.field.phone"}}</label>
+            <input class="input" type="tel" name="rep_phone" id="inp-rep-phone" value="{{if and .ExistingWRP .ExistingWRP.LegalRepresentative}}{{.ExistingWRP.LegalRepresentative.Phone}}{{end}}" placeholder="+00 0 00 00 00 00">
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3 mb-3" style="background:#f8fafc;">
+        <h3 style="font-size:15px; margin:0 0 4px;">
+          {{T .Lang "newreq.rep.mandate_heading"}} <span style="color:#ef4444;">*</span>
+        </h3>
+        <div class="input-group mb-2">
+          <label class="label" for="inp-mandate-ref">{{T .Lang "newreq.rep.mandate_ref"}}</label>
+          <input class="input" type="text" name="mandate_ref" id="inp-mandate-ref" {{if not .ExistingWRP}}required{{end}} placeholder="{{T .Lang "newreq.rep.mandate_ref_placeholder"}}">
+        </div>
+        <div class="upload-group">
+          <label class="label" for="inp-mandate-file">
+            {{T .Lang "newreq.rep.mandate_file"}}
+            <span class="text-xs text-muted" style="display:block; font-weight:normal;">{{T .Lang "newreq.rep.mandate_file_help"}}{{if .ExistingWRP}} {{T .Lang "newreq.rep.mandate_file_optional"}}{{end}}</span>
+          </label>
+          <input class="input" type="file" name="mandate_file" id="inp-mandate-file" accept=".pdf,image/png,image/jpeg">
+        </div>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-6">
+          <button type="button" class="btn" style="padding:10px 20px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="1">
+            {{T .Lang "newreq.nav.previous"}}
+          </button>
+        </div>
+        <div class="col-6 text-right">
+          <button type="button" class="btn" style="padding:10px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="3">
+            {{T .Lang "newreq.rep.next"}}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: DPA supervisory authority & commitment, art. 6(3)(d) -->
+    <div class="step-pane" id="step-pane-3" style="display: none;">
+      <h2 style="font-size:18px; margin:0 0 4px;">
+        {{T .Lang "newreq.dpa.heading"}}
+      </h2>
+      <p class="text-sm text-muted mb-3">
+        {{T .Lang "newreq.dpa.intro"}}
+      </p>
+
+      <div class="card p-3 mb-3" style="background:#f8fafc;">
+        <h3 style="font-size:15px; margin:0 0 8px;">{{T .Lang "newreq.dpa.box_heading"}}</h3>
+        <div class="grid-row grid-row--gutters">
+          <div class="col-12 col-md-8">
+            <div class="input-group">
+              <label class="label" for="inp-dpa-name">{{T .Lang "newreq.dpa.name"}}</label>
+              <input class="input" type="text" name="dpa_name" id="inp-dpa-name" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Name}}{{.ExistingWRP.SupervisoryAuthority.Name}}{{else}}{{deployment.SupervisoryAuthorityName}}{{end}}">
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="input-group">
+              <label class="label" for="inp-dpa-country">{{T .Lang "newreq.dpa.country"}}</label>
+              <input class="input" type="text" name="dpa_country" id="inp-dpa-country" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Country}}{{.ExistingWRP.SupervisoryAuthority.Country}}{{else}}{{deployment.CountryCode}}{{end}}">
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="input-group">
+              <label class="label" for="inp-dpa-uri">{{T .Lang "newreq.dpa.uri"}}</label>
+              <input class="input" type="url" name="dpa_uri" id="inp-dpa-uri" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.URI}}{{.ExistingWRP.SupervisoryAuthority.URI}}{{else}}{{deployment.SupervisoryAuthorityURI}}{{end}}">
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="input-group">
+              <label class="label" for="inp-dpa-email">{{T .Lang "newreq.dpa.email"}}</label>
+              <input class="input" type="email" name="dpa_email" id="inp-dpa-email" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Contact}}{{.ExistingWRP.SupervisoryAuthority.Contact.Email}}{{end}}" placeholder="contact@dpa.example">
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="input-group">
+              <label class="label" for="inp-dpa-phone">{{T .Lang "newreq.dpa.phone"}}</label>
+              <input class="input" type="tel" name="dpa_phone" id="inp-dpa-phone" pattern="^\+[1-9]\d{1,14}$" value="{{if and .ExistingWRP .ExistingWRP.SupervisoryAuthority.Contact}}{{.ExistingWRP.SupervisoryAuthority.Contact.Phone}}{{end}}" placeholder="+000000000000">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statement, art. 6(3)(d) -->
+      <div class="card p-3 mb-3" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+        <h4 style="font-size:16px; margin:0 0 8px;">{{T .Lang "newreq.dpa.no_other_heading"}}</h4>
+        <div style="margin-top:8px;">
+          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="no_other_registration" id="chk-no-other" value="true" required style="margin-top:4px;">
+            <span class="text-sm">
+              {{T .Lang "newreq.dpa.no_other_oath"}}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-6">
+          <button type="button" class="btn" style="padding:10px 20px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="2">
+            {{T .Lang "newreq.nav.previous"}}
+          </button>
+        </div>
+        <div class="col-6 text-right">
+          <button type="button" class="btn" style="padding:10px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="4">
+            {{T .Lang "newreq.dpa.next"}}
+          </button>
+        </div>
+      </div>
+    </div>
+    {{end}}
+
+    <!-- Step 4: Services & usages declaration -->
+    <div class="step-pane" id="step-pane-4" {{if not .ExistingWRP}}style="display: none;"{{end}}>
+      <h2 style="font-size:18px; margin:0 0 4px;">
+        {{if .ExistingWRP}}{{T .Lang "newreq.service.heading" 1}}{{else}}{{T .Lang "newreq.service.heading" 4}}{{end}}
+      </h2>
+      <p class="text-sm text-muted mb-3">
+        {{T .Lang "newreq.service.intro"}}
+      </p>
+
+      {{if and .ExistingWRP (gt (len .ExistingWRP.Services) 0)}}
+      <div class="card p-3 mb-3" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+        <label class="label text-bold mb-1" for="select-existing-service" style="font-size:13px; color:#00057B;">
+          {{T .Lang "newreq.service.select_existing"}}
+        </label>
+        <select class="select" id="select-existing-service" data-on-change="onExistingServiceChange">
+          {{range .ExistingWRP.Services}}
+            <option value="{{.ServiceIdentifier}}" data-name="{{.ServiceTradeName}}" data-policy="{{if gt (len .IntendedUses) 0}}{{(index .IntendedUses 0).PrivacyPolicy.PolicyURI}}{{end}}" data-use="{{if gt (len .IntendedUses) 0}}{{(index .IntendedUses 0).IntendedUseID}}{{end}}" data-purpose-fr="{{if gt (len .IntendedUses) 0}}{{range (index .IntendedUses 0).Purpose}}{{if eq .Lang "fr"}}{{.Value}}{{end}}{{end}}{{end}}" data-purpose-en="{{if gt (len .IntendedUses) 0}}{{range (index .IntendedUses 0).Purpose}}{{if eq .Lang "en"}}{{.Value}}{{end}}{{end}}{{end}}" data-dns="{{range $i, $d := .DNSNames}}{{if gt $i 0}},{{end}}{{$d}}{{end}}" {{if and $.ExistingService (eq $.ExistingService.ServiceIdentifier .ServiceIdentifier)}}selected{{end}}>
+              {{.ServiceTradeName}} ({{.ServiceIdentifier}})
+            </option>
+          {{end}}
+          <option value="__new__">{{T .Lang "newreq.service.new_option"}}</option>
+        </select>
+      </div>
+      {{end}}
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-srv-name">
+              {{T .Lang "newreq.service.name"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="text" name="service_name" id="inp-srv-name" required value="{{if .ExistingService}}{{.ExistingService.ServiceTradeName}}{{end}}" placeholder="{{T .Lang "newreq.service.name_placeholder"}}">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6" id="container-policy-url">
+          <div class="input-group">
+            <label class="label" for="inp-policy-url">
+              {{T .Lang "newreq.service.policy"}} <span class="sp-required-star" style="color:#ef4444;">*</span>
+            </label>
+            <input class="input" type="url" name="privacy_policy" id="inp-policy-url" value="{{if and .ExistingService (gt (len .ExistingService.IntendedUses) 0)}}{{(index .ExistingService.IntendedUses 0).PrivacyPolicy.PolicyURI}}{{end}}" placeholder="https://www.example.com/privacy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilingual purpose, FR / EN -->
+      <div class="grid-row grid-row--gutters" id="container-purposes">
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-purpose-fr">
+              {{T .Lang "newreq.service.purpose_fr"}} <span class="sp-required-star" style="color:#ef4444;">*</span>
+            </label>
+            <textarea class="textarea" name="purpose_fr" id="inp-purpose-fr" rows="2" placeholder="{{T .Lang "newreq.service.purpose_fr_placeholder"}}">{{if and .ExistingService (gt (len .ExistingService.IntendedUses) 0)}}{{range (index .ExistingService.IntendedUses 0).Purpose}}{{if eq .Lang "fr"}}{{.Value}}{{end}}{{end}}{{end}}</textarea>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <label class="label" for="inp-purpose-en">
+              {{T .Lang "newreq.service.purpose_en"}} <span class="sp-required-star" style="color:#ef4444;">*</span>
+            </label>
+            <textarea class="textarea" name="purpose_en" id="inp-purpose-en" rows="2" placeholder="{{T .Lang "newreq.service.purpose_en_placeholder"}}">{{if and .ExistingService (gt (len .ExistingService.IntendedUses) 0)}}{{range (index .ExistingService.IntendedUses 0).Purpose}}{{if eq .Lang "en"}}{{.Value}}{{end}}{{end}}{{end}}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- WRPAC SAN domain names -->
+      <div class="card p-3 mb-3" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="font-size:15px; margin:0; font-weight:600; color:#00057B;">
+              {{T .Lang "newreq.service.domains_heading"}}
+            </h3>
+            <p class="text-xs text-muted" style="margin:2px 0 0;">
+              {{T .Lang "newreq.service.domains_help"}}
+            </p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-add-domain" data-action="addDomainRow" style="white-space:nowrap;">
+            {{T .Lang "newreq.service.add_domain"}}
+          </button>
+        </div>
+        <div id="domains-list-container" style="display:flex; flex-direction:column; gap:8px;">
+          {{if and .ExistingService (gt (len .ExistingService.DNSNames) 0)}}
+            {{range .ExistingService.DNSNames}}
+              <div class="domain-row" style="display:flex; gap:8px; align-items:center;">
+                <input class="input domain-input" type="text" name="dns_names[]" value="{{.}}" placeholder="{{T $.Lang "newreq.js.domain_placeholder"}}" pattern="^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9\-]*[a-z0-9])?$" style="font-family:monospace; font-size:13px;" data-on-change="sanitizeDomainInput">
+                <button type="button" class="btn btn--tertiary btn--sm" data-action="removeDomainRow" title="{{T $.Lang "newreq.js.domain_delete"}}" style="color:#ef4444; padding:6px 12px;">✕</button>
+              </div>
+            {{end}}
+          {{else}}
+            <div class="domain-row" style="display:flex; gap:8px; align-items:center;">
+              <input class="input domain-input" type="text" name="dns_names[]" placeholder="{{T $.Lang "newreq.js.domain_placeholder"}}" pattern="^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9\-]*[a-z0-9])?$" style="font-family:monospace; font-size:13px;" data-on-change="sanitizeDomainInput">
+              <button type="button" class="btn btn--tertiary btn--sm" data-action="removeDomainRow" title="{{T $.Lang "newreq.js.domain_delete"}}" style="color:#ef4444; padding:6px 12px;">✕</button>
+            </div>
+          {{end}}
+        </div>
+        <span id="domain-limit-warning" class="text-xs text-danger" style="display:none; margin-top:4px;">
+          {{T .Lang "newreq.service.domain_limit"}}
+        </span>
+      </div>
+
+      <!-- 10 entitlements with Annex III source -->
+      <div class="card p-3 mb-3" style="background:#f8fafc;">
+        <h3 style="font-size:15px; margin:0 0 4px;">
+          {{T .Lang "newreq.ent.heading"}} <span style="color:#ef4444;">*</span>
+        </h3>
+        <p class="text-xs text-muted mb-2">
+          {{T .Lang "newreq.ent.help"}}
+        </p>
+
+        <div class="mb-2">
+          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="entitlements" id="ent-sp" value="Service_Provider" style="margin-top:4px;" data-on-change="toggleServiceProviderFields">
+            <span class="text-sm">
+              <strong>Service_Provider</strong> — {{T .Lang "newreq.ent.sp"}}
+              <span class="text-xs text-muted" style="display:block;">{{T .Lang "newreq.ent.sp_help"}}</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="mb-1">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="entitlements" id="ent-pid" value="PID_Provider">
+            <span class="text-sm"><strong>PID_Provider</strong> — {{T .Lang "newreq.ent.pid"}}</span>
+          </label>
+        </div>
+        <div class="input-group mb-2" style="padding-left:24px;">
+          <input class="input" style="font-size:12px; padding:6px 10px;" type="text" name="entitlement_source_pid" placeholder="{{T .Lang "newreq.ent.pid_source"}}">
+        </div>
+
+        <div class="mb-1">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="entitlements" id="ent-pubeaa" value="PUB_EAA_Provider">
+            <span class="text-sm"><strong>PUB_EAA_Provider</strong> — {{T .Lang "newreq.ent.pub_eaa"}}</span>
+          </label>
+        </div>
+        <div class="input-group mb-2" style="padding-left:24px;">
+          <input class="input" style="font-size:12px; padding:6px 10px;" type="text" name="entitlement_source_pub_eaa" placeholder="{{T .Lang "newreq.ent.pub_eaa_source"}}">
+        </div>
+
+        <div class="mb-1">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="entitlements" id="ent-nonqeaa" value="Non_Q_EAA_Provider">
+            <span class="text-sm"><strong>Non_Q_EAA_Provider</strong> — {{T .Lang "newreq.ent.non_q_eaa"}}</span>
+          </label>
+        </div>
+        <div class="input-group mb-2" style="padding-left:24px;">
+          <input class="input" style="font-size:12px; padding:6px 10px;" type="text" name="entitlement_source_prb_eaa" placeholder="{{T .Lang "newreq.ent.non_q_eaa_source"}}">
+        </div>
+
+        <div class="mb-1">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="entitlements" id="ent-qeaa" value="QEAA_Provider">
+            <span class="text-sm"><strong>QEAA_Provider</strong> — {{T .Lang "newreq.ent.qeaa"}}</span>
+          </label>
+        </div>
+        <div class="input-group mb-2" style="padding-left:24px;">
+          <input class="input" style="font-size:12px; padding:6px 10px;" type="text" name="entitlement_source_qeaa" placeholder="{{T .Lang "newreq.ent.qeaa_source"}}">
+        </div>
+
+        <div class="grid-row grid-row--gutters">
+          <div class="col-12 col-md-6">
+            <div class="mb-1">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="entitlements" id="ent-qcertesig" value="QCert_for_ESig_Provider">
+                <span class="text-sm"><strong>QCert_for_ESig_Provider</strong> {{T .Lang "newreq.ent.qcert_esig"}}</span>
+              </label>
+            </div>
+            <div class="mb-1">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="entitlements" id="ent-qcerteseal" value="QCert_for_ESeal_Provider">
+                <span class="text-sm"><strong>QCert_for_ESeal_Provider</strong> {{T .Lang "newreq.ent.qcert_eseal"}}</span>
+              </label>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="mb-1">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="entitlements" id="ent-rqsigcds" value="rQSigCDs_Provider">
+                <span class="text-sm"><strong>rQSigCDs_Provider</strong> {{T .Lang "newreq.ent.rqsigcds"}}</span>
+              </label>
+            </div>
+            <div class="mb-1">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="entitlements" id="ent-rqsealcds" value="rQSealCDs_Provider">
+                <span class="text-sm"><strong>rQSealCDs_Provider</strong> {{T .Lang "newreq.ent.rqsealcds"}}</span>
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="mb-1">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="entitlements" id="ent-esigseal" value="ESig_ESeal_Creation_Provider">
+                <span class="text-sm"><strong>ESig_ESeal_Creation_Provider</strong> {{T .Lang "newreq.ent.esig_eseal"}}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector-specific sub-entitlements (ETSI TS 119 475 Annex A.3 & Implementing Regulation (EU) 2025/848 Annex I §13) -->
+      <div class="card p-3 mb-3" style="background:#f8fafc; border-left:4px solid #4338ca;">
+        <h3 style="font-size:15px; margin:0 0 4px; color:#312e81;">
+          {{T .Lang "newreq.subent.heading"}}
+        </h3>
+        <p class="text-xs text-muted mb-2">
+          {{T .Lang "newreq.subent.help"}}
+        </p>
+        <div class="grid-row grid-row--gutters">
+          <div class="col-12 col-md-6">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:6px;">
+              <input type="checkbox" name="sub_entitlements" value="psp-as">
+              <span class="text-sm">{{T .Lang "newreq.subent.psp_as"}}</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:6px;">
+              <input type="checkbox" name="sub_entitlements" value="psp-pi">
+              <span class="text-sm">{{T .Lang "newreq.subent.psp_pi"}}</span>
+            </label>
+          </div>
+          <div class="col-12 col-md-6">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:6px;">
+              <input type="checkbox" name="sub_entitlements" value="psp-ai">
+              <span class="text-sm">{{T .Lang "newreq.subent.psp_ai"}}</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:6px;">
+              <input type="checkbox" name="sub_entitlements" value="psp-ic">
+              <span class="text-sm">{{T .Lang "newreq.subent.psp_ic"}}</span>
+            </label>
+          </div>
+          <div class="col-12">
+            <div class="input-group mb-0">
+              <label class="label text-xs" for="inp-sub-ent-custom">{{T .Lang "newreq.subent.custom"}}</label>
+              <textarea class="textarea" name="sub_entitlements_text" id="inp-sub-ent-custom" rows="2" style="font-size:12px; font-family:monospace;" placeholder="{{T .Lang "newreq.subent.custom_placeholder"}}"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Provided attestations (mandatory for PID / EAA issuers) -->
+      <div id="section-provided-attestations" class="card p-3 mb-3" style="background:#f0fdf4; border-left:4px solid #16a34a;">
+        <h3 style="font-size:15px; margin:0 0 4px; color:#166534;">
+          {{T .Lang "newreq.provided.heading"}}
+        </h3>
+        <p class="text-xs text-muted mb-2">
+          {{T .Lang "newreq.provided.help"}}
+        </p>
+
+        <div id="provided-attestations-container" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <!-- Provided attestation rows, added dynamically or pre-filled -->
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="select-add-provided-attestation" class="select" style="flex:1; min-width:min(280px,100%); font-size:13px;">
+            {{range .CatalogAttestations}}
+              {{$lbl := .Doctype}}{{if eq .Doctype "eu.europa.ec.eudi.bida.1"}}{{$lbl = T $.Lang "newreq.js.label_bida"}}{{end}}{{with .Label}}{{if eq $.Lang "fr"}}{{if .FR}}{{$lbl = .FR}}{{else if .EN}}{{$lbl = .EN}}{{end}}{{else if .EN}}{{$lbl = .EN}}{{else if .FR}}{{$lbl = .FR}}{{end}}{{end}}
+              <option value="{{if .Type}}{{.Type}}{{else}}{{.Doctype}}{{end}}" data-format="{{.Format}}" data-type="{{if .Type}}{{.Type}}{{else}}{{.Doctype}}{{end}}" data-label="{{$lbl}}">
+                {{$lbl}} ({{.Format}} — {{if .Type}}{{.Type}}{{else}}{{.Doctype}}{{end}})
+              </option>
+            {{end}}
+            <option value="__custom__">⚙ {{T .Lang "newreq.provided.custom_option"}}</option>
+          </select>
+          <button type="button" id="btn-add-provided-attestation" class="btn btn-sm" data-action="addProvidedFromPicker" style="background:#16a34a; color:#fff; border:none; padding:8px 16px; border-radius:9999px; font-weight:600; cursor:pointer;">
+            {{T .Lang "newreq.provided.add"}}
+          </button>
+        </div>
+
+        <!-- Panel to add a provided attestation outside the catalogue -->
+        <div id="custom-provided-attestation-pane" class="card p-3 mt-3" style="display:none; background:#fffbeb; border-left:4px solid #f59e0b; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;" class="mb-2">
+            <h4 style="font-size:15px; margin:0; color:#b45309;">
+              ⚙ {{T .Lang "newreq.provided.custom_heading"}}
+            </h4>
+            <button type="button" class="btn text-xs" data-action="closeCustomProvidedPane" style="background:transparent; border:none; color:#b45309; cursor:pointer; text-decoration:underline;">
+              {{T .Lang "newreq.custom.cancel"}}
+            </button>
+          </div>
+          <p class="text-xs mb-3" style="color:#78350f;">
+            ⚠️ {{T .Lang "newreq.custom.warning"}}
+          </p>
+
+          <div class="grid-row grid-row--gutters mb-2">
+            <div class="col-12 col-md-6">
+              <div class="input-group">
+                <label class="label text-xs" for="inp-custom-provided-type">{{T .Lang "newreq.custom.type"}} <span style="color:#ef4444;">*</span></label>
+                <input class="input" type="text" id="inp-custom-provided-type" placeholder="{{T .Lang "newreq.custom.type_placeholder"}}" style="font-size:12px;">
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="select-group">
+                <label class="label text-xs" for="inp-custom-provided-format">{{T .Lang "newreq.custom.format"}} <span style="color:#ef4444;">*</span></label>
+                <select class="select" id="inp-custom-provided-format" style="font-size:12px;">
+                  <option value="dc+sd-jwt">dc+sd-jwt (SD-JWT VC)</option>
+                  <option value="mso_mdoc">mso_mdoc (ISO/IEC 18013-5)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-sm mt-2" data-action="confirmAddCustomProvidedAttestation" style="padding:6px 14px; background:#b45309; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;">
+            {{T .Lang "newreq.custom.confirm"}}
+          </button>
+        </div>
+      </div>
+
+      <!-- Requested attestations and documents linked to the catalogue (multi-document support) -->
+      <fieldset id="section-requested-attestations" style="border:none; padding:0; margin:0 0 20px;">
+        <legend style="font-size:15px; font-weight:700; margin-bottom:4px; color:#00057B;">
+          {{T .Lang "newreq.requested.legend"}} <span class="sp-required-star" style="color:#ef4444;">*</span>
+        </legend>
+        <p class="text-xs text-muted mb-3">
+          {{T .Lang "newreq.requested.help"}}
+        </p>
+
+        <!-- Hidden input containing the full JSON payload of credentials -->
+        <input type="hidden" name="credentials_json" id="inp-credentials-json" value="">
+
+        <!-- Fallback legacy fields for single-credential backwards compatibility -->
+        <input type="hidden" name="catalog_attestation" id="inp-catalog-attestation" value="">
+        <input type="hidden" name="cred_format" id="inp-cred-format" value="">
+        <input type="hidden" name="cred_type" id="inp-cred-type" value="">
+
+        <!-- Dynamic list of the selected attestation cards -->
+        <div id="selected-attestations-list" style="display:flex; flex-direction:column; gap:16px;"></div>
+
+        <!-- Block to add a new attestation -->
+        <div class="card p-3 mt-3" style="background:#f8fafc; border:2px dashed #cbd5e1; border-radius:8px;">
+          <label class="label text-bold mb-2" for="select-add-attestation" style="font-size:13px; color:#00057B; display:block;">
+            {{T .Lang "newreq.requested.add_label"}}
+          </label>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <select class="select" id="select-add-attestation" style="flex:1; min-width:min(280px,100%);">
+              {{range .CatalogAttestations}}
+                {{$lbl := .Doctype}}{{if eq .Doctype "eu.europa.ec.eudi.bida.1"}}{{$lbl = T $.Lang "newreq.js.label_bida"}}{{end}}{{with .Label}}{{if eq $.Lang "fr"}}{{if .FR}}{{$lbl = .FR}}{{else if .EN}}{{$lbl = .EN}}{{end}}{{else if .EN}}{{$lbl = .EN}}{{else if .FR}}{{$lbl = .FR}}{{end}}{{end}}
+                <option value="{{.Doctype}}" data-format="{{.Format}}" data-type="{{if .Type}}{{.Type}}{{else}}{{.Doctype}}{{end}}" data-label="{{$lbl}}">
+                  {{$lbl}} ({{.Format}} — {{.Doctype}})
+                </option>
+              {{end}}
+              <option value="__custom__">⚙ {{T .Lang "newreq.requested.custom_option"}}</option>
+            </select>
+            <button type="button" class="btn" data-action="addAttestationFromPicker" style="padding:8px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;">
+              {{T .Lang "newreq.requested.add"}}
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel to add outside the catalogue -->
+        <div id="custom-attestation-pane" class="card p-3 mt-3" style="display:none; background:#fffbeb; border-left:4px solid #f59e0b; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;" class="mb-2">
+            <h4 style="font-size:15px; margin:0; color:#b45309;">
+              ⚙ {{T .Lang "newreq.requested.custom_heading"}}
+            </h4>
+            <button type="button" class="btn text-xs" data-action="closeCustomPane" style="background:transparent; border:none; color:#b45309; cursor:pointer; text-decoration:underline;">
+              {{T .Lang "newreq.custom.cancel"}}
+            </button>
+          </div>
+          <p class="text-xs mb-3" style="color:#78350f;">
+            ⚠️ {{T .Lang "newreq.custom.warning"}}
+          </p>
+
+          <div class="grid-row grid-row--gutters mb-2">
+            <div class="col-12 col-md-6">
+              <div class="input-group">
+                <label class="label" for="inp-custom-cred-type">{{T .Lang "newreq.custom.type"}} <span style="color:#ef4444;">*</span></label>
+                <input class="input" type="text" id="inp-custom-cred-type" placeholder="{{T .Lang "newreq.custom.type_placeholder"}}">
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="select-group">
+                <label class="label" for="inp-custom-cred-format">{{T .Lang "newreq.custom.format"}} <span style="color:#ef4444;">*</span></label>
+                <select class="select" id="inp-custom-cred-format">
+                  <option value="dc+sd-jwt">dc+sd-jwt (SD-JWT VC)</option>
+                  <option value="mso_mdoc">mso_mdoc (ISO/IEC 18013-5)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group mb-2">
+            <label class="label" for="inp-custom-claims">
+              {{T .Lang "newreq.requested.claims_label"}} <span style="color:#ef4444;">*</span>
+            </label>
+            <textarea class="textarea" id="inp-custom-claims" rows="3" placeholder='["custom_claim"]&#10;["address", "locality"]&#10;user_id'></textarea>
+          </div>
+
+          <button type="button" class="btn mt-2" data-action="confirmAddCustomAttestation" style="padding:8px 16px; background:#b45309; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;">
+            {{T .Lang "newreq.custom.confirm"}}
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-6">
+          {{if .ExistingWRP}}
+          <a href="/declarant/certificates?wrp={{.ExistingWRP.Identifier}}&lang={{.Lang}}" class="btn" style="padding:10px 20px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:9999px; font-weight:700; text-decoration:none; display:inline-block;">
+            {{T .Lang "newreq.service.back_to_certs"}}
+          </a>
+          {{else}}
+          <button type="button" class="btn" style="padding:10px 20px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="3">
+            {{T .Lang "newreq.nav.previous"}}
+          </button>
+          {{end}}
+        </div>
+        <div class="col-6 text-right">
+          <button type="button" class="btn" style="padding:10px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="5">
+            {{T .Lang "newreq.service.next"}}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Summary & submission -->
+    <div class="step-pane" id="step-pane-5" style="display: none;">
+      <h2 style="font-size:18px; margin:0 0 4px;">
+        {{if .ExistingWRP}}{{T .Lang "newreq.summary.heading_short"}}{{else}}{{T .Lang "newreq.summary.heading_full"}}{{end}}
+      </h2>
+      <p class="text-sm text-muted mb-3">
+        {{T .Lang "newreq.summary.intro"}}
+      </p>
+
+      <div class="grid-row grid-row--gutters mb-3">
+        <div class="col-12 col-md-6 mb-2">
+          {{if .ExistingWRP}}
+          <div class="card p-3" style="background:#f0fdf4; border-left:4px solid #16a34a;">
+            <h4 style="font-size:15px; margin:0 0 4px; color:#166534;">✅ {{T .Lang "newreq.summary.identity_ok_heading"}}</h4>
+            <p class="text-xs mb-1" style="color:#166534;">
+              {{T .Lang "newreq.summary.identity_ok_text"}}
+            </p>
+            <ul class="text-xs mb-0" style="padding-left:16px; color:#166534;">
+              <li>{{T .Lang "newreq.summary.company_name" .ExistingWRP.LegalName}}</li>
+              <li>{{T .Lang "newreq.summary.identifier" .ExistingWRP.Identifier}}</li>
+              <li>{{if .ExistingWRP.LegalRepresentative}}{{T .Lang "newreq.summary.representative" .ExistingWRP.LegalRepresentative.Name}}{{else}}{{T .Lang "newreq.summary.representative" ""}}{{end}}</li>
+              <li>{{T .Lang "newreq.summary.wrp_status" (wrpStatusLabel .Lang .ExistingWRP.Status)}}</li>
+            </ul>
+          </div>
+          {{else}}
+          <div class="card p-3" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+            <h4 style="font-size:15px; margin:0 0 4px;">{{T .Lang "newreq.summary.operator_heading"}}</h4>
+            <p class="text-xs mb-1">
+              {{TN .Lang "newreq.summary.operator_text" (or .ResponseDays 10)}}
+            </p>
+            <ul class="text-xs mb-0" style="padding-left:16px;">
+              <li>{{T .Lang "newreq.summary.op_item_company"}}</li>
+              <li>{{T .Lang "newreq.summary.op_item_mandate"}}</li>
+              <li>{{T .Lang "newreq.summary.op_item_no_other"}}</li>
+              <li>{{T .Lang "newreq.summary.op_item_wrpac"}}</li>
+            </ul>
+          </div>
+          {{end}}
+        </div>
+
+        <div class="col-12 col-md-6 mb-2">
+          <div class="card p-3" style="background:#f0fdf4; border-left:4px solid #22c55e;">
+            <h4 style="font-size:15px; margin:0 0 4px;">{{if .ExistingWRP}}{{T .Lang "newreq.summary.transp_heading_short"}}{{else}}{{T .Lang "newreq.summary.transp_heading_full"}}{{end}}</h4>
+            <p class="text-xs mb-1">
+              {{if .ExistingWRP}}{{T .Lang "newreq.summary.transp_text_short"}}{{else}}{{T .Lang "newreq.summary.transp_text_full"}}{{end}}
+            </p>
+            <ul class="text-xs mb-0" style="padding-left:16px;">
+              <li>{{T .Lang "newreq.summary.transp_item_service"}}</li>
+              <li>{{T .Lang "newreq.summary.transp_item_purposes"}}</li>
+              <li>{{T .Lang "newreq.summary.transp_item_attributes"}}</li>
+              <li>{{T .Lang "newreq.summary.transp_item_policy"}}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary of the entered data -->
+      <div class="card p-3 mb-3" style="background:#f8fafc;">
+        <h3 style="font-size:15px; margin:0 0 8px;">{{T .Lang "newreq.summary.box_heading"}}</h3>
+        <div class="grid-row grid-row--gutters">
+          <div class="col-12 col-md-6 mb-1">
+            <p class="text-sm mb-1"><strong>{{T .Lang "newreq.summary.organisation"}}</strong> <span id="sum-legal-name">-</span></p>
+            <p class="text-sm mb-0"><strong>{{T .Lang "newreq.summary.identifier_label"}}</strong> <span id="sum-id">-</span></p>
+          </div>
+          <div class="col-12 col-md-6 mb-1">
+            <p class="text-sm mb-1"><strong>{{T .Lang "newreq.summary.representative_label"}}</strong> <span id="sum-rep">-</span></p>
+            <p class="text-sm mb-0"><strong>{{T .Lang "newreq.summary.service_label"}}</strong> <span id="sum-srv">-</span></p>
+          </div>
+          <div class="col-12 mt-2">
+            <p class="text-sm mb-1"><strong>{{T .Lang "newreq.summary.entitlements_label"}}</strong></p>
+            <div id="sum-entitlements" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+          <div class="col-12 mt-2">
+            <p class="text-sm mb-1"><strong>{{T .Lang "newreq.summary.provided_label"}}</strong></p>
+            <div id="sum-provided-attestations" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+          <div class="col-12 mt-2" id="sum-requested-block">
+            <p class="text-sm mb-1"><strong>{{T .Lang "newreq.summary.requested_label"}}</strong></p>
+            <div id="sum-credentials" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automatic catalogue pre-check block (live validation) -->
+      <div id="catalog-precheck-box" class="card p-3 mb-3" style="display:none; border-radius:8px;">
+        <div id="catalog-precheck-content"></div>
+      </div>
+
+      <!-- Accuracy commitment -->
+      <div class="mb-4">
+        <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+          <input type="checkbox" name="confirm_accuracy" value="true" required id="chk-accuracy" style="margin-top:4px;">
+          <span class="text-sm">
+            {{T .Lang "newreq.summary.confirm_accuracy"}}
+          </span>
+        </label>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <div class="col-6">
+          <button type="button" class="btn" style="padding:10px 20px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:9999px; font-weight:700; cursor:pointer;" data-step-target="4">
+            {{T .Lang "newreq.summary.previous"}}
+          </button>
+        </div>
+        <div class="col-6 text-right">
+          <button type="submit" id="btn-submit-wizard" class="btn" style="padding:10px 20px; background:#00057B; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:pointer;" {{if .CatalogError}}disabled style="padding:10px 20px; background:#94a3b8; color:#fff; border:none; border-radius:9999px; font-weight:700; cursor:not-allowed;"{{end}}>
+            {{if .CatalogError}}{{T .Lang "newreq.submit.disabled"}}{{else if .ExistingWRP}}{{T .Lang "newreq.submit.wrprc"}}{{else}}{{T .Lang "newreq.submit.registration"}}{{end}}
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+</div>
+
+{{template "i18n-js" (dict "Lang" .Lang "Prefix" "newreq.js.")}}
+{{template "safe-html-js"}}
+<script src="/static/js/new-request.js" defer></script>
+
+<script id="initial-credentials-data" type="application/json">
+{{if .InitialCredentialsJSON}}{{.InitialCredentialsJSON}}{{else}}[]{{end}}
+</script>
+
+<script id="initial-provided-data" type="application/json">
+{{if .InitialProvidedDataJSON}}{{.InitialProvidedDataJSON}}{{else}}{}{{end}}
+</script>
+
+<script id="retained-form-data" type="application/json" data-step="{{.RetainedStep}}">
+{{if .RetainedFormJSON}}{{.RetainedFormJSON}}{{else}}{}{{end}}
+</script>
+
+{{end}}

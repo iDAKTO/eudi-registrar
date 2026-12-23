@@ -1,0 +1,75 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "legal.cookies.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <h1>{{T .Lang "legal.cookies.title"}}</h1>
+  <p class="lead">
+    {{T .Lang "legal.cookies.lead"}}
+  </p>
+
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "legal.cookies.privacy_title") "Message" (T .Lang "legal.cookies.privacy_message"))}}
+
+  <h2>{{T .Lang "legal.cookies.necessary_heading"}}</h2>
+  <p>{{T .Lang "legal.cookies.necessary_intro"}}</p>
+
+  <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "legal.cookies.table_aria"}}">
+    <table class="table">
+      <caption>{{T .Lang "legal.cookies.table_caption"}}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{T .Lang "legal.cookies.col_name"}}</th>
+          <th scope="col">{{T .Lang "legal.cookies.col_purpose"}}</th>
+          <th scope="col">{{T .Lang "legal.cookies.col_retention"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>session_token</code></td>
+          <td>{{T .Lang "legal.cookies.session_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.session_retention"}}</td>
+        </tr>
+        <tr>
+          <td><code>eudi_registrar_session</code></td>
+          <td>{{T .Lang "legal.cookies.oidc_session_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.oidc_session_retention" .OIDCSessionMax .OIDCSessionIdle}}</td>
+        </tr>
+        <tr>
+          <td><code>oidc_flow_*</code> {{T .Lang "legal.cookies.oidc_flow_note"}}</td>
+          <td>{{T .Lang "legal.cookies.oidc_flow_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.oidc_flow_retention"}}</td>
+        </tr>
+        <tr>
+          <td><code>csrf_token</code></td>
+          <td>{{T .Lang "legal.cookies.csrf_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.csrf_retention"}}</td>
+        </tr>
+        <tr>
+          <td><code>lang</code></td>
+          <td>{{T .Lang "legal.cookies.lang_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.lang_retention"}}</td>
+        </tr>
+        <tr>
+          <td><code>scheme</code> {{T .Lang "legal.cookies.scheme_storage"}}</td>
+          <td>{{T .Lang "legal.cookies.scheme_purpose"}}</td>
+          <td>{{T .Lang "legal.cookies.scheme_retention"}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>{{T .Lang "legal.cookies.disable_heading"}}</h2>
+  <p>
+    {{T .Lang "legal.cookies.disable_text"}}
+  </p>
+</div>
+{{end}}

@@ -1,0 +1,9 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "link-button"}}
+<a href="{{.Href}}" class="idk-btn{{if .Variant}} idk-btn--{{.Variant}}{{else}} idk-btn--secondary{{end}}{{if eq .Size "sm"}} idk-btn--sm{{end}}{{if .Class}} {{.Class}}{{end}}"{{if .ID}} id="{{.ID}}"{{end}}{{if .Target}} target="{{.Target}}"{{end}}{{if .Rel}} rel="{{.Rel}}"{{end}}{{if .AriaLabel}} aria-label="{{.AriaLabel}}"{{end}}>
+  {{.Label}}
+</a>
+{{end}}

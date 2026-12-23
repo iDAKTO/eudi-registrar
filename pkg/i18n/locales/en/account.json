@@ -1,0 +1,46 @@
+{
+  "account.error.invalid_role": {
+    "text": "The role must be declarant, operator or administrator.",
+    "context": "Account administration page, error banner when an invitation or an update carries a role that does not exist."
+  },
+  "account.error.self_reinvite": {
+    "text": "An administrator cannot re-invite their own account.",
+    "context": "Account administration page, error banner when an administrator asks to invite again the account they are signed in with."
+  },
+  "account.error.audit_unavailable": {
+    "text": "The action was not carried out because the audit log could not be written. Try again, and tell the registrar operator if the problem persists.",
+    "context": "Account administration page, error banner when an account change is refused because its audit row could not be written."
+  },
+  "account.error.not_disabled": {
+    "text": "The account is not disabled, so it cannot be reactivated.",
+    "context": "Account administration page, message when an administrator asks to reactivate an account that is not disabled."
+  },
+  "account.error.already_disabled": {
+    "text": "The account is already disabled.",
+    "context": "Account administration page, message when an administrator asks to deactivate an account that is already disabled."
+  },
+  "account.error.reinvite_disabled": {
+    "text": "The account is disabled: reactivate it before inviting it again.",
+    "context": "Account administration page, error banner when an administrator asks to invite again a disabled account."
+  },
+  "account.error.reserved_name": {
+    "text": "This name is reserved for the registrar itself and cannot be given to an account. Use an address with another name before the @.",
+    "context": "Account administration page, error banner when an invitation or the administrator bootstrap would give an account the name of an actor of the system (system, cli, bootstrap-cli, oidc_subsystem)."
+  },
+  "account.error.provider_required": {
+    "text": "Select at least one identity provider: the person can only sign in with a provider that is selected.",
+    "context": "Account administration page, error banner when an invitation is sent with no identity provider selected."
+  },
+  "account.error.provider_unavailable": {
+    "text": "The identity provider {1} is not available on this registrar: choose a provider that is enabled.",
+    "context": "Account administration page, error banner when an invitation names an identity provider that is not enabled on this registrar; {1} = the name that was sent."
+  },
+  "account.error.invalid_characters": {
+    "text": "An invitation field contains a control character, a line break or an invisible formatting character, which is not accepted.",
+    "context": "Account administration page, error banner when a field of the invitation (address, role, organisation identifiers) contains a control character, a line break, or an invisible or bidirectional formatting character."
+  },
+  "account.error.unknown_organisation": {
+    "text": "No organisation has the identifier {1}. Check the identifier, or invite the person once the organisation is registered.",
+    "context": "Account administration page, error banner when an invitation names an organisation identifier that does not exist; {1} = the identifier that was typed."
+  }
+}

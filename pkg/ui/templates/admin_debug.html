@@ -1,0 +1,290 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4" style="max-width: 1200px;">
+  <nav aria-label="{{T .Lang "admin.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/declarant?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li>{{T .Lang "admin.common.administration"}}</li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "admin.debug.page_title"}}</li>
+    </ol>
+  </nav>
+
+  <!-- Red demonstration warning banner -->
+  <div class="card p-4 mb-4" style="background:#FEF2F2; border:2px solid #DC2626; border-radius:8px; color:#991B1B;">
+    <div style="display:flex; align-items:flex-start; gap:16px;">
+      <div style="font-size:32px; line-height:1;">⚠️</div>
+      <div>
+        <h1 style="font-size:22px; font-weight:700; margin:0 0 6px; color:#991B1B;">{{T .Lang "admin.debug.banner_title"}}</h1>
+        <p style="margin:0 0 8px; font-size:14px; line-height:1.5;">
+          {{T .Lang "admin.debug.banner_text"}}
+        </p>
+        <span class="idk-badge" style="background:#DC2626; color:#FFF; font-weight:700; padding:4px 10px; border-radius:4px; font-size:12px;">
+          {{T .Lang "admin.debug.flag_badge" .Env}}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  {{if .SuccessMessage}}
+  <div class="card p-3 mb-4" style="background:#F0FDF4; border-left:4px solid #16A34A; color:#166534;">
+    <strong>{{T .Lang "admin.common.success_label"}}</strong> {{.SuccessMessage}}
+  </div>
+  {{end}}
+
+  {{if .ErrorMessage}}
+  <div class="card p-3 mb-4" style="background:#FEF2F2; border-left:4px solid #DC2626; color:#991B1B;">
+    <strong>{{T .Lang "admin.common.error_label"}}</strong> {{.ErrorMessage}}
+  </div>
+  {{end}}
+
+  <!-- Administration tab navigation -->
+  <div style="display:flex; gap:12px; margin-bottom:24px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
+    <a href="/admin/accounts?lang={{.Lang}}" class="idk-btn idk-btn--secondary idk-btn--sm">{{T .Lang "admin.debug.tab_accounts"}}</a>
+    <a href="/admin/oidc?lang={{.Lang}}" class="idk-btn idk-btn--secondary idk-btn--sm">{{T .Lang "admin.debug.tab_oidc"}}</a>
+    <a href="/admin/audit?lang={{.Lang}}" class="idk-btn idk-btn--secondary idk-btn--sm">{{T .Lang "admin.debug.tab_audit"}}</a>
+    <a href="/admin/debug?lang={{.Lang}}" class="idk-btn idk-btn--primary idk-btn--sm" style="background:#DC2626; border-color:#DC2626;">{{T .Lang "admin.debug.tab_debug"}}</a>
+  </div>
+
+  <!-- SECTION 1: ENTITIES (WRP) -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:18px; font-weight:700; margin:0 0 4px; color:var(--idk-navy, #00057B);">
+          {{T .Lang "admin.debug.entities.title" (len .WRPs)}}
+        </h2>
+        <p class="text-muted text-sm mb-0">{{T .Lang "admin.debug.entities.intro"}}</p>
+      </div>
+    </div>
+
+    {{if .WRPs}}
+    <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "admin.debug.entities.table_aria"}}">
+      <table class="table" style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="border-bottom:2px solid #E2E8F0; text-align:left;">
+            <th style="padding:10px;">{{T .Lang "admin.debug.entities.col_identifier"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.entities.col_legal_name"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.entities.col_status"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.entities.col_version"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.entities.col_certificates"}}</th>
+            <th style="padding:10px; text-align:right;">{{T .Lang "admin.debug.entities.col_delete"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .WRPs}}
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>{{.Identifier}}</code></td>
+            <td style="padding:10px;"><strong>{{.LegalName}}</strong></td>
+            <td style="padding:10px;">
+              <div style="margin-bottom:6px;">
+                {{if eq (wrpStatus .Status) "REGISTERED"}}
+                  <span class="idk-badge idk-badge--success">{{wrpStatusLabel $.Lang .Status}}</span>
+                {{else if eq (wrpStatus .Status) "SUSPENDED"}}
+                  <span class="idk-badge idk-badge--warning">{{wrpStatusLabel $.Lang .Status}}</span>
+                {{else if eq (wrpStatus .Status) "CANCELLED"}}
+                  <span class="idk-badge idk-badge--danger">{{wrpStatusLabel $.Lang .Status}}</span>
+                {{else}}
+                  <span class="idk-badge idk-badge--danger">{{wrpStatusLabel $.Lang .Status}}</span>
+                {{end}}
+              </div>
+              {{if eq (wrpStatus .Status) "CANCELLED"}}
+              <span class="text-xs text-muted">{{T $.Lang "admin.debug.entities.final"}}</span>
+              {{else}}
+              <div style="display:flex; align-items:center; gap:6px;">
+                <select id="select-status-{{.Identifier}}" class="form-select form-select-sm" style="padding:3px 6px; font-size:12px; border-radius:4px; border:1px solid #CBD5E1;">
+                  <option value="REGISTERED" {{if eq (wrpStatus .Status) "REGISTERED"}}selected{{end}}>{{T $.Lang "admin.debug.status_option.registered"}}</option>
+                  <option value="SUSPENDED" {{if eq (wrpStatus .Status) "SUSPENDED"}}selected{{end}}>{{T $.Lang "admin.debug.status_option.suspended"}}</option>
+                  <option value="CANCELLED" {{if eq (wrpStatus .Status) "CANCELLED"}}selected{{end}}>{{T $.Lang "admin.debug.status_option.cancelled"}}</option>
+                </select>
+                <button type="button" class="idk-btn idk-btn--secondary idk-btn--sm" style="padding:3px 8px; font-size:12px;" data-action="openStatusConfirmModal" data-entity-id="{{.Identifier}}" data-legal-name="{{.LegalName}}" data-current-status="{{wrpStatus .Status}}">
+                  {{T $.Lang "admin.debug.entities.apply"}}
+                </button>
+              </div>
+              {{end}}
+            </td>
+            <td style="padding:10px;">{{T $.Lang "admin.debug.entities.version_value" .Version}}</td>
+            <td style="padding:10px;">{{len .Certificates}}</td>
+            <td style="padding:10px; text-align:right;">
+              <a href="/admin/debug/entities/{{.Identifier}}/delete/preview?lang={{$.Lang}}" class="idk-btn idk-btn--sm" 
+                 style="background:#FEE2E2; color:#991B1B; border:1px solid #F87171; font-weight:600; text-decoration:none;">
+                {{T $.Lang "admin.debug.entities.preview_delete"}}
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="text-muted mb-0">{{T .Lang "admin.debug.entities.empty"}}</p>
+    {{end}}
+  </div>
+
+  <!-- SECTION 2: WRPRC CERTIFICATES & TOKENS -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:18px; font-weight:700; margin:0 0 4px; color:var(--idk-navy, #00057B);">
+          {{T .Lang "admin.debug.certs.title" (len .Certificates)}}
+        </h2>
+        <p class="text-muted text-sm mb-0">{{T .Lang "admin.debug.certs.intro"}}</p>
+      </div>
+    </div>
+
+    {{if .Certificates}}
+    <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "admin.debug.certs.table_aria"}}">
+      <table class="table" style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="border-bottom:2px solid #E2E8F0; text-align:left;">
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_serial"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_type"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_entity"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_status"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_issued"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.certs.col_expires"}}</th>
+            <th style="padding:10px; text-align:right;">{{T .Lang "admin.debug.certs.col_action"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Certificates}}
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}</code></td>
+            <td style="padding:10px;"><strong style="color:var(--idk-navy, #00057B);">{{.Type}}</strong></td>
+            <td style="padding:10px;"><code>{{.EntityID}}</code></td>
+            <td style="padding:10px;">
+              {{if eq .Status "VALID"}}
+                <span class="idk-badge idk-badge--success">{{T $.Lang "common.cert_status_valid"}}</span>
+              {{else if eq .Status "REVOKED"}}
+                <span class="idk-badge idk-badge--danger">{{T $.Lang "common.cert_status_revoked"}}</span>
+              {{else if eq .Status "EXPIRED"}}
+                <span class="idk-badge idk-badge--warning">{{T $.Lang "common.cert_status_expired"}}</span>
+              {{else}}
+                <span class="idk-badge">{{statusLabel $.Lang .Status}}</span>
+              {{end}}
+            </td>
+            <td style="padding:10px;">{{datetime $.Lang .IssuedAt}}</td>
+            <td style="padding:10px;">{{datetime $.Lang .ExpiresAt}}</td>
+            <td style="padding:10px; text-align:right;">
+              <form method="POST" action="/admin/debug/certificates/{{.Type}}/{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}/delete" style="display:inline;" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <input type="hidden" name="entity_id" value="{{.EntityID}}">
+                <input type="hidden" name="revocation_reason" value="cessationOfOperation">
+                <button type="submit" class="idk-btn idk-btn--sm" 
+                        style="background:#FEE2E2; color:#991B1B; border:1px solid #F87171; font-weight:600;"
+                        data-confirm="{{T $.Lang "admin.debug.certs.purge_confirm"}}">
+                  {{T $.Lang "admin.debug.purge_button"}}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="text-muted mb-0">{{T .Lang "admin.debug.certs.empty"}}</p>
+    {{end}}
+  </div>
+
+  <!-- SECTION 3: REGISTRATION REQUESTS -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:18px; font-weight:700; margin:0 0 4px; color:var(--idk-navy, #00057B);">
+          {{T .Lang "admin.debug.requests.title" (len .Requests)}}
+        </h2>
+        <p class="text-muted text-sm mb-0">{{T .Lang "admin.debug.requests.intro"}}</p>
+      </div>
+    </div>
+
+    {{if .Requests}}
+    <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "admin.debug.requests.table_aria"}}">
+      <table class="table" style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="border-bottom:2px solid #E2E8F0; text-align:left;">
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_id"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_type"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_entity"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_status"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_submitted_by"}}</th>
+            <th style="padding:10px;">{{T .Lang "admin.debug.requests.col_created"}}</th>
+            <th style="padding:10px; text-align:right;">{{T .Lang "admin.debug.requests.col_action"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Requests}}
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>{{.RequestID}}</code></td>
+            <td style="padding:10px;">{{.Type}}</td>
+            <td style="padding:10px;"><code>{{.WRPIdentifier}}</code></td>
+            <td style="padding:10px;">
+              {{if eq .Status "ACCEPTED"}}
+                <span class="idk-badge idk-badge--success">{{statusLabel $.Lang .Status}}</span>
+              {{else if eq .Status "REFUSED" "AUTO_REJECTED"}}
+                <span class="idk-badge idk-badge--danger">{{statusLabel $.Lang .Status}}</span>
+              {{else if eq .Status "UNDER_REVIEW"}}
+                <span class="idk-badge idk-badge--info">{{T $.Lang "admin.debug.requests.status_in_review"}}</span>
+              {{else}}
+                <span class="idk-badge">{{statusLabel $.Lang .Status}}</span>
+              {{end}}
+            </td>
+            <td style="padding:10px;">{{.SubmittedBy}}</td>
+            <td style="padding:10px;">{{datetime $.Lang .CreatedAt}}</td>
+            <td style="padding:10px; text-align:right;">
+              <form method="POST" action="/admin/debug/requests/{{.RequestID}}/delete" style="display:inline;" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <button type="submit" class="idk-btn idk-btn--sm" 
+                        style="background:#FEE2E2; color:#991B1B; border:1px solid #F87171; font-weight:600;"
+                        data-confirm="{{T $.Lang "admin.debug.requests.purge_confirm" .RequestID}}">
+                  {{T $.Lang "admin.debug.purge_button"}}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="text-muted mb-0">{{T .Lang "admin.debug.requests.empty"}}</p>
+    {{end}}
+  </div>
+
+  <!-- STATUS CHANGE CONFIRMATION MODAL -->
+  <dialog id="status-confirm-modal" style="border:none; border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.2); padding:0; max-width:540px; width:90%;">
+    <div style="padding:20px; border-bottom:1px solid #E2E8F0; background:#F8FAFC;">
+      <h3 style="margin:0; font-size:18px; font-weight:700; color:var(--idk-navy, #00057B);">
+        {{T .Lang "admin.debug.modal.title"}}
+      </h3>
+    </div>
+    <form id="modal-status-form" method="POST" action="" data-single-submit>
+      <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+      <input type="hidden" name="status" id="modal-target-status" value="">
+      <div style="padding:20px;">
+        <p style="margin:0 0 12px; font-size:14px;">
+          {{T .Lang "admin.debug.modal.entity_label"}} <strong id="modal-entity-name"></strong> (<code><span id="modal-entity-id"></span></code>)
+        </p>
+        <div style="background:#F1F5F9; border-radius:6px; padding:12px; margin-bottom:16px; font-size:14px;">
+          <div>{{T .Lang "admin.debug.modal.transition_label"}} <strong id="modal-transition-from"></strong> ➔ <strong id="modal-transition-to" style="color:#2563EB;"></strong></div>
+        </div>
+        <div id="modal-consequence-box" style="border-radius:6px; padding:14px; margin-bottom:16px; font-size:13px; line-height:1.5;">
+          <!-- Filled in by JavaScript -->
+        </div>
+      </div>
+      <div style="padding:12px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="idk-btn idk-btn--secondary idk-btn--sm" data-action="closeStatusConfirmModal">{{T .Lang "admin.common.cancel"}}</button>
+        <button type="submit" id="modal-submit-btn" class="idk-btn idk-btn--primary idk-btn--sm">{{T .Lang "admin.debug.modal.submit"}}</button>
+      </div>
+    </form>
+  </dialog>
+
+  {{template "i18n-js" (dict "Lang" .Lang "Prefix" "admin.js.")}}
+  {{template "safe-html-js"}}
+  <script src="/static/js/admin-debug.js" defer></script>
+
+</div>
+{{end}}

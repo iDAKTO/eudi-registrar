@@ -1,0 +1,3 @@
+[
+  {"file": "new_request.html", "text": "placeholder=[\"custom_claim\"] [\"address\", \"locality\"] user_id", "reason": "Technical example of claim paths of an attestation outside the catalogue: schema identifiers, entered as is, identical in every language."}
+]

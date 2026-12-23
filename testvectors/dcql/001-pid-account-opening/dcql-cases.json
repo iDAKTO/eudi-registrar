@@ -1,0 +1,339 @@
+[
+  {
+    "id": "OK-01",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["family_name"]},
+            {"path": ["given_name"]},
+            {"path": ["birthdate"]}
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R2",
+    "explanation": "simple subset of authorised claims"
+  },
+  {
+    "id": "OK-02",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["place_of_birth", "country"]},
+            {"path": ["nationalities", null]}
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R2",
+    "explanation": "nested claim and array with null wildcard"
+  },
+  {
+    "id": "OK-03",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["nationalities", 0]}
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R2",
+    "explanation": "index covered by the null wildcard of the WRPRC"
+  },
+  {
+    "id": "OK-04",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "age",
+          "format": "mso_mdoc",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.pid.1"
+          },
+          "claims": [
+            {
+              "path": ["eu.europa.ec.eudi.pid.1", "age_over_18"],
+              "intent_to_retain": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R2",
+    "explanation": "mdoc namespace and element declared"
+  },
+  {
+    "id": "OK-05",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"id": "fn", "path": ["family_name"]},
+            {"id": "gn", "path": ["given_name"]},
+            {"id": "bd", "path": ["birthdate"]}
+          ],
+          "claim_sets": [
+            ["fn", "gn", "bd"],
+            ["fn", "bd"]
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R4",
+    "explanation": "all claim_sets options are fully covered"
+  },
+  {
+    "id": "OK-06",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          }
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R3",
+    "explanation": "credential query without claims: credential authorised by the WRPRC (OpenID4VP 1.0 §6.1)"
+  },
+  {
+    "id": "OK-07",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {
+              "path": ["family_name"],
+              "values": ["DUPONT", "MARTIN"]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "OK",
+    "rule": "R6",
+    "explanation": "claims with values: restriction outside the verdict, displayed only (OpenID4VP 1.0 §6.3)"
+  },
+  {
+    "id": "KO-01",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["family_name"]},
+            {"path": ["email"]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R2",
+    "explanation": "R2 undeclared claim (exists in the catalogue but not in the WRPRC)"
+  },
+  {
+    "id": "KO-02",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["place_of_birth"]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R2",
+    "explanation": "R2 prefix: whole object requested while only country is authorised"
+  },
+  {
+    "id": "KO-03",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "age",
+          "format": "mso_mdoc",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.pid.1"
+          },
+          "claims": [
+            {"path": ["eu.europa.ec.eudi.pid.1", "birth_date"]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R2",
+    "explanation": "R2 mdoc: undeclared claim"
+  },
+  {
+    "id": "KO-04",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:2"]
+          },
+          "claims": [
+            {"path": ["family_name"]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R1",
+    "explanation": "R1 vct not allowed"
+  },
+  {
+    "id": "KO-05",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "dl",
+          "format": "mso_mdoc",
+          "meta": {
+            "doctype_value": "org.iso.18013.5.1.mDL"
+          },
+          "claims": [
+            {"path": ["org.iso.18013.5.1", "family_name"]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R1",
+    "explanation": "R1 doctype not allowed"
+  },
+  {
+    "id": "KO-06",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"id": "fn", "path": ["family_name"]},
+            {"id": "em", "path": ["email"]}
+          ],
+          "claim_sets": [
+            ["fn"],
+            ["fn", "em"]
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R4",
+    "explanation": "R4 claim_sets with an out-of-scope option (strict mode)"
+  },
+  {
+    "id": "KO-07",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["nationalities", null]}
+          ]
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R2",
+    "explanation": "R2 null requested while the WRPRC declares only an index"
+  },
+  {
+    "id": "KO-08",
+    "dcql_query": {
+      "credentials": [
+        {
+          "id": "pid",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:pid:1"]
+          },
+          "claims": [
+            {"path": ["family_name"]}
+          ]
+        },
+        {
+          "id": "unknown_cred",
+          "format": "dc+sd-jwt",
+          "meta": {
+            "vct_values": ["urn:eudi:unknown:1"]
+          },
+          "claims": [
+            {"path": ["some_claim"]}
+          ]
+        }
+      ],
+      "credential_sets": [
+        {
+          "options": [
+            ["pid"],
+            ["unknown_cred"]
+          ],
+          "required": true
+        }
+      ]
+    },
+    "expected": "KO",
+    "rule": "R5",
+    "explanation": "R5 required credential_sets entry references a non-compliant credential: unknown_cred"
+  }
+]

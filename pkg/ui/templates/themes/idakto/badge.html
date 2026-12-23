@@ -1,0 +1,31 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "badge"}}
+{{$v := "info"}}
+{{$statusClass := ""}}
+{{$label := .Label}}
+{{if or (eq .Status "ACTIVE") (eq .Status "ISSUED") (eq .Variant "success")}}
+  {{$v = "success"}}
+  {{if not $label}}
+    {{if eq .Status "ACTIVE"}}{{$label = statusLabel .Lang "ACTIVE"}}{{else}}{{$label = statusLabel .Lang "ISSUED"}}{{end}}
+  {{end}}
+  {{if eq .Status "ACTIVE"}}{{$statusClass = " badge-active"}}{{end}}
+{{else if or (eq .Status "SUSPENDED") (eq .Status "PENDING") (eq .Variant "warning")}}
+  {{$v = "warning"}}
+  {{if not $label}}
+    {{if eq .Status "SUSPENDED"}}{{$label = statusLabel .Lang "SUSPENDED"}}{{else}}{{$label = statusLabel .Lang "PENDING"}}{{end}}
+  {{end}}
+  {{if eq .Status "SUSPENDED"}}{{$statusClass = " badge-suspended"}}{{end}}
+{{else if or (eq .Status "REVOKED") (eq .Status "CANCELLED") (eq .Variant "danger")}}
+  {{$v = "danger"}}
+  {{if not $label}}
+    {{if eq .Status "REVOKED"}}{{$label = statusLabel .Lang "REVOKED"}}{{else}}{{$label = statusLabel .Lang "CANCELLED"}}{{end}}
+  {{end}}
+  {{if eq .Status "REVOKED"}}{{$statusClass = " badge-revoked"}}{{end}}
+{{else if not $label}}
+  {{$label = statusLabel .Lang .Status}}
+{{end}}
+<span class="idk-badge idk-badge--{{$v}}{{$statusClass}}{{if .Class}} {{.Class}}{{end}}">{{$label}}</span>
+{{end}}

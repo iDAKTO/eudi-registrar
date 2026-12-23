@@ -1,0 +1,319 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "declarant.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "declarant.breadcrumb.portal"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-4">
+    <div class="col-12 col-md-7">
+      <h1 style="font-size:26px; margin:0 0 8px;">
+        {{if eq .User.Role "admin"}}
+          {{T .Lang "declarant.home.title_admin"}}
+        {{else}}
+          {{T .Lang "declarant.home.title_declarant"}}
+        {{end}}
+      </h1>
+      <p class="lead text-muted mb-0">
+        {{if eq .User.Role "admin"}}
+          {{T .Lang "declarant.home.lead_admin"}}
+        {{else}}
+          {{T .Lang "declarant.home.lead_declarant"}}
+        {{end}}
+      </p>
+    </div>
+    <div class="col-12 col-md-5 text-right">
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        {{if eq .User.Role "admin"}}
+          <button type="button" class="idk-btn idk-btn--primary" data-modal-open="invite-modal">
+            {{T .Lang "declarant.home.invite_user"}}
+          </button>
+          <a href="/admin/accounts?lang={{.Lang}}" class="idk-btn idk-btn--secondary">
+            {{T .Lang "declarant.home.manage_accounts"}}
+          </a>
+        {{else}}
+          {{if eq .User.Role "declarant"}}{{template "link-button" (dict "Href" (printf "/declarant/new-request?lang=%s" .Lang) "Variant" "primary" "Label" (T .Lang "declarant.home.new_request"))}}{{end}}
+          {{template "link-button" (dict "Href" (printf "/declarant/certificates?lang=%s" .Lang) "Variant" "secondary" "Label" (T .Lang "declarant.home.my_certs"))}}
+        {{end}}
+      </div>
+    </div>
+  </div>
+
+  {{if .Unreadable}}
+  {{template "alert" (dict "Type" "warning" "Class" "mb-3" "Message" .Unreadable)}}
+  {{end}}
+
+  {{if eq .User.Role "admin"}}
+  <!-- Administration & entitlements block for admins -->
+  <div class="card p-4 mb-4" style="border-left: 5px solid var(--idk-orange); background: #ffffff; box-shadow: 0 4px 12px rgba(0, 5, 123, 0.06);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+      <div style="flex:1; min-width:min(300px,100%);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="idk-badge idk-badge--warning" style="background:#FFF5EC; color:#9A3412; font-weight:700; padding:4px 12px; border-radius:50px;">{{T .Lang "declarant.home.admin.badge"}}</span>
+          <span class="text-sm text-muted">{{T .Lang "declarant.home.admin.subtitle"}}</span>
+        </div>
+        <h2 style="font-size:22px; font-weight:700; color:var(--idk-navy); margin:0 0 8px;">{{T .Lang "declarant.home.admin.heading"}}</h2>
+        <p style="font-size:14px; color:#475569; line-height:1.6; margin:0 0 16px;">
+          {{T .Lang "declarant.home.admin.text"}}
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="idk-btn idk-btn--primary" data-modal-open="invite-modal">
+            {{T .Lang "declarant.home.admin.invite_account"}}
+          </button>
+          <a href="/admin/accounts?lang={{.Lang}}" class="idk-btn idk-btn--secondary">
+            {{T .Lang "declarant.home.admin.view_accounts"}}
+          </a>
+          <a href="/operator?lang={{.Lang}}" class="idk-btn idk-btn--tertiary">
+            {{T .Lang "declarant.home.admin.queue"}}
+          </a>
+          <a href="/admin/audit?lang={{.Lang}}" class="idk-btn idk-btn--tertiary">
+            {{T .Lang "declarant.home.admin.audit"}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{end}}
+
+  <!-- KPI Cards -->
+  <div class="grid-row grid-row--gutters mb-4">
+    <div class="col-12 col-sm-4 mb-3">
+      <div class="tile">
+        <p class="tile__title" style="color:#00057B;">{{num .Lang (len .WRPs)}}</p>
+        <p class="tile__desc">{{T .Lang "declarant.home.kpi.wrps"}}</p>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+      <div class="tile">
+        <p class="tile__title" style="color:#b45309;">{{num .Lang .PendingRequestsCount}}</p>
+        <p class="tile__desc">{{T .Lang "declarant.home.kpi.pending"}}</p>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4 mb-3">
+      <div class="tile">
+        <p class="tile__title" style="color:#15803d;">{{num .Lang .ActiveCertsCount}}</p>
+        <p class="tile__desc">{{T .Lang "declarant.home.kpi.certs" .ActiveWRPACCount .ActiveWRPRCCount}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Your relying parties -->
+  <section aria-labelledby="wrps-title" class="mb-6">
+    <h2 id="wrps-title" style="font-size:20px;" class="mb-3">{{T .Lang "declarant.home.wrps.heading"}}</h2>
+
+    {{if eq (len .WRPs) 0}}
+    {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "declarant.home.wrps.empty_title") "Message" (T .Lang "declarant.home.wrps.empty_text"))}}
+    {{if eq .User.Role "declarant"}}
+    <p>
+      {{template "link-button" (dict "Href" (printf "/declarant/new-request?lang=%s" .Lang) "Variant" "secondary" "Label" (T .Lang "declarant.home.wrps.first_request"))}}
+    </p>
+    {{end}}
+    {{else}}
+    <div class="grid-row grid-row--gutters">
+      {{range .WRPs}}
+      <div class="col-12 mb-3">
+        <div class="card p-3">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;" class="mb-1">
+                <h3 style="font-size:18px; margin:0;">{{.LegalName}}</h3>
+                {{template "badge" (dict "Lang" $.Lang "Status" .Status)}}
+                {{if .IsPSB}}{{template "badge" (dict "Variant" "info" "Label" (T $.Lang "declarant.home.wrps.psb_badge"))}}{{end}}
+              </div>
+              <p class="text-xs text-muted mb-2">
+                {{T $.Lang "declarant.home.wrps.uri_label"}} <code>{{.Identifier}}</code> &bull; {{T $.Lang "declarant.label.country"}} <strong>{{country $.Lang .Country}}</strong> &bull; {{T $.Lang "declarant.home.wrps.services_label"}} <strong>{{num $.Lang (len .Services)}}</strong> &bull; {{T $.Lang "declarant.home.wrps.wrpac_label"}} <strong style="color:#00057B;">{{TN $.Lang "declarant.home.wrps.wrpac_active" .ActiveWRPACCount}}</strong> &bull; {{T $.Lang "declarant.home.wrps.wrprc_label"}} <strong style="color:#00057B;">{{TN $.Lang "declarant.home.wrps.wrprc_active" .ActiveWRPRCCount}}</strong>
+              </p>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              {{if eq $.User.Role "declarant"}}{{template "link-button" (dict "Href" (printf "/declarant/new-request?from_wrp=%s&lang=%s" .Identifier $.Lang) "Variant" "primary" "Size" "sm" "Label" (T $.Lang "declarant.home.wrps.new_wrprc"))}}{{end}}
+              {{template "link-button" (dict "Href" (printf "/declarant/certificates?wrp=%s&lang=%s" .Identifier $.Lang) "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "declarant.home.wrps.certificates"))}}
+              {{template "link-button" (dict "Href" (printf "/wrp/%s?lang=%s" .Identifier $.Lang) "Variant" "tertiary" "Size" "sm" "Label" (T $.Lang "declarant.home.wrps.public_record"))}}
+            </div>
+          </div>
+
+          {{$wrprcs := .WRPRCCertificates}}
+          {{if gt (len $wrprcs) 0}}
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid #E2E8F0; width:100%;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:13px; font-weight:700; color:#00057B;">
+                {{T $.Lang "declarant.home.wrps.wrprc_heading" (len $wrprcs)}}
+              </span>
+              <a href="/declarant/certificates?wrp={{.Identifier}}&lang={{$.Lang}}" style="font-size:12px; font-weight:600; color:#00057B; text-decoration:underline;">
+                {{T $.Lang "declarant.home.wrps.manage_all"}}
+              </a>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              {{$wrp := .}}
+              {{range $wrprcs}}
+              <div style="display:flex; justify-content:space-between; align-items:center; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:8px 12px; font-size:13px; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  {{if eq .Status "VALID"}}
+                    {{template "badge" (dict "Variant" "success" "Label" (T $.Lang "common.cert_status_valid"))}}
+                  {{else}}
+                    {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "common.cert_status_revoked"))}}
+                  {{end}}
+                  <span style="font-weight:600; color:#00057B;">{{$wrp.FindServiceName .ServiceID}}</span>
+                  <span class="text-muted" style="font-size:12px;">
+                    {{if .RevokedAt}}{{T $.Lang "declarant.home.wrprc.meta_revoked" .ID (date $.Lang .IssuedAt) (date $.Lang .RevokedAt)}}{{else}}{{T $.Lang "declarant.home.wrprc.meta" .ID (date $.Lang .IssuedAt)}}{{end}}
+                  </span>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <a href="/declarant/certificates/download-wrprc/{{.ID}}?wrp={{$wrp.Identifier}}" class="btn" style="padding:3px 10px; font-size:12px; background:#ffffff; border:1px solid #CBD5E1; border-radius:4px; text-decoration:none; color:#1E293B; font-weight:600;">
+                    {{T $.Lang "declarant.wrprc.download_jwt"}}
+                  </a>
+                  <a href="/declarant/certificates?wrp={{$wrp.Identifier}}&lang={{$.Lang}}" class="btn" style="padding:3px 10px; font-size:12px; background:#EEF0FF; border:1px solid #CBD5E1; border-radius:4px; text-decoration:none; color:#00057B; font-weight:600;">
+                    {{T $.Lang "declarant.home.wrprc.details"}}
+                  </a>
+                </div>
+              </div>
+              {{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+    {{end}}
+  </section>
+
+  <!-- Section 2: Request history -->
+  <section aria-labelledby="requests-title" class="mb-6">
+    <h2 id="requests-title" style="font-size:20px;" class="mb-3">{{T .Lang "declarant.home.requests.heading"}}</h2>
+
+    {{if eq (len .Requests) 0}}
+    {{template "alert" (dict "Type" "info" "Message" (T .Lang "declarant.home.requests.empty"))}}
+    {{else}}
+    <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "declarant.home.requests.aria"}}">
+      <table class="table table--sticky-action" aria-label="{{T .Lang "declarant.home.requests.aria"}}">
+        <caption>{{T .Lang "declarant.home.requests.caption"}}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_number"}}</th>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_type"}}</th>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_org"}}</th>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_date"}}</th>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_status"}}</th>
+            <th scope="col">{{T .Lang "declarant.home.requests.col_actions"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Requests}}
+          <tr>
+            <td><a href="/declarant/requests/{{.RequestID}}?lang={{$.Lang}}"><code>{{.RequestID}}</code></a></td>
+            <td title="{{.Type}}">{{requestType $.Lang .Type}}</td>
+            <td><strong>{{.LegalName}}</strong></td>
+            <td>{{datetime $.Lang .CreatedAt}}</td>
+            <td>
+              {{template "badge" (dict "Lang" $.Lang "Status" .Status)}}
+              {{if and .HeldReason (eq .Status "UNDER_REVIEW")}}<div class="text-xs text-muted" style="margin-top:2px;">{{T $.Lang "declarant.home.requests.held"}}</div>{{end}}
+            </td>
+            <td>
+              <a href="/declarant/requests/{{.RequestID}}?lang={{$.Lang}}" class="text-sm">
+                {{T $.Lang "declarant.home.requests.details"}}
+              </a>
+              {{if and $.User (isStaff $.User)}}
+              <br>
+              <a href="/operator/requests/{{.RequestID}}?lang={{$.Lang}}" class="text-sm" style="color:#00057B; font-weight:700;">
+                {{T $.Lang "declarant.home.requests.review"}}
+              </a>
+              {{end}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{end}}
+  </section>
+
+  {{if eq .User.Role "admin"}}
+  <!-- Invite user modal -->
+  <dialog id="invite-modal" style="border:none; border-radius:12px; padding:0; max-width:620px; width:92%; box-shadow:0 20px 40px rgba(0,5,123,0.25);">
+    <div style="padding:28px; background:#fff; font-family:var(--idk-font, 'Poppins', sans-serif);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #E2E8F0; padding-bottom:14px;">
+        <h3 style="font-size:20px; font-weight:700; color:var(--idk-navy, #00057B); margin:0;">
+          {{T .Lang "declarant.home.invite.title"}}
+        </h3>
+        <button type="button" data-modal-close="invite-modal" style="background:none; border:none; font-size:26px; cursor:pointer; color:#64748B; line-height:1;">&times;</button>
+      </div>
+
+      <p style="font-size:14px; color:#475569; margin:0 0 20px; line-height:1.5;">
+        {{T .Lang "declarant.home.invite.intro"}}
+      </p>
+
+      <form method="POST" action="/admin/accounts/invite" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-email">
+            {{T .Lang "declarant.home.invite.email_label"}} <span style="color:#DC2626;">*</span>
+          </label>
+          <input type="email" id="invite-email" name="email" required placeholder="{{T .Lang "declarant.home.invite.email_placeholder"}}"
+                 style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; box-sizing:border-box;">
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-role">
+            {{T .Lang "declarant.home.invite.role_label"}} <span style="color:#DC2626;">*</span>
+          </label>
+          <select id="invite-role" name="role" required
+                  style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; background:#fff; box-sizing:border-box;">
+            <option value="operator">{{T .Lang "declarant.home.invite.role_operator"}}</option>
+            <option value="admin">{{T .Lang "declarant.home.invite.role_admin"}}</option>
+            <option value="declarant" selected>{{T .Lang "declarant.home.invite.role_declarant"}}</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-wrp">
+            {{T .Lang "declarant.home.invite.wrp_label"}}
+          </label>
+          <input type="text" id="invite-wrp" name="wrp_identifiers" placeholder="{{T .Lang "declarant.home.invite.wrp_placeholder"}}"
+                 style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; box-sizing:border-box;">
+          <small style="display:block; font-size:12px; color:#64748B; margin-top:4px;">{{T .Lang "declarant.home.invite.wrp_help"}}</small>
+        </div>
+
+        <div style="margin-bottom:24px; background:#F8FAFC; padding:16px; border-radius:8px; border:1px solid #E2E8F0;">
+          <span style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:10px;">
+            {{T .Lang "declarant.home.invite.providers_label"}}
+          </span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+              <input type="checkbox" name="providers" value="google" checked style="width:18px; height:18px; accent-color:#00057B;">
+              <span><strong>Google</strong> {{T .Lang "declarant.home.invite.google_hint"}}</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+              <input type="checkbox" name="providers" value="entraid" checked style="width:18px; height:18px; accent-color:#00057B;">
+              <span><strong>Microsoft Entra ID</strong></span>
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+              <input type="checkbox" name="providers" value="keycloak" checked style="width:18px; height:18px; accent-color:#00057B;">
+              <span><strong>Keycloak</strong></span>
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:12px; border-top:1px solid #E2E8F0; padding-top:18px;">
+          <button type="button" data-modal-close="invite-modal" 
+                  class="idk-btn idk-btn--tertiary">
+            {{T .Lang "declarant.shared.cancel"}}
+          </button>
+          <button type="submit" class="idk-btn idk-btn--primary">
+            {{T .Lang "declarant.home.invite.submit"}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  {{end}}
+</div>
+{{end}}

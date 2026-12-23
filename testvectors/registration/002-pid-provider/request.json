@@ -1,0 +1,81 @@
+{
+  "requestId": "req-vector-002-pid-provider",
+  "type": "CREATE",
+  "wrpIdentifier": "FR-SIREN-000000067",
+  "status": "APPLIED",
+  "submittedBy": "declarant_demo",
+  "submittedAt": "2026-10-22T08:00:00Z",
+  "baseVersion": 0,
+  "proposed": {
+    "identifier": "FR-SIREN-000000067",
+    "legalName": "DEMO PID Provider",
+    "tradeName": "DEMO PID Provider",
+    "identifiers": [
+      {
+        "type": "SIREN",
+        "value": "000000067"
+      }
+    ],
+    "country": "FR",
+    "url": "https://pid-provider.demo.example",
+    "isPSB": false,
+    "legalRepresentative": {
+      "name": "Demo Director",
+      "email": "contact@pid-provider.demo.example",
+      "phone": "+33 1 00 00 00 00",
+      "role": "Legal representative"
+    },
+    "noOtherNationalRegistration": false,
+    "supervisoryAuthority": {
+      "name": "Demo Data Protection Authority (DPA)",
+      "country": "FR",
+      "contact": {
+        "email": "dpo@demo.example"
+      },
+      "uri": "https://dpa.demo.example"
+    },
+    "contact": {
+      "email": "contact@pid-provider.demo.example",
+      "phone": "+33 1 00 00 00 00",
+      "uri": "https://pid-provider.demo.example/contact"
+    },
+    "registryURI": "",
+    "services": [
+      {
+        "serviceIdentifier": "srv-demo-pid-provider",
+        "serviceTradeName": "DEMO PID Provider",
+        "srvDescription": [
+          {
+            "lang": "fr",
+            "value": "Délivrance de l'attestation PID de démonstration (Person Identification Data) pour le portefeuille européen d'identité numérique (EUDI Wallet)"
+          },
+          {
+            "lang": "en",
+            "value": "Issuance of demonstration PID (Person Identification Data) attestation for the European Digital Identity Wallet (EUDI Wallet)"
+          }
+        ],
+        "entitlements": [
+          "PID_Provider"
+        ],
+        "providesAttestations": [
+          {
+            "format": "mso_mdoc",
+            "type": "eu.europa.ec.eudi.pid.1"
+          },
+          {
+            "format": "dc+sd-jwt",
+            "type": "urn:eudi:pid:1"
+          }
+        ],
+        "status": "ACTIVE"
+      }
+    ],
+    "version": 0,
+    "status": "REGISTERED",
+    "registeredAt": "0001-01-01T00:00:00Z",
+    "updatedAt": "0001-01-01T00:00:00Z"
+  },
+  "history": null,
+  "createdAt": "0001-01-01T00:00:00Z",
+  "updatedAt": "2026-12-22T06:58:24.361821Z"
+}

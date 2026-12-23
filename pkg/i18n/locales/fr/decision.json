@@ -1,0 +1,7 @@
+{
+  "_meta": {
+    "language": "fr",
+    "status": "translated"
+  },
+  "decision.error.already_registered": "Impossible d'accepter la demande : une organisation est déjà enregistrée sous cet identifiant. Refusez cette demande de création."
+}

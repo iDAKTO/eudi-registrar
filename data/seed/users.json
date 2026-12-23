@@ -1,0 +1,36 @@
+[
+  {
+    "username": "alice",
+    "displayName": "Alice Dupont (Bank & Intermediary)",
+    "email": "alice@acme-bank.example",
+    "role": "declarant",
+    "wrpIdentifiers": [
+      "FR-SIREN-000000018",
+      "FR-SIREN-000000042"
+    ]
+  },
+  {
+    "username": "bob",
+    "displayName": "Bob Martin (Public Sector & PID)",
+    "email": "bob@public-sector.example",
+    "role": "declarant",
+    "wrpIdentifiers": [
+      "FR-SIREN-000000034",
+      "FR-SIREN-000000091"
+    ]
+  },
+  {
+    "username": "claire",
+    "displayName": "Claire Bernard (Registrar Operator)",
+    "email": "claire@registrar.example.org",
+    "role": "operator",
+    "wrpIdentifiers": []
+  },
+  {
+    "username": "admin",
+    "displayName": "System Administrator",
+    "email": "admin@registrar.example.org",
+    "role": "admin",
+    "wrpIdentifiers": []
+  }
+]

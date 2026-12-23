@@ -1,0 +1,980 @@
+{
+  "newreq.breadcrumb.aria": {
+    "text": "you are here:",
+    "context": "New request form (declarant portal), breadcrumb: accessible name (aria-label) of the breadcrumb trail."
+  },
+  "newreq.breadcrumb.portal": {
+    "text": "Declarant Portal",
+    "context": "New request form (declarant portal), breadcrumb: link to the declarant portal.",
+    "max": 26
+  },
+  "newreq.breadcrumb.current": {
+    "text": "New request",
+    "context": "New request form (declarant portal), breadcrumb: current page.",
+    "max": 18
+  },
+  "newreq.title": {
+    "text": "Relying Party Registration Request",
+    "context": "New request form (declarant portal), main heading (h1)."
+  },
+  "newreq.lead": {
+    "text": "Preparation of the Wallet Relying Party application in line with consolidated Implementing Regulation (EU) 2025/848 and the ARF TS5 / ETSI TS 119 475 specifications.",
+    "context": "New request form (declarant portal), lead paragraph under the main heading."
+  },
+  "newreq.noscript": {
+    "text": "This form needs JavaScript: it shows one step at a time and checks each step. Turn JavaScript on in your browser to fill it in.",
+    "context": "New request form (declarant portal), message shown only when scripts are disabled in the browser (noscript)."
+  },
+  "newreq.catalog_error_title": {
+    "text": "Attestation catalogue unavailable",
+    "context": "New request form (declarant portal), title of the error alert shown when the attestation catalogue cannot be reached (the message below comes from the server)."
+  },
+  "newreq.shortcut.title": {
+    "text": "New request / change of intended uses for: {1}",
+    "context": "New request form (declarant portal), banner for an organisation already registered (simplified procedure): heading (h3); {1} = legal name of the organisation."
+  },
+  "newreq.shortcut.identity": {
+    "text": "Registered organisation (<code>{1}</code>) — <strong>Identity already registered and validated on {2} (version {3})</strong>. You do not need to enter it again.",
+    "context": "New request form (declarant portal), banner for an organisation already registered (simplified procedure): paragraph; {1} = identifier of the organisation (e.g. FR-SIREN-…), {2} = date of validation, {3} = version number of the registered identity.",
+    "html": true
+  },
+  "newreq.shortcut.simplified": {
+    "text": "<strong>Simplified procedure</strong>: configure your online services and the requested attestations (DCQL) directly. The operator will only review the declared purposes in order to issue your registration certificate (WRPRC).",
+    "context": "New request form (declarant portal), banner for an organisation already registered (simplified procedure): explanation of the simplified procedure (after a check-mark icon).",
+    "html": true
+  },
+  "newreq.shortcut.badge": {
+    "text": "Identity registered and validated",
+    "context": "New request form (declarant portal), banner for an organisation already registered (simplified procedure): badge.",
+    "max": 53
+  },
+  "newreq.blocked.title": {
+    "text": "Full process required for: {1}",
+    "context": "New request form (declarant portal), warning banner when the simplified procedure is not allowed (the reason below comes from the server); {1} = legal name of the organisation."
+  },
+  "newreq.js.step_service": {
+    "text": "Service declaration & intended uses",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: declaration of the online service and its intended uses (step 4, or step 1 of the simplified procedure)."
+  },
+  "newreq.js.step_summary_confirm": {
+    "text": "Summary and confirmation",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: last step of the simplified procedure (step 2)."
+  },
+  "newreq.js.step_identity": {
+    "text": "Legal identity of the organisation",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: step 1 of the full procedure."
+  },
+  "newreq.stepper.rep_short": {
+    "text": "Representative & power of attorney",
+    "context": "New request form (declarant portal), stepper, title of the next step shown on first display of the full procedure (step 2: legal representative and power of attorney)."
+  },
+  "newreq.js.step_rep": {
+    "text": "Legal representative & power of attorney",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: step 2 of the full procedure."
+  },
+  "newreq.js.step_dpa": {
+    "text": "Data Protection Authority & commitments",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: step 3 of the full procedure."
+  },
+  "newreq.js.step_summary_file": {
+    "text": "Summary and filing of the application",
+    "context": "New request form (declarant portal), title of a step, shown in the stepper (current and next step) and updated by the script when moving between steps: step 5 of the full procedure."
+  },
+  "newreq.identity.heading": {
+    "text": "1. Legal identity of the organisation (Annex I points 1 to 6, 11)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): heading (h2)."
+  },
+  "newreq.identity.intro": {
+    "text": "Information checked during the operator review before the WRPAC certificate is issued.",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): introduction."
+  },
+  "newreq.identity.legal_name": {
+    "text": "Official name",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label (required): official name of the WRP (Annex I, point 1)."
+  },
+  "newreq.identity.legal_name_placeholder": {
+    "text": "e.g. Banque Nationale de France SAS",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): placeholder of the company name field (fictitious example)."
+  },
+  "newreq.identity.trade_name": {
+    "text": "User-friendly name (trade name or service name)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label: user-friendly name of the WRP (Annex I, point 2: a trade name or a service name); long form, with the official explanation in brackets."
+  },
+  "newreq.identity.trade_name_placeholder": {
+    "text": "e.g. BNF Online",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): placeholder of the trade name field (fictitious example)."
+  },
+  "newreq.identity.country": {
+    "text": "Country of establishment",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label (list of countries)."
+  },
+  "newreq.identity.id_type": {
+    "text": "Identifier type (Annex I §3)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label (list of identifier types)."
+  },
+  "newreq.nothing_changed_title": {
+    "text": "Nothing to change",
+    "context": "New request form (declarant portal): title of the notice shown when a submitted change changes nothing."
+  },
+  "newreq.nothing_changed": {
+    "text": "What you submitted is the same as what is registered: no request was filed.",
+    "context": "New request form (declarant portal): text of the notice shown when a submitted change changes nothing."
+  },
+  "newreq.refused_title": {
+    "text": "Your submission was refused",
+    "context": "New request form (declarant portal): title of the error shown above the form when a submission is refused; the form keeps what was typed, except the uploaded file."
+  },
+  "newreq.identity.id_type_choose": {
+    "text": "Choose a type",
+    "context": "New request form (declarant portal), step 1: first, disabled entry of the list of identifier types, shown until the declarant picks a type."
+  },
+  "newreq.identity.id_type_siren": {
+    "text": "National number / SIREN (NTR)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: national trade register number (NTR; SIREN in France)."
+  },
+  "newreq.identity.id_type_vat": {
+    "text": "Intra-community VAT number (VAT)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: VAT number."
+  },
+  "newreq.identity.id_type_lei": {
+    "text": "Legal Entity Identifier (LEI)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: LEI."
+  },
+  "newreq.identity.id_type_eori": {
+    "text": "EORI customs number",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: EORI number."
+  },
+  "newreq.identity.id_type_euid": {
+    "text": "European Unique Identifier (EUID)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: EUID."
+  },
+  "newreq.identity.id_type_excise": {
+    "text": "Excise number",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: excise number."
+  },
+  "newreq.identity.id_type_tax": {
+    "text": "National tax number",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: tax reference number."
+  },
+  "newreq.identity.id_type_other": {
+    "text": "Other official identifier",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): option of the identifier type list: other identifier."
+  },
+  "newreq.identity.id_value": {
+    "text": "Registration number",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label (value of the identifier, required)."
+  },
+  "newreq.identity.id_value_placeholder": {
+    "text": "e.g. 000000091 or FR000000091",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): placeholder of the identifier value field (example of a French SIREN number)."
+  },
+  "newreq.identity.url": {
+    "text": "Official website of the WRP (Annex I §5)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label (required)."
+  },
+  "newreq.identity.is_psb": {
+    "text": "Public sector body (isPSB)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): check box label."
+  },
+  "newreq.identity.contact_heading": {
+    "text": "Official electronic contact details (Annex I §7)",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): heading (h3) of the contact block."
+  },
+  "newreq.identity.contact_help": {
+    "text": "At least one official electronic contact for the organisation must be provided (e-mail, phone or support URL).",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): help text of the contact block."
+  },
+  "newreq.identity.contact_email": {
+    "text": "Official e-mail",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label."
+  },
+  "newreq.field.phone": {
+    "text": "Phone",
+    "context": "New request form (declarant portal), field label: phone number (organisation contact, legal representative)."
+  },
+  "newreq.identity.contact_uri": {
+    "text": "Support / contact URL",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): field label."
+  },
+  "newreq.identity.next": {
+    "text": "Next step: Representative & power of attorney →",
+    "context": "New request form (declarant portal), step 1 (legal identity of the organisation): button to go to step 2.",
+    "max": 60
+  },
+  "newreq.rep.heading": {
+    "text": "2. Legal representative & power of attorney (art. 6(3)(b))",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): heading (h2)."
+  },
+  "newreq.rep.intro": {
+    "text": "Natural person authorised to act on behalf of the organisation. This information and these documents are strictly confidential, kept for 10 years (art. 10) and reserved for the operator review.",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): introduction."
+  },
+  "newreq.rep.name": {
+    "text": "Representative's full name",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): field label (required)."
+  },
+  "newreq.rep.name_placeholder": {
+    "text": "Jean Dupont",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): placeholder of the name field: a typical fictitious full name in the language of the page."
+  },
+  "newreq.rep.role": {
+    "text": "Position / Function",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): field label (required)."
+  },
+  "newreq.rep.role_placeholder": {
+    "text": "Chief Executive Officer / Authorised representative",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): placeholder of the position field."
+  },
+  "newreq.rep.email": {
+    "text": "Work e-mail address",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): field label (required)."
+  },
+  "newreq.rep.mandate_heading": {
+    "text": "Power of attorney supporting document (Kbis extract, delegation of authority or appointment deed)",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): heading (h3) of the power of attorney block (Kbis = extract from the French trade and companies register)."
+  },
+  "newreq.rep.mandate_ref": {
+    "text": "Document reference",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): field label (required for a new organisation)."
+  },
+  "newreq.rep.mandate_ref_placeholder": {
+    "text": "e.g. Kbis Paris registry no. 2026/894, CEO power of attorney dated 12/01/2026",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): placeholder of the document reference field (fictitious example, may be adapted to the national register)."
+  },
+  "newreq.rep.mandate_file": {
+    "text": "Supporting document",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): label of the file upload field."
+  },
+  "newreq.rep.mandate_file_help": {
+    "text": "Accepted formats: PDF, PNG, JPEG. Max size: 10 MB. Retention: 10 years (art. 10).",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): help text under the file upload label."
+  },
+  "newreq.rep.mandate_file_optional": {
+    "text": "(Optional if the original power of attorney has already been filed)",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): addition to the help text when the organisation is already registered."
+  },
+  "newreq.nav.previous": {
+    "text": "← Previous",
+    "context": "New request form (declarant portal), button to go back to the previous step.",
+    "max": 16
+  },
+  "newreq.rep.next": {
+    "text": "Next step: DPA & Art. 6(3)(d) →",
+    "context": "New request form (declarant portal), step 2 (legal representative and power of attorney): button to go to step 3 (data protection authority and declaration under Article 6(3)(d)).",
+    "max": 50
+  },
+  "newreq.dpa.heading": {
+    "text": "3. Data Protection Authority (DPA) & legal commitments",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): heading (h2)."
+  },
+  "newreq.dpa.intro": {
+    "text": "Designation of the competent supervisory authority under the GDPR and attestation of exclusive registration.",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): introduction."
+  },
+  "newreq.dpa.box_heading": {
+    "text": "Competent supervisory authority (DPA / Annex I §7)",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): heading (h3) of the authority block."
+  },
+  "newreq.dpa.name": {
+    "text": "Authority name",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): field label (pre-filled with the official name of the authority)."
+  },
+  "newreq.dpa.country": {
+    "text": "DPA country",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): field label (country code)."
+  },
+  "newreq.dpa.uri": {
+    "text": "URL of the DPA's official website",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): field label."
+  },
+  "newreq.dpa.email": {
+    "text": "Official e-mail address of the DPA",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): field label."
+  },
+  "newreq.dpa.phone": {
+    "text": "Official phone number of the DPA (international E.164 format)",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): field label."
+  },
+  "newreq.dpa.no_other_heading": {
+    "text": "No registration in another Member State (art. 6(3)(d))",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): heading (h4) of the sworn declaration."
+  },
+  "newreq.dpa.no_other_oath": {
+    "text": "I certify under oath that the above organisation <strong>has no active registration</strong> with another national Wallet Relying Party register of a European Union Member State within the meaning of Article 6(3)(d) of consolidated Implementing Regulation (EU) 2025/848.",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): label of the required check box (sworn declaration; the declarant must tick it).",
+    "html": true
+  },
+  "newreq.dpa.next": {
+    "text": "Next step: Services & intended uses →",
+    "context": "New request form (declarant portal), step 3 (data protection authority and commitments): button to go to step 4.",
+    "max": 60
+  },
+  "newreq.service.heading": {
+    "text": "{1}. Service declaration & attribute usage (Annex I points 7 to 10, 12)",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): heading (h2); {1} = number of the step (1 in the simplified procedure, 4 in the full procedure)."
+  },
+  "newreq.service.intro": {
+    "text": "Service definition, sector entitlements (10 entitlements) and bilingual purposes (FR/EN) of the data requested from the Wallet.",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): introduction."
+  },
+  "newreq.service.select_existing": {
+    "text": "Online service covered by this certificate:",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): label of the list of the organisation's existing services."
+  },
+  "newreq.service.new_option": {
+    "text": "+ Declare a new online service...",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): last option of the list of existing services."
+  },
+  "newreq.service.name": {
+    "text": "Online service name",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): field label (required)."
+  },
+  "newreq.service.name_placeholder": {
+    "text": "e.g. Account opening and identity verification",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): placeholder of the service name field."
+  },
+  "newreq.service.policy": {
+    "text": "Privacy policy URL (GDPR)",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): field label."
+  },
+  "newreq.service.purpose_fr": {
+    "text": "Purpose in French (Purpose FR)",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): label of the field for the purpose written in French (stored as is in the register)."
+  },
+  "newreq.service.purpose_fr_placeholder": {
+    "text": "e.g. Verification of the customer's identity when opening a bank account.",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): placeholder of the French purpose field (the field expects a French text; the example may stay in French)."
+  },
+  "newreq.service.purpose_en": {
+    "text": "Purpose in English (Purpose EN)",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): label of the field for the purpose written in English (stored as is in the register)."
+  },
+  "newreq.service.purpose_en_placeholder": {
+    "text": "e.g. Verification of customer identity for bank account opening.",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): placeholder of the English purpose field (the field expects an English text: keep the example in English)."
+  },
+  "newreq.service.domains_heading": {
+    "text": "Domain names linked to the service (SAN dNSName of the WRPAC certificate)",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): heading (h3) of the domain names block."
+  },
+  "newreq.service.domains_help": {
+    "text": "Enter the fully qualified host names (FQDN) used by this service (e.g. <code>auth.example.org</code>). No wildcard (*), no IP address. Maximum 10 domains. A DNS TXT challenge ownership check (<code>_eudi-registrar.&lt;domain&gt;</code>) will be required during review.",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): help text of the domain names block (example host name and name of the DNS TXT record to create; &lt;domain&gt; is the domain name).",
+    "html": true
+  },
+  "newreq.service.add_domain": {
+    "text": "+ Add a domain",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): button adding a domain name field.",
+    "max": 23
+  },
+  "newreq.js.domain_placeholder": {
+    "text": "e.g. auth.example.org",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): placeholder of a domain name field (example host name; rows are also added by the script)."
+  },
+  "newreq.js.domain_delete": {
+    "text": "Delete",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): tooltip of the button (✕) deleting a domain name field.",
+    "max": 16
+  },
+  "newreq.service.domain_limit": {
+    "text": "Maximum of 10 domains per service reached.",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): warning when 10 domain names are entered."
+  },
+  "newreq.ent.heading": {
+    "text": "Claimed entitlements (10 entitlements — Implementing Regulation (EU) 2025/848 Annex I §12 & Annex III)",
+    "context": "New request form (declarant portal), step 4, entitlements block: heading (h3)."
+  },
+  "newreq.ent.help": {
+    "text": "Select at least one entitlement. For any entitlement other than <em>Service_Provider</em>, indicate the authentic source from Annex III (Trusted List, Commission PID list, etc.).",
+    "context": "New request form (declarant portal), step 4, entitlements block: help text.",
+    "html": true
+  },
+  "newreq.ent.sp": {
+    "text": "Service provider (general verifier)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement Service_Provider."
+  },
+  "newreq.ent.sp_help": {
+    "text": "Accepted on the basis of declared documents (no external trusted list required).",
+    "context": "New request form (declarant portal), step 4, entitlements block: note under the Service_Provider entitlement."
+  },
+  "newreq.ent.pid": {
+    "text": "Person identification data provider (Art. 5a(18))",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement PID_Provider."
+  },
+  "newreq.ent.pid_source": {
+    "text": "Annex III source: reference on the list of PID providers published by the Commission",
+    "context": "New request form (declarant portal), step 4, entitlements block: placeholder of the authentic source field of PID_Provider."
+  },
+  "newreq.ent.pub_eaa": {
+    "text": "EAA issuer from or on behalf of a public sector body (Art. 45f(3))",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement PUB_EAA_Provider."
+  },
+  "newreq.ent.pub_eaa_source": {
+    "text": "Annex III source: listing on the Commission list of authentic-source EAA issuers",
+    "context": "New request form (declarant portal), step 4, entitlements block: placeholder of the authentic source field of PUB_EAA_Provider."
+  },
+  "newreq.ent.non_q_eaa": {
+    "text": "Issuer of non-qualified electronic attestations of attributes",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement Non_Q_EAA_Provider."
+  },
+  "newreq.ent.non_q_eaa_source": {
+    "text": "Annex III source: national verification procedure or Trusted List",
+    "context": "New request form (declarant portal), step 4, entitlements block: placeholder of the authentic source field of Non_Q_EAA_Provider."
+  },
+  "newreq.ent.qeaa": {
+    "text": "Qualified trust service provider issuing qualified EAAs",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement QEAA_Provider."
+  },
+  "newreq.ent.qeaa_source": {
+    "text": "Annex III source: national eIDAS Trusted List (Art. 22)",
+    "context": "New request form (declarant portal), step 4, entitlements block: placeholder of the authentic source field of QEAA_Provider."
+  },
+  "newreq.ent.qcert_esig": {
+    "text": "(Provider of qualified certificates for electronic signatures — TL)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement QCert_for_ESig_Provider (TL = trusted list)."
+  },
+  "newreq.ent.qcert_eseal": {
+    "text": "(Provider of qualified certificates for electronic seals — TL)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement QCert_for_ESeal_Provider (TL = trusted list)."
+  },
+  "newreq.ent.rqsigcds": {
+    "text": "(Provider managing remote qualified electronic signature creation devices — TL)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement rQSigCDs_Provider (TL = trusted list)."
+  },
+  "newreq.ent.rqsealcds": {
+    "text": "(Provider managing remote qualified electronic seal creation devices — TL)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement rQSealCDs_Provider (TL = trusted list)."
+  },
+  "newreq.ent.esig_eseal": {
+    "text": "(Non-qualified remote signature or seal creation)",
+    "context": "New request form (declarant portal), step 4, entitlements block: description shown after the technical code of the entitlement ESig_ESeal_Creation_Provider."
+  },
+  "newreq.subent.heading": {
+    "text": "Sector-specific sub-entitlements (ETSI TS 119 475 Annex A.3)",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): heading (h3)."
+  },
+  "newreq.subent.help": {
+    "text": "Applies in particular to payment service providers (PSD2 / PSR) or national sub-entitlements. Identifiers are inserted as URIs in the WRPRC.",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): help text."
+  },
+  "newreq.subent.psp_as": {
+    "text": "<code>psp-as</code>: Account Servicing PSP",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): check box label: technical code (unchanged) and type of payment service provider.",
+    "html": true
+  },
+  "newreq.subent.psp_pi": {
+    "text": "<code>psp-pi</code>: Payment Initiation PSP",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): check box label: technical code (unchanged) and type of payment service provider.",
+    "html": true
+  },
+  "newreq.subent.psp_ai": {
+    "text": "<code>psp-ai</code>: Account Information PSP",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): check box label: technical code (unchanged) and type of payment service provider.",
+    "html": true
+  },
+  "newreq.subent.psp_ic": {
+    "text": "<code>psp-ic</code>: PSPs issuing payment cards",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): check box label: technical code (unchanged) and type of payment service provider.",
+    "html": true
+  },
+  "newreq.subent.custom": {
+    "text": "Other sub-entitlements (full URIs or custom identifiers, one per line):",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): label of the free text field."
+  },
+  "newreq.subent.custom_placeholder": {
+    "text": "e.g. https://uri.etsi.org/19475/SubEntitlement/psp/custom-role",
+    "context": "New request form (declarant portal), step 4, sector sub-entitlements block (ETSI TS 119 475): placeholder of the free text field (keep the URI)."
+  },
+  "newreq.provided.heading": {
+    "text": "Provided attestations (mandatory for PID & EAA issuers)",
+    "context": "New request form (declarant portal), step 4, provided attestations block (attestation issuers): heading (h3)."
+  },
+  "newreq.provided.help": {
+    "text": "Every attestation provider must declare at least one attestation it issues. These declarations are signed in the block <code>provides_attestations</code> of its WRPRC.",
+    "context": "New request form (declarant portal), step 4, provided attestations block (attestation issuers): help text.",
+    "html": true
+  },
+  "newreq.provided.custom_option": {
+    "text": "Other attestation (off-catalogue)…",
+    "context": "New request form (declarant portal), step 4, provided attestations block (attestation issuers): last option of the list of catalogue attestations (opens the off-catalogue form)."
+  },
+  "newreq.provided.add": {
+    "text": "+ Add a provided attestation",
+    "context": "New request form (declarant portal), step 4, provided attestations block (attestation issuers): button.",
+    "max": 45
+  },
+  "newreq.provided.custom_heading": {
+    "text": "Declare a provided attestation outside the catalogue",
+    "context": "New request form (declarant portal), step 4, provided attestations block (attestation issuers): heading (h4) of the off-catalogue form."
+  },
+  "newreq.custom.cancel": {
+    "text": "Cancel",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): link-style button closing the form.",
+    "max": 16
+  },
+  "newreq.custom.warning": {
+    "text": "This attestation is not listed in the attestation catalogue of this deployment. It will produce a non-blocking warning (WARN).",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): warning (after a warning icon)."
+  },
+  "newreq.custom.type": {
+    "text": "Type / vct / docType",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): field label (technical type of the attestation)."
+  },
+  "newreq.custom.type_placeholder": {
+    "text": "e.g. urn:custom:vct:1 or com.custom.doc.1",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): placeholder of the type field (keep the technical identifiers)."
+  },
+  "newreq.custom.format": {
+    "text": "Attestation format",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): field label (list of formats)."
+  },
+  "newreq.custom.confirm": {
+    "text": "Confirm the off-catalogue addition",
+    "context": "New request form (declarant portal), step 4, off-catalogue attestation form (provided or requested attestation): button.",
+    "max": 55
+  },
+  "newreq.requested.legend": {
+    "text": "Attestations and documents requested from the Wallet (Annex I §9 — attestation catalogue)",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): legend of the block."
+  },
+  "newreq.requested.help": {
+    "text": "Declare one or more documents needed for your purpose (e.g. PID + driving licence, or PID + bank attestation). For each document, tick only the strictly proportionate attributes.",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): help text."
+  },
+  "newreq.requested.add_label": {
+    "text": "+ Add an additional document / attestation:",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): label of the list of catalogue attestations."
+  },
+  "newreq.requested.custom_option": {
+    "text": "Other attestation (off-catalogue)...",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): last option of the list of catalogue attestations (opens the off-catalogue form)."
+  },
+  "newreq.requested.add": {
+    "text": "+ Add to the file",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): button adding the selected attestation.",
+    "max": 28
+  },
+  "newreq.requested.custom_heading": {
+    "text": "Declare an attestation outside the catalogue",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): heading (h4) of the off-catalogue form."
+  },
+  "newreq.requested.claims_label": {
+    "text": "Claim paths (one per line, e.g. <code>[\"address\",\"locality\"]</code> or simple name)",
+    "context": "New request form (declarant portal), step 4, attestations requested from the Wallet (relying parties with the Service_Provider entitlement): label of the field listing the attribute (claim) paths of an off-catalogue attestation (keep the JSON example).",
+    "html": true
+  },
+  "newreq.service.back_to_certs": {
+    "text": "← Cancel / Back to certificates",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): button of the simplified procedure going back to the certificates page.",
+    "max": 50
+  },
+  "newreq.service.next": {
+    "text": "Next step: Summary →",
+    "context": "New request form (declarant portal), step 4 (service declaration and intended uses): button to go to the summary step.",
+    "max": 32
+  },
+  "newreq.summary.heading_short": {
+    "text": "2. Summary and confirmation",
+    "context": "New request form (declarant portal), summary step: heading (h2) in the simplified procedure."
+  },
+  "newreq.summary.heading_full": {
+    "text": "5. Summary and filing of the application",
+    "context": "New request form (declarant portal), summary step: heading (h2) in the full procedure."
+  },
+  "newreq.summary.intro": {
+    "text": "The system automatically sorts the information into two categories:",
+    "context": "New request form (declarant portal), summary step: introduction of the two blocks below."
+  },
+  "newreq.summary.identity_ok_heading": {
+    "text": "Legal identity registered and validated (WRPAC active)",
+    "context": "New request form (declarant portal), summary step: heading (h4) of the identity block, simplified procedure (after a check-mark icon)."
+  },
+  "newreq.summary.identity_ok_text": {
+    "text": "The organisation, its legal registration and the representative's power of attorney have already been reviewed by an operator.",
+    "context": "New request form (declarant portal), summary step: text of the identity block, simplified procedure."
+  },
+  "newreq.summary.company_name": {
+    "text": "Official name: <strong>{1}</strong>",
+    "context": "New request form (declarant portal), summary step: list item; {1} = official name of the WRP (Annex I, point 1).",
+    "html": true
+  },
+  "newreq.summary.identifier": {
+    "text": "Identifier: <code>{1}</code>",
+    "context": "New request form (declarant portal), summary step: list item; {1} = identifier of the organisation.",
+    "html": true
+  },
+  "newreq.summary.representative": {
+    "text": "Representative: {1}",
+    "context": "New request form (declarant portal), summary step: list item; {1} = name of the legal representative (may be empty)."
+  },
+  "newreq.summary.wrp_status": {
+    "text": "WRP status: {1}",
+    "context": "New request form (declarant portal), summary step: list item; {1} = status of the relying party (e.g. Registered)."
+  },
+  "newreq.summary.operator_heading": {
+    "text": "Identity verification (Operator)",
+    "context": "New request form (declarant portal), summary step: heading (h4) of the identity block, full procedure."
+  },
+  "newreq.summary.operator_text": {
+    "one": "Sent to the registrar to check the power of attorney and legal documents. <strong>Regulatory deadline: {1} working day</strong> (art. 6(2)).",
+    "other": "Sent to the registrar to check the power of attorney and legal documents. <strong>Regulatory deadline: {1} working days</strong> (art. 6(2)).",
+    "context": "New request form (declarant portal), summary step: text of the identity block, full procedure; {1} = response time in working days (setting, 10 by default).",
+    "html": true
+  },
+  "newreq.summary.op_item_company": {
+    "text": "Official name & national identifier",
+    "context": "New request form (declarant portal), summary step: list item of the identity block, full procedure: checked data."
+  },
+  "newreq.summary.op_item_mandate": {
+    "text": "Legal representative's power of attorney (kept for 10 years)",
+    "context": "New request form (declarant portal), summary step: list item of the identity block, full procedure: checked data."
+  },
+  "newreq.summary.op_item_no_other": {
+    "text": "Attestation of no other registration (art. 6(3)(d))",
+    "context": "New request form (declarant portal), summary step: list item of the identity block, full procedure: sworn declaration."
+  },
+  "newreq.summary.op_item_wrpac": {
+    "text": "Upcoming issuance of the WRPAC certificate",
+    "context": "New request form (declarant portal), summary step: list item of the identity block, full procedure: next step after acceptance."
+  },
+  "newreq.summary.transp_heading_short": {
+    "text": "Transparency & WRPRC issuance",
+    "context": "New request form (declarant portal), summary step: heading (h4) of the published data block, simplified procedure."
+  },
+  "newreq.summary.transp_heading_full": {
+    "text": "Transparency (immediate publication)",
+    "context": "New request form (declarant portal), summary step: heading (h4) of the published data block, full procedure."
+  },
+  "newreq.summary.transp_text_short": {
+    "text": "Light review: purpose validation and WRPRC certificate issuance without a new identity audit.",
+    "context": "New request form (declarant portal), summary step: text of the published data block, simplified procedure."
+  },
+  "newreq.summary.transp_text_full": {
+    "text": "Automatically published in the directory and in the WRPRC once the entity is validated.",
+    "context": "New request form (declarant portal), summary step: text of the published data block, full procedure."
+  },
+  "newreq.summary.transp_item_service": {
+    "text": "Service name & description",
+    "context": "New request form (declarant portal), summary step: list item of the published data block: published data."
+  },
+  "newreq.summary.transp_item_purposes": {
+    "text": "Bilingual purposes (Purpose FR / EN)",
+    "context": "New request form (declarant portal), summary step: list item of the published data block: published data."
+  },
+  "newreq.summary.transp_item_attributes": {
+    "text": "Attributes requested from the Wallet",
+    "context": "New request form (declarant portal), summary step: list item of the published data block: published data."
+  },
+  "newreq.summary.transp_item_policy": {
+    "text": "Privacy policy (GDPR)",
+    "context": "New request form (declarant portal), summary step: list item of the published data block: published data."
+  },
+  "newreq.summary.box_heading": {
+    "text": "Summary of your declaration:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): heading (h3)."
+  },
+  "newreq.summary.organisation": {
+    "text": "Organisation:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the legal name."
+  },
+  "newreq.summary.identifier_label": {
+    "text": "Identifier:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the identifier type and value."
+  },
+  "newreq.summary.representative_label": {
+    "text": "Representative:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the representative's name and position."
+  },
+  "newreq.summary.service_label": {
+    "text": "Service:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the service name."
+  },
+  "newreq.summary.entitlements_label": {
+    "text": "Claimed entitlements:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the list of entitlements."
+  },
+  "newreq.summary.provided_label": {
+    "text": "Provided attestations (Issuer role):",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the list of provided attestations."
+  },
+  "newreq.summary.requested_label": {
+    "text": "Documents & attestations requested from the Wallet:",
+    "context": "New request form (declarant portal), summary step: summary of the declaration (values filled in by the script): label before the list of requested attestations."
+  },
+  "newreq.summary.confirm_accuracy": {
+    "text": "I confirm the information provided is accurate and request its registration in this register.",
+    "context": "New request form (declarant portal), summary step: label of the required check box (commitment of accuracy; the declarant must tick it)."
+  },
+  "newreq.summary.previous": {
+    "text": "← Previous (Services & intended uses)",
+    "context": "New request form (declarant portal), summary step: button going back to the service declaration step.",
+    "max": 60
+  },
+  "newreq.submit.disabled": {
+    "text": "Submission disabled (catalogue unreachable)",
+    "context": "New request form (declarant portal), summary step: disabled submit button when the attestation catalogue is unreachable.",
+    "max": 69
+  },
+  "newreq.submit.wrprc": {
+    "text": "Submit the WRPRC certificate request →",
+    "context": "New request form (declarant portal), summary step: submit button, simplified procedure (registration certificate request).",
+    "max": 61
+  },
+  "newreq.submit.registration": {
+    "text": "Submit the registration request →",
+    "context": "New request form (declarant portal), summary step: submit button, full procedure.",
+    "max": 53
+  },
+  "newreq.js.provided_empty": {
+    "text": "No provided attestation declared yet.",
+    "context": "New request form (declarant portal), script: empty list of provided attestations (step 4)."
+  },
+  "newreq.js.badge_off_catalogue": {
+    "text": "Off-catalogue",
+    "context": "New request form (declarant portal), script: badge of an attestation that is not in the official catalogue.",
+    "max": 21
+  },
+  "newreq.js.provided_remove": {
+    "text": "✕ Remove",
+    "context": "New request form (declarant portal), script: button removing a provided attestation from the list.",
+    "max": 16
+  },
+  "newreq.js.provided_type_required": {
+    "text": "Please enter the type or doctype of the provided attestation.",
+    "context": "New request form (declarant portal), script: alert when the off-catalogue provided attestation has no type."
+  },
+  "newreq.js.label_bida": {
+    "text": "PID National (BIDA)",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: national person identification data (BIDA); also used in the attestation lists."
+  },
+  "newreq.js.label_pid": {
+    "text": "Person identification data (PID)",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: PID (mdoc)."
+  },
+  "newreq.js.label_mdl": {
+    "text": "Mobile driving licence (mDL)",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: mobile driving licence."
+  },
+  "newreq.js.label_av": {
+    "text": "Proof of age",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: age verification attestation."
+  },
+  "newreq.js.label_pid_sdjwt": {
+    "text": "Person identification data (PID SD-JWT)",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: PID (SD-JWT VC)."
+  },
+  "newreq.js.label_hpa": {
+    "text": "Healthcare professional card",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: healthcare professional attestation."
+  },
+  "newreq.js.label_photoid": {
+    "text": "Photo ID (ISO 23220)",
+    "context": "New request form (declarant portal), script: label of an attestation type, used when the catalogue gives no label: photo ID."
+  },
+  "newreq.js.http_error": {
+    "text": "HTTP error {1}",
+    "context": "New request form (declarant portal), script: error loading the attributes of an attestation; {1} = HTTP status code."
+  },
+  "newreq.js.mdoc_contains": {
+    "text": "{1} (contains: {2})",
+    "context": "New request form (declarant portal), script: name of an mdoc attribute that has sub-elements; {1} = attribute name, {2} = comma-separated list of the sub-elements."
+  },
+  "newreq.js.remove_document": {
+    "text": "✕ Remove this document",
+    "context": "New request form (declarant portal), script: button removing a requested attestation.",
+    "max": 36
+  },
+  "newreq.js.claims_intro": {
+    "text": "<strong>Requested attributes for this document:</strong> tick the data you need.",
+    "context": "New request form (declarant portal), script: introduction of the attribute check boxes of a requested attestation.",
+    "html": true
+  },
+  "newreq.js.claims_loading": {
+    "text": "Loading attributes from the catalogue...",
+    "context": "New request form (declarant portal), script: loading message."
+  },
+  "newreq.js.claims_error": {
+    "text": "<strong>Error:</strong> unable to load the attributes from the catalogue ({1}).",
+    "context": "New request form (declarant portal), script: error message (after a warning icon); {1} = technical cause (e.g. HTTP error 404).",
+    "html": true
+  },
+  "newreq.js.retry": {
+    "text": "Retry",
+    "context": "New request form (declarant portal), script: button reloading the attributes (after a reload icon).",
+    "max": 16
+  },
+  "newreq.js.claims_none": {
+    "text": "No attribute available in the schema of this attestation.",
+    "context": "New request form (declarant portal), script: message when the attestation has no attribute."
+  },
+  "newreq.js.badge_mandatory": {
+    "text": "Mandatory",
+    "context": "New request form (declarant portal), script: badge of a mandatory attribute.",
+    "max": 16
+  },
+  "newreq.js.network_error": {
+    "text": "Network error or catalogue unreachable",
+    "context": "New request form (declarant portal), script: cause shown in the attribute loading error when no detail is available."
+  },
+  "newreq.js.already_added": {
+    "text": "This document / attestation is already in your file.",
+    "context": "New request form (declarant portal), script: alert when the same attestation is added twice."
+  },
+  "newreq.js.required_field": {
+    "text": "Required field",
+    "context": "New request form (declarant portal), script: name of a field without label, in the missing field message."
+  },
+  "newreq.js.fill_required": {
+    "text": "Please fill in this required field to continue.",
+    "context": "New request form (declarant portal), script: second line of the error banner of a step."
+  },
+  "newreq.js.missing_field": {
+    "text": "Missing required field: {1}, step {2}",
+    "context": "New request form (declarant portal), script: error banner of a step; {1} = label of the field, {2} = number of the step."
+  },
+  "newreq.js.invalid_field": {
+    "text": "Invalid value in field: {1}, step {2}",
+    "context": "New request form (declarant portal), script: error banner of a step when a field holds a value that is not accepted (not a missing one); {1} = label of the field, {2} = number of the step."
+  },
+  "newreq.js.fix_invalid": {
+    "text": "Please correct this value to continue.",
+    "context": "New request form (declarant portal), script: second line of the error banner of a step when a value is not accepted."
+  },
+  "newreq.js.entitlement_required": {
+    "text": "Tick at least one entitlement to continue.",
+    "context": "New request form (declarant portal), script: error banner of the services step when no entitlement is ticked."
+  },
+  "newreq.js.attestation_required": {
+    "text": "Select at least one attribute of an attestation to continue.",
+    "context": "New request form (declarant portal), script: error banner of the services step when a service provider has selected no attribute."
+  },
+  "newreq.js.sum_no_entitlement": {
+    "text": "No entitlement selected",
+    "context": "New request form (declarant portal), script: summary step, empty list of entitlements."
+  },
+  "newreq.js.sum_no_provided": {
+    "text": "No provided attestation declared",
+    "context": "New request form (declarant portal), script: summary step, empty list of provided attestations."
+  },
+  "newreq.js.badge_catalogue": {
+    "text": "Catalogue",
+    "context": "New request form (declarant portal), script: summary step, badge of an attestation listed in the official catalogue.",
+    "max": 16
+  },
+  "newreq.js.sum_no_attestation": {
+    "text": "No attestation selected",
+    "context": "New request form (declarant portal), script: summary step, empty list of requested attestations."
+  },
+  "newreq.js.sum_attr_selected": {
+    "one": "<code>{2}</code> — <strong>{1}</strong> attribute selected:",
+    "other": "<code>{2}</code> — <strong>{1}</strong> attributes selected:",
+    "context": "New request form (declarant portal), script: summary step, requested attestation; {1} = number of selected attributes, {2} = technical type of the attestation (the names of the attributes follow).",
+    "html": true
+  },
+  "newreq.js.step_heading": {
+    "text": "Step {1} of {2}: {3}",
+    "context": "New request form (declarant portal), script: stepper heading (idakto theme); {1} = current step, {2} = number of steps, {3} = title of the current step."
+  },
+  "newreq.js.step_end": {
+    "text": "End",
+    "context": "New request form (declarant portal), script: stepper, shown as next step on the last step.",
+    "max": 16
+  },
+  "newreq.js.id_prefixed": {
+    "text": "The identifier value must not be prefixed with the full identifier (e.g. {2}): enter only the number {1}.",
+    "context": "New request form (declarant portal), script: step 1 error; {1} = identifier type (e.g. SIREN), {2} = example of a full identifier prefix (e.g. FR-SIREN-...)."
+  },
+  "newreq.js.id_type_required": {
+    "text": "Choose the type of identifier.",
+    "context": "New request form (declarant portal), step 1 (JavaScript): error when no identifier type is chosen."
+  },
+  "newreq.js.siren_format": {
+    "text": "Invalid SIREN number format: enter 9 digits (or FR followed by 9 digits).",
+    "context": "New request form (declarant portal), script: step 1 error (French SIREN number)."
+  },
+  "newreq.js.siren_luhn": {
+    "text": "Invalid SIREN number: the check digit (Luhn) is incorrect.",
+    "context": "New request form (declarant portal), script: step 1 error (French SIREN number)."
+  },
+  "newreq.js.org_registered": {
+    "text": "This organisation is already registered. Changes are made from the organisation's portal by a linked account.",
+    "context": "New request form (declarant portal), script: step 1 error (identifier already registered)."
+  },
+  "newreq.js.org_cancelled": {
+    "text": "Cancelled organisation: re-registration is done by the operator (Re-register the WRP).",
+    "context": "New request form (declarant portal), script: step 1 error (registration of this identifier cancelled); the parenthesis names the operator action."
+  },
+  "newreq.js.request_pending": {
+    "text": "A request is already in progress for this identifier.",
+    "context": "New request form (declarant portal), script: step 1 error."
+  },
+  "newreq.js.precheck_running": {
+    "text": "Live check against the attestation catalogue of this deployment...",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: check in progress."
+  },
+  "newreq.js.precheck_issuer_none": {
+    "text": "Issuer service: you must declare at least one provided attestation.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: warning (issuer without provided attestation)."
+  },
+  "newreq.js.precheck_issuer_ok_title": {
+    "text": "Pre-checks passed — attestation issuer profile",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: title (issuer profile)."
+  },
+  "newreq.js.precheck_issuer_ok_text": {
+    "one": "{1} provided attestation declared. No verification purpose required.",
+    "other": "{1} provided attestations declared. No verification purpose required.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: text (issuer profile); {1} = number of provided attestations."
+  },
+  "newreq.js.precheck_no_selection": {
+    "text": "No document or attribute is selected. Please select at least one attestation in step {1}.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: warning; {1} = number of the service declaration step."
+  },
+  "newreq.js.precheck_ok_title": {
+    "text": "Pre-checks passed — no problem found",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: title (success)."
+  },
+  "newreq.js.precheck_ok_text": {
+    "text": "All documents ({1}) and selected attributes are validated against the CIR 2025/848 specification. Your application will pass the automatic checks.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: text (success); {1} = number of requested documents."
+  },
+  "newreq.js.err_unknown_doctype": {
+    "text": "Attestation not in the catalogue: <code>{1}</code>",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: list item of the rejected attributes; {1} = technical type of the attestation.",
+    "html": true
+  },
+  "newreq.js.err_format": {
+    "text": "Incompatible format for: <code>{1}</code>",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: list item of the rejected attributes; {1} = technical type of the attestation.",
+    "html": true
+  },
+  "newreq.js.err_invalid_path": {
+    "text": "Invalid claim path: <code>{1}</code> ({2})",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: list item of the rejected attributes; {1} = path of the attribute (claim), {2} = technical type of the attestation.",
+    "html": true
+  },
+  "newreq.js.err_unknown_claim": {
+    "text": "Unlisted attribute: <code>{1}</code> ({2})",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: list item of the rejected attributes; {1} = path of the attribute (claim), {2} = technical type of the attestation.",
+    "html": true
+  },
+  "newreq.js.precheck_fail_title": {
+    "text": "Pre-checks failed — risk of immediate automatic rejection",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: title (failure)."
+  },
+  "newreq.js.precheck_fail_intro": {
+    "text": "The attestation catalogue of this deployment rejected the following attributes:",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: introduction of the list of rejected attributes."
+  },
+  "newreq.js.precheck_fail_hint": {
+    "text": "Please go back to step {1} (“Service declaration”) to fix or untick these attributes before submitting.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: instruction (after a pointing hand icon); {1} = number of the service declaration step."
+  },
+  "newreq.js.precheck_unreachable": {
+    "text": "Unable to reach the live validator ({1}). The checks will run on submission.",
+    "context": "New request form (declarant portal), script: summary step, live check of the declaration against the attestation catalogue: warning (after a warning icon); {1} = technical cause (e.g. HTTP 500)."
+  },
+  "newreq.js.submit_blocked": {
+    "text": "Warning: you must fix the validation errors reported in step {1} before you can submit your application.",
+    "context": "New request form (declarant portal), script: alert when the declarant submits while the summary step reports errors; {1} = number of the summary step."
+  }
+}

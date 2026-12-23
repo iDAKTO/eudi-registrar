@@ -1,0 +1,120 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "app-nav-links"}}
+          {{if eq .User.Role "admin"}}
+            <a class="idk-sidebar__link {{if eq .CurrentNav "declarant"}}active{{end}}" href="/declarant?lang={{.Lang}}">{{T .Lang "theme.sidebar.dashboard"}}</a>
+            <a class="idk-sidebar__link {{if eq .CurrentNav "admin"}}active{{end}}" href="/admin/accounts?lang={{.Lang}}">
+              <span>{{T .Lang "theme.sidebar.accounts"}}</span>
+            </a>
+            <a class="idk-sidebar__link {{if eq .CurrentNav "operator"}}active{{end}}" href="/operator?lang={{.Lang}}">{{T .Lang "theme.sidebar.queue"}}</a>
+            <a class="idk-sidebar__link" href="/operator/surveillance?lang={{.Lang}}">{{T .Lang "theme.sidebar.surveillance"}}</a>
+            <a class="idk-sidebar__link {{if eq .CurrentNav "audit"}}active{{end}}" href="/admin/audit?lang={{.Lang}}">{{T .Lang "theme.sidebar.audit"}}</a>
+            <a class="idk-sidebar__link {{if eq .CurrentNav "oidc"}}active{{end}}" href="/admin/oidc?lang={{.Lang}}">{{T .Lang "theme.sidebar.oidc"}}</a>
+            <a class="idk-sidebar__link" href="/declarant/certificates?lang={{.Lang}}">{{T .Lang "theme.sidebar.certificates"}}</a>
+            {{if .DebugEnabled}}
+            <a class="idk-sidebar__link {{if eq .CurrentNav "debug"}}active{{end}}" href="/admin/debug?lang={{.Lang}}" style="display:flex; align-items:center; justify-content:space-between;">
+              <span>{{T .Lang "theme.debug"}}</span>
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-left:8px;" aria-hidden="true"></span>
+            </a>
+            {{end}}
+          {{else if eq .User.Role "operator"}}
+            <a class="idk-sidebar__link {{if eq .CurrentNav "operator"}}active{{end}}" href="/operator?lang={{.Lang}}">{{T .Lang "theme.sidebar.queue"}}</a>
+            <a class="idk-sidebar__link" href="/operator/surveillance?lang={{.Lang}}">{{T .Lang "theme.sidebar.surveillance"}}</a>
+            <a class="idk-sidebar__link {{if eq .CurrentNav "audit"}}active{{end}}" href="/admin/audit?lang={{.Lang}}">{{T .Lang "theme.sidebar.audit"}}</a>
+          {{else}}
+            <a class="idk-sidebar__link {{if eq .CurrentNav "declarant"}}active{{end}}" href="/declarant?lang={{.Lang}}">{{T .Lang "theme.sidebar.dashboard"}}</a>
+            <a class="idk-sidebar__link" href="/declarant/certificates?lang={{.Lang}}">{{T .Lang "theme.sidebar.certificates"}}</a>
+            <a class="idk-sidebar__link" href="/declarant/new-request?lang={{.Lang}}">{{T .Lang "theme.sidebar.new_registration"}}</a>
+          {{end}}
+          <a class="idk-sidebar__link" href="/services?lang={{.Lang}}">{{T .Lang "theme.nav.directory"}}</a>
+          <a class="idk-sidebar__link" href="/trust?lang={{.Lang}}">{{T .Lang "theme.nav.trust"}}</a>
+          <a class="idk-sidebar__link" href="/policies/general-access?lang={{.Lang}}">{{T .Lang "theme.nav.general_access"}}</a>
+{{end}}
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="{{if .Lang}}{{.Lang}}{{else}}en{{end}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+  <meta name="theme-color" content="#00057B">
+
+  <link rel="icon" href="/static/idakto/logo-idakto.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/idakto/tokens.css">
+  <link rel="stylesheet" href="/static/idakto/idakto.css">
+
+  <title>{{if .PageTitle}}{{.PageTitle}} — {{end}}{{siteTitle .Lang}}</title>
+</head>
+<body>
+  <a class="idk-skip-link" href="#contenu">{{T .Lang "theme.skip_to_content"}}</a>
+  {{template "notice-banner" .}}
+
+  {{if and .User (or (eq .CurrentNav "declarant") (eq .CurrentNav "operator") (eq .CurrentNav "admin") (eq .CurrentNav "audit") (eq .CurrentNav "oidc") (eq .CurrentNav "debug"))}}
+    <div class="idk-app">
+      <aside class="idk-sidebar" aria-label="{{T .Lang "theme.sidebar.aria"}}">
+        <a href="/?lang={{.Lang}}">
+          <img src="/static/idakto/logo-idakto-white.svg" alt="iDAKTO" class="idk-sidebar__logo">
+        </a>
+        <nav class="idk-sidebar__nav">
+          {{template "app-nav-links" .}}
+        </nav>
+        <div class="idk-sidebar__footer">
+          <div>{{T .Lang "theme.sidebar.signed_in" .User.DisplayName}}</div>
+          <div style="margin-top:4px;"><code>{{.User.Email}}</code> ({{.User.Role}})</div>
+          <div style="margin-top:12px;">
+            <form method="post" action="/logout?lang={{.Lang}}" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{csrfToken .}}">
+              <button type="submit" class="idk-btn idk-btn--tertiary idk-btn--sm" style="color:#fff; border-color:rgba(255,255,255,0.4); width:100%;">{{T .Lang "theme.sign_out"}}</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+      <div class="idk-main-wrap">
+        <header class="idk-topbar">
+          <details class="idk-mobile-menu">
+            <summary class="idk-btn idk-btn--tertiary idk-btn--sm">{{T .Lang "theme.menu.label"}}</summary>
+            <nav class="idk-mobile-menu__panel" aria-label="{{T .Lang "theme.menu.label"}}">
+              {{template "app-nav-links" .}}
+              <div class="idk-mobile-menu__user">
+                <div>{{T .Lang "theme.sidebar.signed_in" .User.DisplayName}}</div>
+                <div><code>{{.User.Email}}</code> ({{.User.Role}})</div>
+                <form method="post" action="/logout?lang={{.Lang}}">
+                  <input type="hidden" name="csrf_token" value="{{csrfToken .}}">
+                  <button type="submit" class="idk-btn idk-btn--tertiary idk-btn--sm">{{T .Lang "theme.sign_out"}}</button>
+                </form>
+              </div>
+            </nav>
+          </details>
+          <h1 class="idk-topbar__title">{{if .PageTitle}}{{.PageTitle}}{{else}}{{T .Lang "theme.topbar.default_title"}}{{end}}</h1>
+          <div class="idk-topbar__actions">
+            {{template "lang-switch" .}}
+            {{if eq .User.Role "admin"}}
+              <a href="/admin/accounts?invite=1" data-modal-open="invite-modal" class="idk-btn idk-btn--primary idk-btn--sm">{{T .Lang "theme.topbar.invite"}}</a>
+            {{else if eq .User.Role "declarant"}}
+              <a href="/declarant/new-request?lang={{.Lang}}" class="idk-btn idk-btn--primary idk-btn--sm">{{T .Lang "theme.topbar.new_request"}}</a>
+            {{end}}
+          </div>
+        </header>
+
+        <main id="contenu" class="idk-content" role="main">
+          {{template "content" .}}
+        </main>
+      </div>
+    </div>
+  {{else}}
+    {{template "header" .}}
+
+    <main id="contenu" role="main">
+      {{template "content" .}}
+    </main>
+
+    {{template "footer" .}}
+  {{end}}
+  {{template "i18n-js" (dict "Lang" .Lang "Prefix" "common.js.")}}
+  <script src="/static/idakto/app.js" defer></script>
+</body>
+</html>
+{{end}}

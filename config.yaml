@@ -1,0 +1,21 @@
+# Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+# SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+
+# Development defaults (make run). The environment is not set here on purpose: without an explicit
+# REGISTRAR_ENV=local, dev or test the registrar runs as production (make run sets REGISTRAR_ENV=local).
+server:
+  # No host: a local environment listens on 127.0.0.1 only. Set REGISTRAR_HOST to listen elsewhere.
+  port: 8080
+  publicUrl: "http://localhost:8080"
+paths:
+  dataDir: "./data"
+  caDir: "./dev/pki"
+security:
+  keyRetentionDays: 7
+pki:
+  registerSignerName: "registrar-signer-v1"
+  wrpacCaName: "ca-wrpac-v1"
+  wrprcSignerName: "wrprc-signer-v2"
+  statusListSignerName: "wrprc-statuslist-signer-v1"
+catalog:
+  base_url: "http://localhost:8090"

@@ -1,0 +1,170 @@
+{
+  "identifier": "FR-SIREN-000000034",
+  "legalName": "National Tax Administration",
+  "tradeName": "Citizen Tax Portal",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000034"
+    },
+    {
+      "type": "TAX",
+      "value": "FR000000034"
+    }
+  ],
+  "country": "FR",
+  "url": "https://www.tax-portal.example",
+  "isPSB": true,
+  "legalRepresentative": {
+    "name": "Camille Laurent",
+    "email": "dg@tax-portal.example",
+    "phone": "+33 1 99 00 04 00",
+    "role": "Directeur G\u00e9n\u00e9ral"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "1 Rue de l'Exemple",
+    "postalCode": "75012",
+    "locality": "Paris",
+    "stateOrProvince": "\u00cele-de-France",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@tax-portal.example",
+    "phone": "+33 1 99 00 04 04",
+    "uri": "https://www.tax-portal.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000034",
+  "services": [
+    {
+      "serviceIdentifier": "srv-tax-auth",
+      "serviceTradeName": "Authentification Fiscale EUDI",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "Acc\u00e8s s\u00e9curis\u00e9 \u00e0 l'espace fiscal en ligne par pr\u00e9sentation du PID"
+        },
+        {
+          "lang": "en",
+          "value": "Secure access to online tax portal via PID presentation"
+        }
+      ],
+      "supportURI": "https://www.tax-portal.example/aide",
+      "contact": {
+        "email": "support@tax-portal.example"
+      },
+      "entitlements": [
+        "Service_Provider"
+      ],
+      "dnsNames": [
+        "auth.tax-portal.example"
+      ],
+      "intendedUses": [
+        {
+          "intendedUseIdentifier": "iuse-tax-auth-01",
+          "purpose": [
+            {
+              "lang": "fr",
+              "value": "Authentification et t\u00e9l\u00e9-d\u00e9claration des revenus des personnes physiques"
+            },
+            {
+              "lang": "en",
+              "value": "Authentication and online tax filing for natural persons"
+            }
+          ],
+          "privacyPolicy": {
+            "policyURI": "https://www.tax-portal.example/politique-confidentialite"
+          },
+          "credentials": [
+            {
+              "format": "dc+sd-jwt",
+              "type": "urn:eudi:pid:1",
+              "claims": [
+                {
+                  "path": [
+                    "family_name"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Nom de famille"
+                    },
+                    {
+                      "lang": "en",
+                      "value": "Family Name"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "given_name"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Pr\u00e9nom"
+                    },
+                    {
+                      "lang": "en",
+                      "value": "Given Name"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "birthdate"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Date de naissance"
+                    },
+                    {
+                      "lang": "en",
+                      "value": "Birth Date"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-09-05T08:30:00Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-90816aa7ca2e9d60003e692efa40649a",
+      "type": "WRPAC",
+      "serviceId": "srv-tax-auth",
+      "serialHex": "90816aa7ca2e9d60003e692efa40649a",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    },
+    {
+      "id": "fbdd20d8-b527-4744-ba99-e3dda8039e7e",
+      "type": "WRPRC",
+      "serviceId": "srv-tax-auth",
+      "intendedUseId": "iuse-tax-auth-01",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    }
+  ],
+  "version": 11,
+  "status": "REGISTERED",
+  "registeredAt": "2026-09-05T08:30:00Z",
+  "updatedAt": "2026-10-15T02:46:15.920156Z"
+}

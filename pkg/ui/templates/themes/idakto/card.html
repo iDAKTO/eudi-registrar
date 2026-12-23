@@ -1,0 +1,12 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "card"}}
+<div class="idk-card{{if .Class}} {{.Class}}{{end}}"{{if .ID}} id="{{.ID}}"{{end}}>
+  {{if .Title}}<h3 class="idk-card__title">{{.Title}}</h3>{{end}}
+  {{if .Description}}<p class="idk-card__desc">{{.Description}}</p>{{end}}
+  {{if .Content}}{{.Content}}{{end}}
+  {{if .Href}}<p style="margin-top:14px;"><a href="{{.Href}}" class="idk-btn idk-btn--secondary idk-btn--sm">{{if .ActionLabel}}{{.ActionLabel}}{{else}}{{T .Lang "theme.card.more_arrow"}}{{end}}</a></p>{{end}}
+</div>
+{{end}}

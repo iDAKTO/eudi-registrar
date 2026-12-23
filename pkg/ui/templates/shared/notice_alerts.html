@@ -1,0 +1,65 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{/*
+  "notice-alerts": alert of the operator's queue for the legal notices (Article 9(5))
+  that were not delivered, called with (dict "Lang" .Lang "Alerts" <NoticeAlerts>
+  "CSRFToken" .CSRFToken). For each notice: the organisation, the category of recipient,
+  the address, the state and the last error, with the actions "send again" (after the
+  address was corrected in the register) and "acknowledge" (with a reason). The address
+  and the error text come from outside: they are escaped like any value of a template.
+*/}}
+{{define "notice-alerts"}}
+{{if .Alerts.Flash}}
+{{template "alert" (dict "Type" "info" "Class" "mb-3" "Message" .Alerts.Flash)}}
+{{end}}
+{{if .Alerts.ReadFailed}}
+{{template "alert" (dict "Type" "danger" "Class" "mb-3" "Title" (T .Lang "operator.notices.read_failed_title") "Message" (T .Lang "operator.notices.read_failed_message"))}}
+{{end}}
+{{if .Alerts.Items}}
+<section class="mb-3" aria-label="{{T .Lang "operator.notices.title"}}">
+  {{template "alert" (dict "Type" "danger" "Title" (T .Lang "operator.notices.title") "Message" (TN .Lang "operator.notices.lead" (len .Alerts.Items)))}}
+  <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "operator.notices.title"}}">
+    <table class="table" aria-label="{{T .Lang "operator.notices.title"}}">
+      <thead>
+        <tr>
+          <th scope="col">{{T .Lang "operator.notices.col_organisation"}}</th>
+          <th scope="col">{{T .Lang "operator.notices.col_category"}}</th>
+          <th scope="col">{{T .Lang "operator.notices.col_address"}}</th>
+          <th scope="col">{{T .Lang "operator.notices.col_state"}}</th>
+          <th scope="col">{{T .Lang "operator.notices.col_error"}}</th>
+          <th scope="col" style="text-align: right;">{{T .Lang "operator.common.col_action"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Alerts.Items}}
+        <tr>
+          <td><a href="/operator/wrp/{{.Organisation}}?lang={{$.Lang}}">{{if .OrganisationName}}{{.OrganisationName}} ({{.Organisation}}){{else}}{{.Organisation}}{{end}}</a></td>
+          <td>{{.Category}}</td>
+          <td>{{if .HasRecipient}}{{.Recipient}}{{else}}<span class="text-muted" style="font-style:italic;">{{.Recipient}}</span>{{end}}</td>
+          <td>{{.State}}</td>
+          <td class="text-sm">{{.LastError}}</td>
+          <td style="text-align: right;">
+            {{if .CanResend}}
+            <form action="/operator/notices/{{.ID}}/resend" method="POST" style="display: inline-block; margin-bottom: 6px;" data-single-submit>
+              <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+              {{template "button" (dict "Type" "submit" "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "operator.notices.resend"))}}
+            </form>
+            {{end}}
+            <form action="/operator/notices/{{.ID}}/acknowledge" method="POST" style="display: block;" data-single-submit>
+              <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+              <label class="text-xs" for="notice-reason-{{.ID}}">{{T $.Lang "operator.notices.reason_label"}}</label>
+              <input type="text" id="notice-reason-{{.ID}}" name="reason" required maxlength="500" class="form-control" style="max-width: 260px;">
+              {{template "button" (dict "Type" "submit" "Variant" "tertiary" "Size" "sm" "Label" (T $.Lang "operator.notices.acknowledge"))}}
+            </form>
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-muted">{{T .Lang "operator.notices.actions_hint"}}</p>
+</section>
+{{end}}
+{{end}}

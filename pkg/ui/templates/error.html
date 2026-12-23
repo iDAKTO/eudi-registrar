@@ -1,0 +1,33 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6" style="max-width:800px; margin:0 auto;">
+  <div class="card p-4 error-alert" style="border-left:4px solid #ef4444; background:#ffffff;">
+    <div style="display:flex; align-items:center; gap:12px;" class="mb-3">
+      <span style="font-size:28px;">⚠️</span>
+      <h1 style="font-size:22px; margin:0; color:#b91c1c;">
+        {{.Title}}
+      </h1>
+    </div>
+    <p class="lead mb-3" style="font-size:16px; color:#1f2937; line-height:1.6;">
+      {{.Message}}
+    </p>
+    {{if .Detail}}
+    <div class="p-3 mb-4" style="background:#fef2f2; border:1px solid #fecaca; border-radius:4px; font-size:14px; color:#991b1b; font-family:monospace;">
+      {{.Detail}}
+    </div>
+    {{end}}
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      {{if .BackURL}}<a id="error-back-request" href="{{.BackURL}}" class="btn btn-primary">{{T .Lang "public.error.back_to_request"}}</a>{{end}}
+      {{if .BackOrgURL}}<a id="error-back-request" href="{{.BackOrgURL}}" class="btn btn-primary">{{T .Lang "public.error.back_to_organisation"}}</a>{{end}}
+      {{if not .User}}<a id="error-back" href="/?lang={{.Lang}}" class="btn btn-secondary">{{T .Lang "public.error.back_home"}}</a>
+      {{else if eq .User.Role "operator"}}<a id="error-back" href="/operator?lang={{.Lang}}" class="btn btn-secondary">{{T .Lang "public.error.back_to_portal"}}</a>
+      {{else if eq .User.Role "admin"}}<a id="error-back" href="/admin/accounts?lang={{.Lang}}" class="btn btn-secondary">{{T .Lang "public.error.back_to_portal"}}</a>
+      {{else}}<a id="error-back" href="/declarant?lang={{.Lang}}" class="btn btn-secondary">{{T .Lang "public.error.back_to_portal"}}</a>{{end}}
+      <a href="/services" class="btn btn-tertiary">{{T .Lang "public.error.browse_register"}}</a>
+    </div>
+  </div>
+</div>
+{{end}}

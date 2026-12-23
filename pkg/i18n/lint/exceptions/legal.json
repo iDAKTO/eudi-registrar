@@ -1,0 +1,4 @@
+[
+  {"file": "cookies.html", "text": "lang", "reason": "Technical name of the language cookie, identical in every language (it is the name actually set)."},
+  {"file": "cookies.html", "text": "scheme", "reason": "Technical name of the browser's local storage entry (visual theme), identical in every language."}
+]

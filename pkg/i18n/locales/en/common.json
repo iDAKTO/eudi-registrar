@@ -1,0 +1,631 @@
+{
+  "common.site_title": {
+    "text": "EUDI Wallet National Relying Party Register — {1}",
+    "context": "Site title: <title> of every page and main heading of the home page. {1} = name of the country of the deployment (setting)."
+  },
+  "common.site_tagline": {
+    "text": "Register of Relying Parties (WRP) accessing the European Digital Identity Wallet.",
+    "context": "Home page, lead paragraph under the main heading."
+  },
+  "common.nav_home": {
+    "text": "Home",
+    "context": "Navigation link and page title of the home page.",
+    "max": 24
+  },
+  "common.nav_services": {
+    "text": "Services Directory",
+    "context": "Navigation link and page title of the public directory of services.",
+    "max": 32
+  },
+  "common.nav_trust": {
+    "text": "Trust & Keys",
+    "context": "Navigation link and page title of the chain of trust page.",
+    "max": 32
+  },
+  "common.nav_policy": {
+    "text": "Registration Policy",
+    "context": "Navigation link and page title of the registration policy page.",
+    "max": 40
+  },
+  "common.nav_general_access": {
+    "text": "Access Policy",
+    "context": "Navigation link and page title of the general access policy page.",
+    "max": 40
+  },
+  "common.nav_api": {
+    "text": "API Docs",
+    "context": "Button on the home page opening the API documentation.",
+    "max": 32
+  },
+  "common.nav_login": {
+    "text": "Declarant Portal / Login",
+    "context": "Navigation link to the sign-in page.",
+    "max": 40
+  },
+  "common.nav_register_org": {
+    "text": "Register My Organisation",
+    "context": "Button on the home page leading to the sign-in page.",
+    "max": 40
+  },
+  "common.search_placeholder": {
+    "text": "Search service, organisation, entitlement...",
+    "context": "Placeholder and accessible name of the search field (home page and directory).",
+    "max": 70
+  },
+  "common.search_btn": {
+    "text": "Search",
+    "context": "Search button.",
+    "max": 20
+  },
+  "common.reset_filters": {
+    "text": "Reset filters",
+    "context": "Link resetting the filters of the directory.",
+    "max": 32
+  },
+  "common.stats_wrps": {
+    "text": "Active Organisations",
+    "context": "Home page, key figure label (number of active organisations).",
+    "max": 40
+  },
+  "common.stats_services": {
+    "text": "Registered Services",
+    "context": "Home page, key figure label (number of registered services).",
+    "max": 40
+  },
+  "common.stats_usages": {
+    "text": "Declared Intended Uses",
+    "context": "Home page, key figure label (number of declared intended uses).",
+    "max": 40
+  },
+  "common.status_active": {
+    "text": "Active",
+    "context": "Directory status filter option (registrations in force).",
+    "max": 20
+  },
+  "common.status_suspended": {
+    "text": "Suspended",
+    "context": "Directory status filter option (suspended registrations).",
+    "max": 20
+  },
+  "common.status_revoked": {
+    "text": "Cancelled",
+    "context": "Directory status filter option: cancelled registrations (statuses CANCELLED, CANCELLED, REVOKED of an organisation or service; not a revoked certificate).",
+    "max": 20
+  },
+  "common.cert_status_valid": {
+    "text": "Valid",
+    "context": "Certificate status.",
+    "max": 20
+  },
+  "common.cert_status_expiring": {
+    "text": "Expiring Soon",
+    "context": "Certificate status.",
+    "max": 24
+  },
+  "common.cert_status_expired": {
+    "text": "Expired",
+    "context": "Certificate status.",
+    "max": 20
+  },
+  "common.cert_status_revoked": {
+    "text": "Revoked",
+    "context": "Certificate status.",
+    "max": 20
+  },
+  "common.empty_directory": {
+    "text": "No service matches the selected criteria.",
+    "context": "Directory, message when no service matches the filters."
+  },
+  "common.dpa_competent": {
+    "text": "Competent Supervisory Authority (DPA)",
+    "context": "Service page, heading of the data protection supervisory authority block (GDPR)."
+  },
+  "common.dpa_report_abuse": {
+    "text": "Report an abuse to the DPA",
+    "context": "Service page, link to the data protection supervisory authority."
+  },
+  "common.back_to_services": {
+    "text": "← Back to directory",
+    "context": "Link back to the directory.",
+    "max": 32
+  },
+  "common.signed_api_response": {
+    "text": "View signed API response (JWS)",
+    "context": "Link to the signed JSON response of the public API."
+  },
+  "common.tech_path_tooltip": {
+    "text": "Technical TS5 path: {1}",
+    "context": "Tooltip of an attribute label; {1} = technical claim path."
+  },
+  "common.yes": {
+    "text": "yes",
+    "context": "Generic answer.",
+    "max": 8
+  },
+  "common.no": {
+    "text": "no",
+    "context": "Generic answer.",
+    "max": 8
+  },
+  "common.lang.selector": {
+    "text": "Language",
+    "context": "Accessible name of the language selector in the header.",
+    "max": 24
+  },
+  "common.status.ACTIVE": {
+    "text": "Active",
+    "context": "WRP or service status (badge).",
+    "max": 40
+  },
+  "common.status.ISSUED": {
+    "text": "Issued",
+    "context": "Certificate status (badge).",
+    "max": 40
+  },
+  "common.status.SUSPENDED": {
+    "text": "Suspended",
+    "context": "WRP, service or certificate status (badge).",
+    "max": 40
+  },
+  "common.status.PENDING": {
+    "text": "Pending",
+    "context": "Pending status (badge).",
+    "max": 40
+  },
+  "common.status.REVOKED": {
+    "text": "Revoked",
+    "context": "Certificate status (badge): revoked certificate.",
+    "max": 40
+  },
+  "common.status.CANCELLED": {
+    "text": "Cancelled",
+    "context": "Organisation status (badge): cancelled registration.",
+    "max": 40
+  },
+  "common.status.EXPIRED": {
+    "text": "Expired",
+    "context": "Certificate status (badge).",
+    "max": 40
+  },
+  "common.status.REGISTERED": {
+    "text": "Registered",
+    "context": "WRP status (badge).",
+    "max": 40
+  },
+  "common.wrp_status.REGISTERED": {
+    "text": "Registered",
+    "context": "WRP status REGISTERED (badge).",
+    "max": 40
+  },
+  "common.wrp_status.SUSPENDED": {
+    "text": "Suspended",
+    "context": "WRP status SUSPENDED (badge).",
+    "max": 40
+  },
+  "common.wrp_status.CANCELLED": {
+    "text": "Cancelled",
+    "context": "WRP status CANCELLED (badge): cancelled registration.",
+    "max": 40
+  },
+  "common.wrp_status.unknown": {
+    "text": "Unknown status",
+    "context": "Badge of an organisation whose stored status is none of the known ones (registered, suspended, cancelled): shown instead of the stored text, and never as registered.",
+    "max": 40
+  },
+  "common.form.format_characters": {
+    "text": "This text contains an invisible or text-direction character (for example a zero-width space). The field holds the text as it is stored. To remove the character, delete the text and type it again.",
+    "context": "Note shown after a form field that is filled with a stored text holding an invisible or text-direction formatting character. The text in the field is the one stored, without any marker: it is sent back unchanged unless the person retypes it."
+  },
+  "common.status.DRAFT": {
+    "text": "Draft",
+    "context": "Request status DRAFT.",
+    "max": 40
+  },
+  "common.status.SUBMITTED": {
+    "text": "Submitted",
+    "context": "Request status SUBMITTED.",
+    "max": 40
+  },
+  "common.status.AUTO_CHECKS": {
+    "text": "Automatic checks",
+    "context": "Request status AUTO_CHECKS.",
+    "max": 40
+  },
+  "common.status.AUTO_REJECTED": {
+    "text": "Automatically rejected",
+    "context": "Request status AUTO_REJECTED.",
+    "max": 40
+  },
+  "common.status.UNDER_REVIEW": {
+    "text": "Under review",
+    "context": "Request status UNDER_REVIEW.",
+    "max": 40
+  },
+  "common.status.INFO_REQUIRED": {
+    "text": "Additional information required",
+    "context": "Request status INFO_REQUIRED.",
+    "max": 40
+  },
+  "common.status.ACCEPTED": {
+    "text": "Accepted",
+    "context": "Request status ACCEPTED.",
+    "max": 40
+  },
+  "common.status.APPLIED": {
+    "text": "Applied",
+    "context": "Request status APPLIED.",
+    "max": 40
+  },
+  "common.status.REFUSED": {
+    "text": "Refused",
+    "context": "Request status REFUSED.",
+    "max": 40
+  },
+  "common.status.ABANDONED": {
+    "text": "Abandoned",
+    "context": "Request status ABANDONED.",
+    "max": 40
+  },
+  "common.request_type.CREATE": {
+    "text": "New registration",
+    "context": "Type of a registration request (code CREATE), shown in request lists.",
+    "max": 48
+  },
+  "common.request_type.UPDATE_IDENTITY": {
+    "text": "Identity change",
+    "context": "Type of a registration request (code UPDATE_IDENTITY), shown in request lists.",
+    "max": 48
+  },
+  "common.request_type.UPDATE_TRANSPARENCY": {
+    "text": "Change of intended uses",
+    "context": "Type of a registration request (code UPDATE_TRANSPARENCY), shown in request lists.",
+    "max": 48
+  },
+  "common.request_type.RENEW_WRPAC": {
+    "text": "Access certificate renewal",
+    "context": "Type of a registration request (code RENEW_WRPAC), shown in request lists.",
+    "max": 48
+  },
+  "common.request_type.SUSPEND_SELF": {
+    "text": "Suspension requested by the organisation",
+    "context": "Type of a registration request (code SUSPEND_SELF), shown in request lists.",
+    "max": 48
+  },
+  "common.request_type.DEREGISTER": {
+    "text": "Deregistration",
+    "context": "Type of a registration request (code DEREGISTER), shown in request lists.",
+    "max": 48
+  },
+  "common.user_status.invited": {
+    "text": "Invited",
+    "context": "User account status (badge).",
+    "max": 24
+  },
+  "common.user_status.active": {
+    "text": "Active",
+    "context": "User account status (badge).",
+    "max": 24
+  },
+  "common.user_status.disabled": {
+    "text": "Disabled",
+    "context": "User account status (badge).",
+    "max": 24
+  },
+  "common.entitlement.Service_Provider": {
+    "text": "Provider of services",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: Service_Provider (kept as is)."
+  },
+  "common.entitlement.PID_Provider": {
+    "text": "Provider of person identification data (PID)",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: PID_Provider (kept as is)."
+  },
+  "common.entitlement.QEAA_Provider": {
+    "text": "Provider of qualified electronic attestations of attributes",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: QEAA_Provider (kept as is)."
+  },
+  "common.entitlement.Non_Q_EAA_Provider": {
+    "text": "Provider of non-qualified electronic attestations of attributes",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: Non_Q_EAA_Provider (kept as is)."
+  },
+  "common.entitlement.PUB_EAA_Provider": {
+    "text": "Provider of public sector electronic attestations of attributes (PuB-EAA)",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: PUB_EAA_Provider (kept as is)."
+  },
+  "common.entitlement.QCert_for_ESeal_Provider": {
+    "text": "Provider of qualified certificates for electronic seals",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: QCert_for_ESeal_Provider (kept as is)."
+  },
+  "common.entitlement.QCert_for_ESig_Provider": {
+    "text": "Provider of qualified certificates for electronic signatures",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: QCert_for_ESig_Provider (kept as is)."
+  },
+  "common.entitlement.rQSigCDs_Provider": {
+    "text": "Provider managing remote qualified electronic signature creation devices",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: rQSigCDs_Provider (kept as is)."
+  },
+  "common.entitlement.rQSealCDs_Provider": {
+    "text": "Provider managing remote qualified electronic seal creation devices",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: rQSealCDs_Provider (kept as is)."
+  },
+  "common.entitlement.ESig_ESeal_Creation_Provider": {
+    "text": "Provider of remote creation of electronic signatures or electronic seals",
+    "context": "Label of an entitlement of Annex I §12 of Implementing Regulation (EU) 2025/848 (directory, service page, forms). Code: ESig_ESeal_Creation_Provider (kept as is)."
+  },
+  "common.claim.family_name": {
+    "text": "Family Name",
+    "context": "Human-readable label of the attribute (claim) family_name of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.given_name": {
+    "text": "First Name(s)",
+    "context": "Human-readable label of the attribute (claim) given_name of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.birth_date": {
+    "text": "Date of Birth",
+    "context": "Human-readable label of the attribute (claim) birth_date of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.birthdate": {
+    "text": "Date of Birth",
+    "context": "Human-readable label of the attribute (claim) birthdate of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.age_over_18": {
+    "text": "Age over 18",
+    "context": "Human-readable label of the attribute (claim) age_over_18 of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.age_over_21": {
+    "text": "Age over 21",
+    "context": "Human-readable label of the attribute (claim) age_over_21 of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.issuance_date": {
+    "text": "Issuance Date",
+    "context": "Human-readable label of the attribute (claim) issuance_date of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.expiry_date": {
+    "text": "Expiry Date",
+    "context": "Human-readable label of the attribute (claim) expiry_date of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.issuing_authority": {
+    "text": "Issuing Authority",
+    "context": "Human-readable label of the attribute (claim) issuing_authority of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.issuing_country": {
+    "text": "Issuing Country",
+    "context": "Human-readable label of the attribute (claim) issuing_country of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.resident_address": {
+    "text": "Residential Address",
+    "context": "Human-readable label of the attribute (claim) resident_address of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.resident_city": {
+    "text": "City of Residence",
+    "context": "Human-readable label of the attribute (claim) resident_city of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.resident_postal_code": {
+    "text": "Postal Code",
+    "context": "Human-readable label of the attribute (claim) resident_postal_code of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.resident_country": {
+    "text": "Country of Residence",
+    "context": "Human-readable label of the attribute (claim) resident_country of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.driving_privileges": {
+    "text": "Driving Privileges",
+    "context": "Human-readable label of the attribute (claim) driving_privileges of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.document_number": {
+    "text": "Document Number",
+    "context": "Human-readable label of the attribute (claim) document_number of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.national_id_number": {
+    "text": "National ID Number",
+    "context": "Human-readable label of the attribute (claim) national_id_number of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.email_address": {
+    "text": "Email Address",
+    "context": "Human-readable label of the attribute (claim) email_address of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.claim.mobile_phone_number": {
+    "text": "Mobile Phone Number",
+    "context": "Human-readable label of the attribute (claim) mobile_phone_number of an attestation. The French and English labels are also stored in the register as display names of newly declared attributes."
+  },
+  "common.credential_type.urn:eu.europa.ec.eudi:pid:1": {
+    "text": "Person identification data (PID)",
+    "context": "Human-readable name of the attestation type urn:eu.europa.ec.eudi:pid:1."
+  },
+  "common.credential_type.org.iso.18013.5.1.mDL": {
+    "text": "Mobile Driving Licence (mDL)",
+    "context": "Human-readable name of the attestation type org.iso.18013.5.1.mDL."
+  },
+  "common.credential_type.urn:eu.europa.ec.eudi:eaa:diploma": {
+    "text": "Higher Education Diploma (QEAA)",
+    "context": "Human-readable name of the attestation type urn:eu.europa.ec.eudi:eaa:diploma."
+  },
+  "common.credential_type.urn:eu.europa.ec.eudi:eaa:iban": {
+    "text": "Bank Account IBAN Proof (EAA)",
+    "context": "Human-readable name of the attestation type urn:eu.europa.ec.eudi:eaa:iban."
+  },
+  "common.country.AT": {
+    "text": "Austria",
+    "context": "Country name (ISO 3166-1 code AT; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.BE": {
+    "text": "Belgium",
+    "context": "Country name (ISO 3166-1 code BE; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.BG": {
+    "text": "Bulgaria",
+    "context": "Country name (ISO 3166-1 code BG; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.HR": {
+    "text": "Croatia",
+    "context": "Country name (ISO 3166-1 code HR; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.CY": {
+    "text": "Cyprus",
+    "context": "Country name (ISO 3166-1 code CY; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.CZ": {
+    "text": "Czechia",
+    "context": "Country name (ISO 3166-1 code CZ; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.DK": {
+    "text": "Denmark",
+    "context": "Country name (ISO 3166-1 code DK; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.EE": {
+    "text": "Estonia",
+    "context": "Country name (ISO 3166-1 code EE; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.FI": {
+    "text": "Finland",
+    "context": "Country name (ISO 3166-1 code FI; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.FR": {
+    "text": "France",
+    "context": "Country name (ISO 3166-1 code FR; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.DE": {
+    "text": "Germany",
+    "context": "Country name (ISO 3166-1 code DE; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.EL": {
+    "text": "Greece",
+    "context": "Country name (ISO 3166-1 code EL; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.HU": {
+    "text": "Hungary",
+    "context": "Country name (ISO 3166-1 code HU; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.IE": {
+    "text": "Ireland",
+    "context": "Country name (ISO 3166-1 code IE; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.IT": {
+    "text": "Italy",
+    "context": "Country name (ISO 3166-1 code IT; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.LV": {
+    "text": "Latvia",
+    "context": "Country name (ISO 3166-1 code LV; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.LT": {
+    "text": "Lithuania",
+    "context": "Country name (ISO 3166-1 code LT; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.LU": {
+    "text": "Luxembourg",
+    "context": "Country name (ISO 3166-1 code LU; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.MT": {
+    "text": "Malta",
+    "context": "Country name (ISO 3166-1 code MT; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.NL": {
+    "text": "Netherlands",
+    "context": "Country name (ISO 3166-1 code NL; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.PL": {
+    "text": "Poland",
+    "context": "Country name (ISO 3166-1 code PL; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.PT": {
+    "text": "Portugal",
+    "context": "Country name (ISO 3166-1 code PT; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.RO": {
+    "text": "Romania",
+    "context": "Country name (ISO 3166-1 code RO; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.SK": {
+    "text": "Slovakia",
+    "context": "Country name (ISO 3166-1 code SK; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.SI": {
+    "text": "Slovenia",
+    "context": "Country name (ISO 3166-1 code SI; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.ES": {
+    "text": "Spain",
+    "context": "Country name (ISO 3166-1 code ES; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.SE": {
+    "text": "Sweden",
+    "context": "Country name (ISO 3166-1 code SE; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.IS": {
+    "text": "Iceland",
+    "context": "Country name (ISO 3166-1 code IS; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.LI": {
+    "text": "Liechtenstein",
+    "context": "Country name (ISO 3166-1 code LI; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.country.NO": {
+    "text": "Norway",
+    "context": "Country name (ISO 3166-1 code NO; EU code EL for Greece).",
+    "max": 32
+  },
+  "common.js.copied": {
+    "text": "✓ Copied!",
+    "context": "Button label shown for a moment after copying a value to the clipboard.",
+    "max": 32
+  },
+  "common.js.show": {
+    "text": "👁 Show",
+    "context": "Button showing a password field in clear text.",
+    "max": 32
+  },
+  "common.js.hide": {
+    "text": "🙈 Hide",
+    "context": "Button hiding a password field.",
+    "max": 32
+  },
+  "common.js.decoded_hide": {
+    "text": "Hide decoded ✕",
+    "context": "Button closing the decoded view of a signed token.",
+    "max": 32
+  },
+  "common.js.decoded_show": {
+    "text": "View decoded 🔍",
+    "context": "Button opening the decoded view of a signed token.",
+    "max": 32
+  },
+  "common.js.show_password": {
+    "text": "Show the password",
+    "context": "Accessible name of the button showing a password field.",
+    "max": 32
+  },
+  "common.js.hide_password": {
+    "text": "Hide the password",
+    "context": "Accessible name of the button hiding a password field.",
+    "max": 32
+  }
+}

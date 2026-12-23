@@ -1,0 +1,7 @@
+[
+  {
+    "file": "declarant_home.html",
+    "text": "Microsoft Entra ID",
+    "reason": "Product name (OIDC identity provider) in the invitation dialog, identical in every language, like \"Google\" and \"Keycloak\" beside it."
+  }
+]

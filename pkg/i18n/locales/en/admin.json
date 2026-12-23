@@ -1,0 +1,1064 @@
+{
+  "admin.common.breadcrumb_aria": {
+    "text": "you are here:",
+    "context": "Admin pages (accounts, OIDC, audit, debug), aria-label of the breadcrumb navigation, read by screen readers."
+  },
+  "admin.common.administration": {
+    "text": "Administration",
+    "context": "Admin pages (audit log, debug tools), breadcrumb item for the administration area (not a link).",
+    "max": 24
+  },
+  "admin.common.success_label": {
+    "text": "Success:",
+    "context": "Admin pages (accounts, debug tools), bold label in front of a success message banner.",
+    "max": 24
+  },
+  "admin.common.error_label": {
+    "text": "Error:",
+    "context": "Admin pages (accounts, debug tools), bold label in front of an error message banner.",
+    "max": 16
+  },
+  "admin.common.cancel": {
+    "text": "Cancel",
+    "context": "Admin pages, button that closes a dialog or leaves a confirmation form without doing anything.",
+    "max": 16
+  },
+  "admin.role.admin": {
+    "text": "Administrator",
+    "context": "Role label of a user account (code « admin »): badge in the account table, subtitle of the actor in the audit log.",
+    "max": 32
+  },
+  "admin.role.operator": {
+    "text": "Operator",
+    "context": "Role label of a user account (code « operator », registrar case officer who reviews registration requests): badge in the account table, subtitle of the actor in the audit log.",
+    "max": 32
+  },
+  "admin.role.declarant": {
+    "text": "Declarant",
+    "context": "Role label of a user account (code « declarant », representative of a wallet-relying party): badge in the account table, subtitle of the actor in the audit log. The badge wraps in its table cell.",
+    "max": 32
+  },
+  "admin.error.forbidden_admin": {
+    "text": "Access forbidden: this section is strictly reserved for registrar administrators (403)",
+    "context": "Plain-text HTTP 403 error page shown when a signed-in user who is not an administrator opens an admin page (accounts, OIDC, audit export, debug tools)."
+  },
+  "admin.error.forbidden_admin_operator": {
+    "text": "Access forbidden: this section is reserved for registrar administrators and operators (403)",
+    "context": "Plain-text HTTP 403 error page shown when a declarant opens the audit log, which is open to administrators and operators."
+  },
+  "admin.error.accounts_load": {
+    "text": "Error loading accounts",
+    "context": "Plain-text HTTP 500 error page of the account administration page, when the account list cannot be read."
+  },
+  "admin.error.method_not_allowed": {
+    "text": "Method Not Allowed",
+    "context": "Plain-text HTTP 405 error returned by the admin form actions (invite, disable, debug deletions) when called with another method than POST."
+  },
+  "admin.error.csrf_invalid": {
+    "text": "Invalid CSRF token",
+    "context": "Plain-text HTTP 403 error returned by an admin form action when the anti-forgery (CSRF) token is wrong, e.g. the form was left open too long."
+  },
+  "admin.error.csrf_invalid_or_missing": {
+    "text": "Invalid or missing CSRF token",
+    "context": "Plain-text HTTP 403 error returned by the debug status-change action when the anti-forgery (CSRF) token is wrong or absent."
+  },
+  "admin.error.audit_read": {
+    "text": "The audit log could not be read.",
+    "context": "Plain-text HTTP 500 error of the audit log page. The technical cause is logged, not shown."
+  },
+  "admin.error.audit_export": {
+    "text": "The audit log could not be exported.",
+    "context": "Plain-text HTTP 500 error of the audit log export (CSV/JSON download). The technical cause is logged, not shown."
+  },
+  "admin.accounts.breadcrumb": {
+    "text": "Account administration",
+    "context": "Account administration page, current item of the breadcrumb."
+  },
+  "admin.accounts.page_title": {
+    "text": "Account & authorisation management",
+    "context": "Account administration page: page title (browser tab and top bar) and main heading (h1)."
+  },
+  "admin.accounts.lead": {
+    "text": "Source of truth for users, statuses, roles and allowed identity providers of the EUDI register.",
+    "context": "Account administration page, introduction paragraph under the h1."
+  },
+  "admin.accounts.table_aria": {
+    "text": "User account list",
+    "context": "Account administration page, aria-label of the scrollable region that holds the account table (screen readers)."
+  },
+  "admin.accounts.col_user": {
+    "text": "User",
+    "context": "Account administration page, table column header: user name and display name.",
+    "max": 16
+  },
+  "admin.accounts.col_email": {
+    "text": "E-mail",
+    "context": "Account administration page, table column header: e-mail address of the account.",
+    "max": 16
+  },
+  "admin.accounts.col_role": {
+    "text": "Role",
+    "context": "Account administration page, table column header: role of the account (administrator, operator, declarant).",
+    "max": 16
+  },
+  "admin.accounts.col_status": {
+    "text": "Status",
+    "context": "Account administration page, table column header: status of the account (active, invited, disabled).",
+    "max": 16
+  },
+  "admin.accounts.col_wrps": {
+    "text": "Linked WRPs",
+    "context": "Account administration page, table column header: identifiers of the wallet-relying parties (WRP) the account may act for.",
+    "max": 18
+  },
+  "admin.accounts.col_providers": {
+    "text": "OIDC providers",
+    "context": "Account administration page, table column header: OIDC identity providers the user may sign in with.",
+    "max": 22
+  },
+  "admin.accounts.col_actions": {
+    "text": "Actions",
+    "context": "Account administration page, table column header: buttons to disable or reactivate the account.",
+    "max": 16
+  },
+  "admin.accounts.wrps_all": {
+    "text": "All (or not applicable)",
+    "context": "Account administration page, « Linked WRPs » cell when no WRP is linked: the account sees all WRPs (operator, administrator) or the notion does not apply."
+  },
+  "admin.accounts.providers_all": {
+    "text": "All",
+    "context": "Account administration page, « OIDC providers » cell when no restriction is set: every provider is allowed.",
+    "max": 16
+  },
+  "admin.accounts.reactivate_title": {
+    "text": "Reactivate this account",
+    "context": "Account administration page, tooltip (title) of the button that reactivates a disabled account."
+  },
+  "admin.accounts.reactivate_button": {
+    "text": "Reactivate",
+    "context": "Account administration page, small button that reactivates a disabled account.",
+    "max": 16
+  },
+  "admin.accounts.deactivate_confirm": {
+    "text": "Disable this account and immediately invalidate all its sessions?",
+    "context": "Account administration page, browser confirmation dialog shown before disabling an account."
+  },
+  "admin.accounts.deactivate_title": {
+    "text": "Disable this account",
+    "context": "Account administration page, tooltip (title) of the button that disables an account."
+  },
+  "admin.accounts.deactivate_button": {
+    "text": "Disable",
+    "context": "Account administration page, small red button that disables an account.",
+    "max": 16
+  },
+  "admin.accounts.invite.title": {
+    "text": "Invite a user",
+    "context": "Account administration page, heading (h3) of the « invite a user » dialog."
+  },
+  "admin.accounts.invite.intro": {
+    "text": "A notification will be generated. On the first sign-in through one of the allowed identity providers, the account will be activated.",
+    "context": "Account administration page, « invite a user » dialog, explanation paragraph."
+  },
+  "admin.accounts.invite.email_label": {
+    "text": "E-mail address",
+    "context": "Account administration page, « invite a user » dialog, label of the e-mail field (required, followed by a red asterisk)."
+  },
+  "admin.accounts.invite.email_placeholder": {
+    "text": "e.g. operator@example.org",
+    "context": "Account administration page, « invite a user » dialog, placeholder of the e-mail field (example addresses, may be adapted)."
+  },
+  "admin.accounts.invite.role_label": {
+    "text": "Assigned role",
+    "context": "Account administration page, « invite a user » dialog, label of the role drop-down list."
+  },
+  "admin.accounts.invite.role_operator": {
+    "text": "Operator (reviews EUDI register applications)",
+    "context": "Account administration page, « invite a user » dialog, role drop-down option: operator, with a short description."
+  },
+  "admin.accounts.invite.role_admin": {
+    "text": "Administrator (global account management, OIDC, audit)",
+    "context": "Account administration page, « invite a user » dialog, role drop-down option: administrator, with a short description."
+  },
+  "admin.accounts.invite.role_declarant": {
+    "text": "Declarant (WRP representative, manages its certificates)",
+    "context": "Account administration page, « invite a user » dialog, role drop-down option: declarant, representative of a wallet-relying party (WRP)."
+  },
+  "admin.accounts.invite.wrp_label": {
+    "text": "Linked WRP identifiers (optional)",
+    "context": "Account administration page, « invite a user » dialog, label of the field listing the WRP identifiers the account may act for."
+  },
+  "admin.accounts.invite.wrp_placeholder": {
+    "text": "e.g. FR-SIREN-000000018, FR-SIREN-000000034",
+    "context": "Account administration page, « invite a user » dialog, placeholder of the WRP identifier field (example identifiers of the French register)."
+  },
+  "admin.accounts.invite.wrp_hint": {
+    "text": "Comma-separated. Leave empty for an Operator or Administrator.",
+    "context": "Account administration page, « invite a user » dialog, help text under the WRP identifier field."
+  },
+  "admin.accounts.invite.providers_label": {
+    "text": "Allowed OIDC authentication providers",
+    "context": "Account administration page, « invite a user » dialog, heading of the provider check boxes (Google, Microsoft Entra ID, Keycloak)."
+  },
+  "admin.accounts.invite.providers_hint": {
+    "text": "Select at least one: the person can only sign in with a selected provider.",
+    "context": "Account administration page, « invite a user » dialog, hint under the list of identity providers."
+  },
+  "admin.accounts.invite.google_hint": {
+    "text": "(Google Workspace or personal account)",
+    "context": "Account administration page, « invite a user » dialog, text after the bold « Google » check-box label."
+  },
+  "admin.accounts.invite.submit": {
+    "text": "Send the invitation",
+    "context": "Account administration page, « invite a user » dialog, submit button.",
+    "max": 30
+  },
+  "admin.accounts.flash.invited": {
+    "text": "Invitation sent",
+    "context": "Account administration page, success banner after an invitation. The address of the invited person is not shown: it must not travel in the address bar."
+  },
+  "admin.accounts.flash.deactivated": {
+    "text": "Account disabled and sessions revoked",
+    "context": "Account administration page, success banner after an account was disabled."
+  },
+  "admin.accounts.flash.reactivated": {
+    "text": "Account reactivated",
+    "context": "Account administration page, success banner after an account was reactivated."
+  },
+  "admin.oidc.breadcrumb": {
+    "text": "Multi-provider OIDC configuration",
+    "context": "OIDC providers page, current item of the breadcrumb."
+  },
+  "admin.oidc.page_title": {
+    "text": "OIDC identity providers",
+    "context": "OIDC providers page: page title (browser tab and top bar) and main heading (h1)."
+  },
+  "admin.oidc.lead": {
+    "text": "External identity federation, access control and security filtering",
+    "context": "OIDC providers page, introduction line under the h1."
+  },
+  "admin.oidc.entra.desc": {
+    "text": "Single tenant restricted to the staff of the operating authority.",
+    "context": "OIDC providers page, Microsoft Entra ID card, description: a single Entra ID tenant restricted to the staff of the authority that operates the registrar."
+  },
+  "admin.oidc.label_status": {
+    "text": "Status:",
+    "context": "OIDC providers page, provider card, bold label before the status badge.",
+    "max": 16
+  },
+  "admin.oidc.status_enabled": {
+    "text": "Enabled",
+    "context": "OIDC providers page, green status badge of an identity provider that is enabled in the configuration.",
+    "max": 16
+  },
+  "admin.oidc.label_tenant_id": {
+    "text": "Tenant ID:",
+    "context": "OIDC providers page, Microsoft Entra ID card, bold label before the directory (tenant) identifier, a UUID."
+  },
+  "admin.oidc.label_client_id": {
+    "text": "Client ID:",
+    "context": "OIDC providers page, Microsoft Entra ID card, bold label before the OIDC client identifier, a UUID."
+  },
+  "admin.oidc.label_allowed_domains": {
+    "text": "Allowed domains:",
+    "context": "OIDC providers page, Microsoft Entra ID card, bold label before the list of allowed e-mail domains."
+  },
+  "admin.oidc.label_pkce": {
+    "text": "PKCE:",
+    "context": "OIDC providers page, provider card, bold label before the PKCE setting (Proof Key for Code Exchange, technical acronym kept as is).",
+    "max": 16
+  },
+  "admin.oidc.pkce_required": {
+    "text": "Required (S256)",
+    "context": "OIDC providers page, Microsoft Entra ID card, value of the PKCE setting (S256 = code challenge method)."
+  },
+  "admin.oidc.label_anti_mixup": {
+    "text": "Anti-mix-up:",
+    "context": "OIDC providers page, Microsoft Entra ID card, bold label before the protection against OAuth « mix-up » attacks (RFC 9207)."
+  },
+  "admin.oidc.rfc9207_enabled": {
+    "text": "RFC 9207 enabled",
+    "context": "OIDC providers page, Microsoft Entra ID card, value of the anti-mix-up setting: issuer identification of RFC 9207 is on."
+  },
+  "admin.oidc.keycloak.desc": {
+    "text": "Internal or sovereign OIDC provider.",
+    "context": "OIDC providers page, Keycloak card, description."
+  },
+  "admin.oidc.status_disabled": {
+    "text": "Disabled",
+    "context": "OIDC providers page, status badge of an identity provider that is not enabled in the configuration.",
+    "max": 16
+  },
+  "admin.oidc.label_check": {
+    "text": "Check:",
+    "context": "OIDC providers page, Keycloak card, bold label before the claim check (email_verified = true).",
+    "max": 16
+  },
+  "admin.oidc.label_secret": {
+    "text": "Secret:",
+    "context": "OIDC providers page, provider card, bold label before where the client secret is stored.",
+    "max": 16
+  },
+  "admin.oidc.secret_in_k8s": {
+    "text": "*** (in k8s Secret)",
+    "context": "OIDC providers page, provider card, masked client secret: it is stored in a Kubernetes (k8s) object of type Secret."
+  },
+  "admin.oidc.google.desc": {
+    "text": "Google federation with hosted domain (hd) filtering.",
+    "context": "OIDC providers page, Google Workspace card, description; hd = « hosted domain » claim of Google."
+  },
+  "admin.oidc.label_checks": {
+    "text": "Checks:",
+    "context": "OIDC providers page, Google Workspace card, bold label before the claim checks.",
+    "max": 16
+  },
+  "admin.oidc.google.checks_value": {
+    "text": "<code>email_verified</code> + <code>hd</code> restricted",
+    "context": "OIDC providers page, Google Workspace card, claim checks: the email_verified claim is required and the hosted domain claim (hd) is restricted to allowed domains. Keep the two <code> claim names.",
+    "html": true
+  },
+  "admin.oidc.rules_title": {
+    "text": "Active OIDC security rules",
+    "context": "OIDC providers page, title of the information notice at the bottom."
+  },
+  "admin.oidc.rules_text": {
+    "text": "The Registrar is the only source of truth for roles. Authentication through an unknown provider is always rejected and recorded in the audit log.",
+    "context": "OIDC providers page, text of the information notice at the bottom (« Registrar » = this registration application)."
+  },
+  "admin.audit.breadcrumb": {
+    "text": "Audit Log",
+    "context": "Audit log page, current item of the breadcrumb."
+  },
+  "admin.audit.page_title": {
+    "text": "Cryptographic audit trail",
+    "context": "Audit log page, page title (browser tab and top bar)."
+  },
+  "admin.audit.title": {
+    "text": "Audit trail & cryptographic integrity",
+    "context": "Audit log page, main heading (h1)."
+  },
+  "admin.audit.lead": {
+    "text": "Immutable evidential register sealed by SHA-256 chaining (Article 10 CIR (EU) 2025/848 & ETSI TS 119 475).",
+    "context": "Audit log page, line under the h1; CIR = Commission Implementing Regulation: use the official name of the act in the target language."
+  },
+  "admin.audit.export_csv": {
+    "text": "Export CSV",
+    "context": "Audit log page, button that downloads the filtered log as a CSV file (administrators only).",
+    "max": 16
+  },
+  "admin.audit.export_json": {
+    "text": "Export JSON",
+    "context": "Audit log page, button that downloads the filtered log as a JSON file (administrators only).",
+    "max": 18
+  },
+  "admin.audit.chain_valid": {
+    "one": "Audit chain intact and sealed ({1} record verified)",
+    "other": "Audit chain intact and sealed ({1} records verified)",
+    "context": "Audit log page, green integrity banner when the hash chain of the whole log is valid; {1} = number of log records checked."
+  },
+  "admin.audit.chain_broken": {
+    "text": "ALERT: chain break detected! {1}",
+    "context": "Audit log page, red integrity banner when the hash chain is broken (possible tampering); {1} = technical detail of the first broken link (usually English)."
+  },
+  "admin.audit.chain_check_note": {
+    "text": "SHA-256 hash-chain check over the whole sequence, run when the button is pressed.",
+    "context": "Audit log page, small note under the integrity banner."
+  },
+  "admin.audit.chain_unavailable": {
+    "text": "Audit chain not available with file storage",
+    "context": "Audit log page, integrity banner when the registrar uses file storage: entries are not hash-chained, nothing is verified."
+  },
+  "admin.audit.chain_unavailable_note": {
+    "text": "Audit entries are recorded without SHA-256 chaining, so their integrity cannot be verified. A sealed and verifiable audit trail requires PostgreSQL storage.",
+    "context": "Audit log page, small note under the integrity banner when the registrar uses file storage (replaces the note on the live check)."
+  },
+  "admin.audit.filter_action": {
+    "text": "Action",
+    "context": "Audit log page, filter form, label of the free-text field for the event code (e.g. USER_LOGIN_SUCCESS).",
+    "max": 16
+  },
+  "admin.audit.filter_action_placeholder": {
+    "text": "e.g. USER_LOGIN_SUCCESS",
+    "context": "Audit log page, filter form, placeholder of the event code field; USER_LOGIN_SUCCESS is a recorded event code, never translated."
+  },
+  "admin.audit.filter_target_type": {
+    "text": "Target type",
+    "context": "Audit log page, filter form, label of the drop-down list of target types.",
+    "max": 18
+  },
+  "admin.audit.filter_all_types": {
+    "text": "All types",
+    "context": "Audit log page, filter form, target type option: no filter."
+  },
+  "admin.audit.target_type.user": {
+    "text": "USER",
+    "context": "Audit log page, filter form, target type option for the recorded code USER (a user account). The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.target_type.wrp": {
+    "text": "WRP",
+    "context": "Audit log page, filter form, target type option for the recorded code WRP (a wallet-relying party). The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.target_type.request": {
+    "text": "REQUEST",
+    "context": "Audit log page, filter form, target type option for the recorded code REQUEST (a registration request). The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.target_type.certificate": {
+    "text": "CERTIFICATE",
+    "context": "Audit log page, filter form, target type option for the recorded code CERTIFICATE. The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.target_type.authentication": {
+    "text": "AUTHENTICATION",
+    "context": "Audit log page, filter form, target type option for the recorded code AUTHENTICATION (sign-in events). The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.filter_result": {
+    "text": "Result",
+    "context": "Audit log page, filter form, label of the drop-down list of results.",
+    "max": 16
+  },
+  "admin.audit.filter_all": {
+    "text": "All",
+    "context": "Audit log page, filter form, result option: no filter."
+  },
+  "admin.audit.result.success": {
+    "text": "SUCCESS",
+    "context": "Audit log page, filter form, result option for the recorded code SUCCESS. The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.result.failure": {
+    "text": "FAILURE",
+    "context": "Audit log page, filter form, result option for the recorded code FAILURE. The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.result.denied": {
+    "text": "DENIED",
+    "context": "Audit log page, filter form, result option for the recorded code DENIED (access refused). The table rows show the code itself: translations keep it in parentheses."
+  },
+  "admin.audit.filter_submit": {
+    "text": "Filter",
+    "context": "Audit log page, filter form, submit button.",
+    "max": 16
+  },
+  "admin.audit.filter_reset": {
+    "text": "Reset",
+    "context": "Audit log page, filter form, link that clears all filters.",
+    "max": 16
+  },
+  "admin.audit.col_date": {
+    "text": "Date (UTC)",
+    "context": "Audit log page, table column header: date and time of the event, in UTC.",
+    "max": 16
+  },
+  "admin.audit.col_actor": {
+    "text": "Actor",
+    "context": "Audit log page, table column header: user (or system) who performed the action, with role and identity provider.",
+    "max": 16
+  },
+  "admin.audit.col_action": {
+    "text": "Action",
+    "context": "Audit log page, table column header: recorded event code (e.g. USER_LOGIN_SUCCESS).",
+    "max": 16
+  },
+  "admin.audit.col_target": {
+    "text": "Target",
+    "context": "Audit log page, table column header: type and identifier of the object concerned by the event.",
+    "max": 16
+  },
+  "admin.audit.col_result": {
+    "text": "Result",
+    "context": "Audit log page, table column header: recorded result code (SUCCESS, FAILURE, DENIED).",
+    "max": 16
+  },
+  "admin.audit.col_ip": {
+    "text": "IP / Context",
+    "context": "Audit log page, table column header: client IP address and expandable event details.",
+    "max": 19
+  },
+  "admin.audit.col_seal": {
+    "text": "SHA-256 sealing",
+    "context": "Audit log page, table column header: start of the current and previous hashes of the chain.",
+    "max": 24
+  },
+  "admin.audit.empty": {
+    "text": "No audit event matches the selected criteria.",
+    "context": "Audit log page, single table row when no event matches the filters."
+  },
+  "admin.audit.details": {
+    "text": "Details ({1})",
+    "context": "Audit log page, link that expands the recorded details of an event; {1} = number of detail fields."
+  },
+  "admin.audit.hash_curr": {
+    "text": "curr: {1}...",
+    "context": "Audit log page, « SHA-256 sealing » column: abbreviated current hash of the record; {1} = first 12 hexadecimal characters of the hash."
+  },
+  "admin.audit.hash_prev": {
+    "text": "prev: {1}...",
+    "context": "Audit log page, « SHA-256 sealing » column: abbreviated hash of the previous record in the chain; {1} = first 12 hexadecimal characters of the hash."
+  },
+  "admin.audit.hash_none": {
+    "text": "Not sealed",
+    "context": "Audit log page, « SHA-256 sealing » column: shown instead of the hashes when the record has none (file storage of the demonstrator, which does not chain the records).",
+    "max": 24
+  },
+  "admin.debug.page_title": {
+    "text": "Debug & demo tools",
+    "context": "Debug tools page (demo environments only): page title (browser tab and top bar), current item of its breadcrumb, and link back to it from the deletion preview breadcrumb."
+  },
+  "admin.debug.banner_title": {
+    "text": "Demo environment — destructive tools",
+    "context": "Debug tools page, main heading (h1) of the red warning banner."
+  },
+  "admin.debug.banner_text": {
+    "text": "This technical page is strictly reserved for cleaning up test and demo data. The deletions below revoke active certificates (CRL / Token Status List) and permanently erase the records without altering the immutable audit trail (Article 10 CIR (EU) 2025/848).",
+    "context": "Debug tools page, warning text of the red banner; CRL = certificate revocation list; Token Status List = status list of the registration certificates; CIR = Commission Implementing Regulation."
+  },
+  "admin.debug.flag_badge": {
+    "text": "REGISTRAR_DEBUG_TOOLS FLAG ENABLED (ENV: {1})",
+    "context": "Debug tools page, red badge in capitals; REGISTRAR_DEBUG_TOOLS is the configuration variable, kept as is; {1} = environment name (e.g. demo)."
+  },
+  "admin.debug.tab_accounts": {
+    "text": "User accounts",
+    "context": "Debug tools page, tab-like button to the account administration page.",
+    "max": 21
+  },
+  "admin.debug.tab_oidc": {
+    "text": "OIDC providers",
+    "context": "Debug tools page, tab-like button to the OIDC providers page.",
+    "max": 22
+  },
+  "admin.debug.tab_audit": {
+    "text": "Audit log",
+    "context": "Debug tools page, tab-like button to the audit log page.",
+    "max": 16
+  },
+  "admin.debug.tab_debug": {
+    "text": "Debug tools (demo)",
+    "context": "Debug tools page, current tab-like button (red).",
+    "max": 29
+  },
+  "admin.debug.entities.title": {
+    "text": "1. Registered entities (WRP) ({1})",
+    "context": "Debug tools page, heading (h2) of section 1; {1} = number of wallet-relying parties in the register."
+  },
+  "admin.debug.entities.intro": {
+    "text": "Deleting an entity revokes all its active certificates/tokens and then deletes its versions, requests and keys in cascade.",
+    "context": "Debug tools page, section 1, explanation under the heading."
+  },
+  "admin.debug.entities.table_aria": {
+    "text": "List of entities",
+    "context": "Debug tools page, section 1, aria-label of the table region (screen readers)."
+  },
+  "admin.debug.entities.col_identifier": {
+    "text": "Identifier",
+    "context": "Debug tools page, section 1, table column header: identifier of the WRP.",
+    "max": 16
+  },
+  "admin.debug.entities.col_legal_name": {
+    "text": "Official name",
+    "context": "Debug tools page, section 1, table column header: official name of the WRP (Annex I, point 1).",
+    "max": 19
+  },
+  "admin.debug.entities.col_status": {
+    "text": "Status",
+    "context": "Debug tools page, section 1, table column header: registration status with a drop-down to change it.",
+    "max": 16
+  },
+  "admin.debug.entities.col_version": {
+    "text": "Version",
+    "context": "Debug tools page, section 1, table column header: version number of the WRP record.",
+    "max": 16
+  },
+  "admin.debug.entities.col_certificates": {
+    "text": "Certificates",
+    "context": "Debug tools page, section 1, table column header: number of certificates of the WRP.",
+    "max": 19
+  },
+  "admin.debug.entities.col_delete": {
+    "text": "Secure deletion (cascade)",
+    "context": "Debug tools page, section 1, table column header: link to the deletion preview.",
+    "max": 40
+  },
+  "admin.debug.status_option.registered": {
+    "text": "REGISTERED",
+    "context": "Debug tools page, section 1, target status drop-down option (in capitals): registered (active) WRP. Also shown in the status-change dialog.",
+    "max": 16
+  },
+  "admin.debug.status_option.suspended": {
+    "text": "SUSPENDED",
+    "context": "Debug tools page, section 1, target status drop-down option (in capitals): suspended WRP. Also shown in the status-change dialog.",
+    "max": 16
+  },
+  "admin.debug.status_option.cancelled": {
+    "text": "CANCELLED",
+    "context": "Debug tools page, section 1, target status drop-down option (in capitals): cancelled WRP registration. Also shown in the status-change dialog.",
+    "max": 16
+  },
+  "admin.debug.entities.apply": {
+    "text": "Apply",
+    "context": "Debug tools page, section 1, small button that opens the status-change confirmation dialog.",
+    "max": 16
+  },
+  "admin.debug.entities.final": {
+    "text": "Final",
+    "context": "Debug tools page, section 1: replaces the status selector of a cancelled entity, whose cancellation cannot be undone.",
+    "max": 16
+  },
+  "admin.debug.entities.version_value": {
+    "text": "v{1}",
+    "context": "Debug tools page, section 1, version cell; {1} = version number.",
+    "max": 16
+  },
+  "admin.debug.entities.preview_delete": {
+    "text": "Preview & delete...",
+    "context": "Debug tools page, section 1, red button-link to the deletion preview of the WRP.",
+    "max": 30
+  },
+  "admin.debug.entities.empty": {
+    "text": "No entity registered in the register.",
+    "context": "Debug tools page, section 1, text when the register is empty."
+  },
+  "admin.debug.certs.title": {
+    "text": "2. WRPAC certificates & WRPRC tokens ({1})",
+    "context": "Debug tools page, heading (h2) of section 2; WRPAC = access certificate, WRPRC = registration certificate (a signed token); {1} = number of entries."
+  },
+  "admin.debug.certs.intro": {
+    "text": "Targeted deletion of a certificate or proof token. If active, the credential is revoked in the CRL or the Token Status List before purge.",
+    "context": "Debug tools page, section 2, explanation under the heading."
+  },
+  "admin.debug.certs.table_aria": {
+    "text": "Certificate list",
+    "context": "Debug tools page, section 2, aria-label of the table region (screen readers)."
+  },
+  "admin.debug.certs.col_serial": {
+    "text": "ID / Serial number",
+    "context": "Debug tools page, section 2, table column header: serial number (WRPAC) or identifier (WRPRC).",
+    "max": 29
+  },
+  "admin.debug.certs.col_type": {
+    "text": "Type",
+    "context": "Debug tools page, section 2, table column header: WRPAC or WRPRC.",
+    "max": 16
+  },
+  "admin.debug.certs.col_entity": {
+    "text": "Linked entity",
+    "context": "Debug tools page, section 2, table column header: identifier of the WRP the certificate belongs to.",
+    "max": 21
+  },
+  "admin.debug.certs.col_status": {
+    "text": "Status",
+    "context": "Debug tools page, section 2, table column header: certificate status (valid, revoked, expired).",
+    "max": 16
+  },
+  "admin.debug.certs.col_issued": {
+    "text": "Issued on",
+    "context": "Debug tools page, section 2, table column header: issuance date and time.",
+    "max": 16
+  },
+  "admin.debug.certs.col_expires": {
+    "text": "Expires on",
+    "context": "Debug tools page, section 2, table column header: expiry date and time.",
+    "max": 16
+  },
+  "admin.debug.certs.col_action": {
+    "text": "Action",
+    "context": "Debug tools page, section 2, table column header: purge button.",
+    "max": 16
+  },
+  "admin.debug.certs.purge_confirm": {
+    "text": "Delete this certificate/token?",
+    "context": "Debug tools page, section 2, browser confirmation dialog before purging a certificate or token."
+  },
+  "admin.debug.purge_button": {
+    "text": "Purge",
+    "context": "Debug tools page, sections 2 and 3, small red button that revokes and permanently deletes a certificate, token or request.",
+    "max": 16
+  },
+  "admin.debug.certs.empty": {
+    "text": "No certificate or token registered.",
+    "context": "Debug tools page, section 2, text when there is no certificate."
+  },
+  "admin.debug.requests.title": {
+    "text": "3. Registration requests & review ({1})",
+    "context": "Debug tools page, heading (h2) of section 3; {1} = number of registration requests."
+  },
+  "admin.debug.requests.intro": {
+    "text": "Deletion of orphaned, rejected or pending test requests without touching other entities.",
+    "context": "Debug tools page, section 3, explanation under the heading."
+  },
+  "admin.debug.requests.table_aria": {
+    "text": "Request list",
+    "context": "Debug tools page, section 3, aria-label of the table region (screen readers)."
+  },
+  "admin.debug.requests.col_id": {
+    "text": "Request ID",
+    "context": "Debug tools page, section 3, table column header: request identifier.",
+    "max": 16
+  },
+  "admin.debug.requests.col_type": {
+    "text": "Type",
+    "context": "Debug tools page, section 3, table column header: request type code.",
+    "max": 16
+  },
+  "admin.debug.requests.col_entity": {
+    "text": "Entity concerned",
+    "context": "Debug tools page, section 3, table column header: identifier of the WRP concerned.",
+    "max": 26
+  },
+  "admin.debug.requests.col_status": {
+    "text": "Status",
+    "context": "Debug tools page, section 3, table column header: request status.",
+    "max": 16
+  },
+  "admin.debug.requests.col_submitted_by": {
+    "text": "Submitted by",
+    "context": "Debug tools page, section 3, table column header: user who submitted the request.",
+    "max": 19
+  },
+  "admin.debug.requests.col_created": {
+    "text": "Creation date",
+    "context": "Debug tools page, section 3, table column header: creation date and time.",
+    "max": 21
+  },
+  "admin.debug.requests.col_action": {
+    "text": "Action",
+    "context": "Debug tools page, section 3, table column header: purge button.",
+    "max": 16
+  },
+  "admin.debug.requests.status_in_review": {
+    "text": "In review",
+    "context": "Debug tools page, section 3, blue status badge for the status code UNDER_REVIEW (request being reviewed).",
+    "max": 16
+  },
+  "admin.debug.requests.purge_confirm": {
+    "text": "Purge this request {1}?",
+    "context": "Debug tools page, section 3, browser confirmation dialog before purging a request; {1} = request identifier."
+  },
+  "admin.debug.requests.empty": {
+    "text": "No registration request recorded.",
+    "context": "Debug tools page, section 3, text when there is no request."
+  },
+  "admin.debug.modal.title": {
+    "text": "Confirm status change (lifecycle)",
+    "context": "Debug tools page, heading (h3) of the status-change confirmation dialog."
+  },
+  "admin.debug.modal.entity_label": {
+    "text": "Entity:",
+    "context": "Debug tools page, status-change dialog, label before the WRP name and identifier.",
+    "max": 16
+  },
+  "admin.debug.modal.transition_label": {
+    "text": "Transition:",
+    "context": "Debug tools page, status-change dialog, label before « current status ➔ new status ».",
+    "max": 18
+  },
+  "admin.debug.modal.submit": {
+    "text": "Confirm the change",
+    "context": "Debug tools page, status-change dialog, submit button.",
+    "max": 29
+  },
+  "admin.debug.flash.preview_error": {
+    "text": "Entity not found or preview error: {1}",
+    "context": "Debug tools page, error banner when the deletion preview cannot be built; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.entity_not_found": {
+    "text": "Entity not found",
+    "context": "Debug tools page, error banner when the WRP of a status change does not exist."
+  },
+  "admin.debug.flash.unhandled_transition": {
+    "text": "Unhandled status transition: {1} to {2}",
+    "context": "Debug tools page, error banner for a status change the lifecycle does not allow; {1} = current status code, {2} = requested status code (e.g. REGISTERED)."
+  },
+  "admin.debug.flash.lifecycle_error": {
+    "text": "Lifecycle error: {1}",
+    "context": "Debug tools page, error banner when the status change fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.status_changed": {
+    "text": "Status of entity {1} changed: {2} → {3} (action: {4}).",
+    "context": "Debug tools page, success banner after a status change; {1} = WRP identifier, {2} = previous status code, {3} = new status code (e.g. SUSPENDED), {4} = lifecycle action code (SUSPEND, RESUME, CANCEL)."
+  },
+  "admin.debug.flash.confirm_mismatch": {
+    "text": "The confirmation identifier does not match ({1} ≠ {2})",
+    "context": "Debug tools page, error banner when the identifier typed on the deletion preview differs from the WRP identifier; {1} = typed value, {2} = expected identifier."
+  },
+  "admin.debug.flash.entity_read_error": {
+    "text": "Error reading entity: {1}",
+    "context": "Debug tools page, error banner when the WRP to delete cannot be read; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.issuance_unavailable": {
+    "text": "Issuance service unavailable",
+    "context": "Debug tools page, error banner when the certificate issuance service is not configured, so nothing can be revoked."
+  },
+  "admin.debug.flash.revocation_error": {
+    "text": "Revocation error: {1}",
+    "context": "Debug tools page, error banner when revoking the certificates of a WRP fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.status_list_check_error": {
+    "text": "Status list check error: {1}",
+    "context": "Debug tools page, error banner when the published status list (WRPRC revocation) cannot be read for checking; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.status_list_decode_verify_error": {
+    "text": "Error decoding the status list for verification: {1}",
+    "context": "Debug tools page, error banner when the published status list cannot be decoded before deleting a WRP; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.index_not_revoked": {
+    "text": "Check failed: index {1} not revoked in the published status list",
+    "context": "Debug tools page, error banner when a WRPRC token is still valid in the published status list; {1} = index in the list."
+  },
+  "admin.debug.flash.crl_check_error": {
+    "text": "CRL check error: {1}",
+    "context": "Debug tools page, error banner when the published certificate revocation list (CRL) cannot be read for checking; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.crl_parse_verify_error": {
+    "text": "Error parsing the CRL for verification: {1}",
+    "context": "Debug tools page, error banner when the published CRL cannot be parsed before deleting a WRP; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.invalid_serial": {
+    "text": "Invalid serial number: {1}",
+    "context": "Debug tools page, error banner when a certificate serial number is not hexadecimal; {1} = serial number."
+  },
+  "admin.debug.flash.serial_not_in_crl": {
+    "text": "Check failed: certificate {1} not present in the published CRL",
+    "context": "Debug tools page, error banner when a revoked WRPAC is missing from the published CRL; {1} = serial number."
+  },
+  "admin.debug.flash.entity_purge_error": {
+    "text": "Entity purge transaction error: {1}",
+    "context": "Debug tools page, error banner when the database transaction that deletes a WRP fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.entity_deleted": {
+    "text": "Entity {1} and its dependencies deleted",
+    "context": "Debug tools page, success banner after deleting a WRP; {1} = WRP identifier."
+  },
+  "admin.debug.flash.cert_revocation_error": {
+    "text": "Certificate revocation error: {1}",
+    "context": "Debug tools page, error banner when revoking a single certificate fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.cert_revoked_publication_pending": {
+    "text": "Certificate {1} withdrawn and recorded. The published lists could not be updated just now: the periodic job updates them, and nothing was deleted. Do not withdraw it again.",
+    "context": "Debug tools page, success banner when a certificate was withdrawn and recorded but the revocation list or status list could not be published at once, so that the tool stopped before deleting it; {1} = serial number or identifier."
+  },
+  "admin.debug.flash.status_changed_publication_pending": {
+    "text": "Status of entity {1} changed: {2} → {3} (action: {4}). The certificates are revoked, but the published lists could not be updated just now: the periodic job updates them.",
+    "context": "Debug tools page, success banner after a status change whose certificates are revoked but whose lists could not be published at once; {1} = WRP identifier, {2} = previous status code, {3} = new status code (e.g. SUSPENDED), {4} = lifecycle action code (SUSPEND, RESUME, CANCEL)."
+  },
+  "admin.debug.flash.revocation_publication_pending": {
+    "text": "Certificates of entity {1} revoked and recorded. The published lists could not be updated just now: the periodic job updates them, and nothing was deleted. Delete the entity again once the lists are updated.",
+    "context": "Debug tools page, success banner when the certificates of a WRP were revoked and recorded but the lists could not be published at once, so that the tool stopped before deleting the entity; {1} = WRP identifier."
+  },
+  "admin.debug.flash.crl_parse_error": {
+    "text": "CRL parsing error: {1}",
+    "context": "Debug tools page, error banner when the published CRL cannot be parsed before deleting a certificate; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.status_list_decode_error": {
+    "text": "Status list decoding error: {1}",
+    "context": "Debug tools page, error banner when the published status list cannot be decoded before deleting a token; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.no_revoked_index": {
+    "text": "Check failed: no revoked index in the published status list",
+    "context": "Debug tools page, error banner when the published status list contains no revoked entry."
+  },
+  "admin.debug.flash.cert_purge_error": {
+    "text": "Certificate purge transaction error: {1}",
+    "context": "Debug tools page, error banner when the database transaction that deletes a certificate fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.cert_deleted": {
+    "text": "Certificate/Token {1} deleted",
+    "context": "Debug tools page, success banner after purging a certificate or token; {1} = serial number or identifier."
+  },
+  "admin.debug.flash.request_purge_error": {
+    "text": "Request purge error: {1}",
+    "context": "Debug tools page, error banner when deleting a registration request fails; {1} = technical error message (usually English)."
+  },
+  "admin.debug.flash.request_deleted": {
+    "text": "Request {1} deleted",
+    "context": "Debug tools page, success banner after purging a registration request; {1} = request identifier."
+  },
+  "admin.debug_preview.breadcrumb": {
+    "text": "Preview before deletion",
+    "context": "Deletion preview page (debug tools), current item of the breadcrumb."
+  },
+  "admin.debug_preview.title": {
+    "text": "Cascade deletion preview: <code>{1}</code>",
+    "context": "Deletion preview page, main heading (h1) of the red banner; {1} = WRP identifier.",
+    "html": true
+  },
+  "admin.debug_preview.legal_name_label": {
+    "text": "Official name:",
+    "context": "Deletion preview page, bold label before the official name of the WRP (Annex I, point 1)."
+  },
+  "admin.debug_preview.not_provided": {
+    "text": "Not provided",
+    "context": "Deletion preview page, shown in italics when the WRP has no legal name."
+  },
+  "admin.debug_preview.intro": {
+    "text": "Before the deletion runs, all linked WRPAC certificates and WRPRC tokens will be formally revoked and published in the CRL and the token status list. Check the impact below carefully.",
+    "context": "Deletion preview page, warning text of the red banner."
+  },
+  "admin.debug_preview.counts_title": {
+    "text": "1. Number of affected rows per table",
+    "context": "Deletion preview page, heading (h2) of section 1: database rows that will be deleted."
+  },
+  "admin.debug_preview.counts_aria": {
+    "text": "Affected rows",
+    "context": "Deletion preview page, section 1, aria-label of the table region (screen readers)."
+  },
+  "admin.debug_preview.col_table": {
+    "text": "Table name",
+    "context": "Deletion preview page, section 1, table column header: database table name (shown as code).",
+    "max": 16
+  },
+  "admin.debug_preview.col_rows": {
+    "text": "Number of rows to delete",
+    "context": "Deletion preview page, section 1, table column header: row count.",
+    "max": 38
+  },
+  "admin.debug_preview.revoked_title": {
+    "text": "2. Previously revoked electronic credentials",
+    "context": "Deletion preview page, heading (h2) of section 2: certificates and tokens that will be revoked before the deletion (« previously » = beforehand)."
+  },
+  "admin.debug_preview.serials_title": {
+    "text": "WRPAC serial numbers to add to the CRL ({1})",
+    "context": "Deletion preview page, section 2, heading (h3); {1} = number of serial numbers."
+  },
+  "admin.debug_preview.serials_empty": {
+    "text": "No active WRPAC certificate to revoke.",
+    "context": "Deletion preview page, section 2, text when no access certificate will be revoked."
+  },
+  "admin.debug_preview.indices_title": {
+    "text": "Token Status List index (WRPRC) to set to 1 (revoked) ({1})",
+    "context": "Deletion preview page, section 2, heading (h3): positions in the status list of the WRPRC tokens; the literal « 1 » is the bit value meaning revoked; {1} = number of indexes."
+  },
+  "admin.debug_preview.indices_empty": {
+    "text": "No active WRPRC token to revoke.",
+    "context": "Deletion preview page, section 2, text when no WRPRC token will be revoked."
+  },
+  "admin.debug_preview.confirm_title": {
+    "text": "3. Final deletion confirmation",
+    "context": "Deletion preview page, heading (h2) of section 3: confirmation form."
+  },
+  "admin.debug_preview.irreversible": {
+    "text": "This action is <strong>irreversible</strong>. The deletion will run within a single transaction after strict verification that the revocation has been published.",
+    "context": "Deletion preview page, section 3, warning paragraph; keep the <strong> emphasis on « irreversible ».",
+    "html": true
+  },
+  "admin.debug_preview.reason_label": {
+    "text": "RFC 5280 revocation reason:",
+    "context": "Deletion preview page, section 3, label of the revocation reason drop-down list (reason codes of RFC 5280)."
+  },
+  "admin.debug_preview.reason_cessation": {
+    "text": "cessationOfOperation (cessation of operation — default)",
+    "context": "Deletion preview page, section 3, revocation reason option; cessationOfOperation is the RFC 5280 code, kept as is, followed by its meaning."
+  },
+  "admin.debug_preview.reason_superseded": {
+    "text": "superseded (credential replaced)",
+    "context": "Deletion preview page, section 3, revocation reason option; superseded is the RFC 5280 code, kept as is, followed by its meaning."
+  },
+  "admin.debug_preview.reason_key_compromise": {
+    "text": "keyCompromise (key compromise)",
+    "context": "Deletion preview page, section 3, revocation reason option; keyCompromise is the RFC 5280 code, kept as is, followed by its meaning."
+  },
+  "admin.debug_preview.confirm_id_label": {
+    "text": "Enter the exact identifier of the entity (<code>{1}</code>) to validate:",
+    "context": "Deletion preview page, section 3, label of the field where the administrator types the WRP identifier again; {1} = WRP identifier.",
+    "html": true
+  },
+  "admin.debug_preview.submit": {
+    "text": "Confirm revocation and cascade deletion",
+    "context": "Deletion preview page, section 3, red submit button.",
+    "max": 62
+  },
+  "admin.js.status_identical": {
+    "text": "The selected status ({1}) is identical to the current status.",
+    "context": "Debug tools page, browser alert when the status chosen in the drop-down is already the WRP status; {1} = status label (admin.debug.status_option.*)."
+  },
+  "admin.js.suspend_title": {
+    "text": "Lifecycle action: SUSPEND",
+    "context": "Debug tools page, status-change dialog, bold title of the consequence box; SUSPEND is the lifecycle action code, kept as is."
+  },
+  "admin.js.suspend_effect": {
+    "text": "Effect on certificates: all active access certificates (WRPAC) and registration certificates (WRPRC) are revoked / suspended in the CRL and the Token Status List.",
+    "context": "Debug tools page, status-change dialog, consequence of a suspension (registered → suspended)."
+  },
+  "admin.js.lift_title": {
+    "text": "Lifecycle action: RESUME (lift suspension)",
+    "context": "Debug tools page, status-change dialog, bold title of the consequence box; RESUME is the lifecycle action code, kept as is."
+  },
+  "admin.js.lift_effect": {
+    "text": "Effect on certificates: the suspension is lifted. New active certificates are re-issued for the entity and published.",
+    "context": "Debug tools page, status-change dialog, consequence of lifting a suspension (suspended → registered)."
+  },
+  "admin.js.cancel_title": {
+    "text": "Lifecycle action: CANCEL (permanent cancellation)",
+    "context": "Debug tools page, status-change dialog, bold title of the consequence box; CANCEL is the lifecycle action code, kept as is."
+  },
+  "admin.js.cancel_effect": {
+    "text": "Effect on certificates: permanent revocation of all active access certificates (WRPAC) and registration certificates (WRPRC) with reason {1} in the CRL and the Token Status List.",
+    "context": "Debug tools page, status-change dialog, consequence of a cancellation; {1} = RFC 5280 reason code cessationOfOperation (shown as code)."
+  },
+  "admin.js.unsupported_title": {
+    "text": "Unsupported transition",
+    "context": "Debug tools page, status-change dialog, bold title when the chosen status change is not allowed."
+  },
+  "admin.js.unsupported_effect": {
+    "text": "This transition is not allowed by the lifecycle.",
+    "context": "Debug tools page, status-change dialog, explanation when the chosen status change is not allowed (the confirm button is disabled)."
+  },
+  "admin.accounts.flash.error_last_admin": {
+    "text": "The last active administrator cannot be disabled or have their role changed.",
+    "context": "Account administration page, error banner after a refused account operation: the last active administrator is protected."
+  },
+  "admin.accounts.flash.error_self_role": {
+    "text": "An administrator cannot change their own role.",
+    "context": "Account administration page, error banner after a refused account operation: self-change of role."
+  },
+  "admin.accounts.flash.error_not_found": {
+    "text": "Account not found.",
+    "context": "Account administration page, error banner after a refused account operation: unknown account."
+  },
+  "admin.accounts.flash.error_exists": {
+    "text": "An account already exists with this identifier or e-mail address.",
+    "context": "Account administration page, error banner after a refused account operation: duplicate account."
+  },
+  "admin.accounts.flash.error_invalid_email": {
+    "text": "The e-mail address is not valid. Only addresses written with ASCII characters (unaccented letters, digits and usual symbols) can be used: a person whose address contains an accented or other non-ASCII character cannot be invited.",
+    "context": "Account administration page, error banner after a refused account operation: invalid e-mail address."
+  },
+  "admin.accounts.flash.error_generic": {
+    "text": "The operation could not be completed. The cause is in the server log.",
+    "context": "Account administration page, error banner after a refused account operation: any other failure; the detail is logged, not shown."
+  },
+  "admin.accounts.reinvite_button": {
+    "text": "Invite again",
+    "context": "Account administration page, small button that puts an account back in the invited state so that it can sign in with another identity.",
+    "max": 16
+  },
+  "admin.accounts.no_actions": {
+    "text": "Not available for a demonstration account",
+    "context": "Administration, accounts table, actions column: shown instead of the buttons for an account that has no identifier (demonstration mode).",
+    "max": 48
+  },
+  "admin.accounts.reinvite_title": {
+    "text": "Invite this account again: its linked identities, sessions and API keys are removed",
+    "context": "Account administration page, tooltip (title) of the button that invites an account again."
+  },
+  "admin.accounts.reinvite_confirm": {
+    "text": "Invite this account again? Its linked identities, sessions and API keys will be removed.",
+    "context": "Account administration page, browser confirmation dialog shown before inviting an account again."
+  },
+  "admin.accounts.flash.reinvited": {
+    "text": "Account invited again: {1}",
+    "context": "Account administration page, success banner after an account was invited again; {1} = e-mail address of the account."
+  },
+  "admin.audit.chain_not_verified": {
+    "text": "Audit chain not verified yet",
+    "context": "Audit log page, amber banner when the hash chain has not been verified since the server started."
+  },
+  "admin.audit.chain_not_verified_note": {
+    "text": "Verifying reads every record of the log, so it is done on demand. Use the button to verify the chain now.",
+    "context": "Audit log page, note under the banner when the chain has not been verified yet."
+  },
+  "admin.audit.chain_verified_at": {
+    "text": "Last verified: {1}",
+    "context": "Audit log page, line under the integrity banner; {1} = date and time of the last verification (UTC)."
+  },
+  "admin.audit.chain_verify_button": {
+    "text": "Verify the chain now",
+    "context": "Audit log page, button that verifies the whole hash chain."
+  }
+}

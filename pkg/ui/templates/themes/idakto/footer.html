@@ -1,0 +1,36 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "footer"}}
+<footer class="idk-footer" role="contentinfo">
+  <div class="idk-container">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;">
+      <div>
+        <img src="/static/idakto/logo-idakto-white.svg" alt="iDAKTO" class="idk-footer__logo">
+        <p style="max-width:550px; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.6;">
+          {{T .Lang "theme.footer.tagline"}}<br>
+          {{T .Lang "theme.footer.demonstrator" deployment.PilotName}}
+        </p>
+      </div>
+      <div>
+        <h4 style="color:#fff; font-size:14px; margin-bottom:12px;">{{T .Lang "theme.footer.endpoints"}}</h4>
+        <ul style="list-style:none; padding:0; margin:0; line-height:2;">
+          <li><a href="/crl/ca-wrpac.crl">{{T .Lang "theme.footer.crl"}}</a></li>
+          <li><a href="/status/wrprc.jwt">{{T .Lang "theme.footer.status_list"}}</a></li>
+          <li><a href="/.well-known/jwks.json">{{T .Lang "theme.footer.jwks"}}</a></li>
+          <li><a href="/api">{{T .Lang "theme.footer.api_doc"}}</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <ul class="idk-footer__links">
+      <li><a href="/accessibility?lang={{.Lang}}">{{T .Lang "theme.footer.accessibility"}}</a></li>
+      <li><a href="/legal-notice?lang={{.Lang}}">{{T .Lang "theme.footer.legal_notice"}}</a></li>
+      <li><a href="/personal-data?lang={{.Lang}}">{{T .Lang "theme.footer.personal_data"}}</a></li>
+      <li><a href="/cookies?lang={{.Lang}}">{{T .Lang "theme.footer.cookies"}}</a></li>
+      <li><a href="/registration-policy?lang={{.Lang}}">{{T .Lang "theme.footer.policy_appeals"}}</a></li>
+    </ul>
+  </div>
+</footer>
+{{end}}

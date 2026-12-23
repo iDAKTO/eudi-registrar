@@ -1,0 +1,102 @@
+{
+  "identifier": "FR-SIREN-000000075",
+  "legalName": "Trade Register Services",
+  "tradeName": "Trade Register EAA Provider",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000075"
+    },
+    {
+      "type": "VAT",
+      "value": "FR000000075"
+    },
+    {
+      "type": "EORI",
+      "value": "FR000000075"
+    }
+  ],
+  "country": "FR",
+  "url": "https://www.trade-register.example",
+  "isPSB": false,
+  "legalRepresentative": {
+    "name": "Philippe Delmas",
+    "email": "p.delmas@trade-register.example",
+    "phone": "+33 1 99 00 12 00",
+    "role": "Directeur"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "3 Rue de l'Exemple",
+    "postalCode": "92000",
+    "locality": "Nanterre",
+    "stateOrProvince": "\u00cele-de-France",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@trade-register.example",
+    "phone": "+33 1 99 00 12 01",
+    "uri": "https://www.trade-register.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000075",
+  "services": [
+    {
+      "serviceIdentifier": "srv-trade-register-qeaa",
+      "serviceTradeName": "Service d'\u00c9mission QEAA Mandat et Immatriculation",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "\u00c9mission d'attestations \u00e9lectroniques d'attributs qualifi\u00e9es (mandat de dirigeant et extrait Kbis)"
+        },
+        {
+          "lang": "en",
+          "value": "Issuance of qualified electronic attribute attestations for corporate mandate and registry extract"
+        }
+      ],
+      "supportURI": "https://support.trade-register.example",
+      "contact": {
+        "email": "support-qeaa@trade-register.example"
+      },
+      "entitlements": [
+        "QEAA_Provider"
+      ],
+      "dnsNames": [
+        "qeaa.trade-register.example"
+      ],
+      "providesAttestations": [
+        {
+          "format": "dc+sd-jwt",
+          "type": "urn:eu.europa.ec.eudi:eaa:company_mandate:1"
+        },
+        {
+          "format": "dc+sd-jwt",
+          "type": "urn:eu.europa.ec.eudi:eaa:kbis:1"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-ee04db12c1bc15d512b99f5ef5b99da6",
+      "type": "WRPAC",
+      "serviceId": "srv-trade-register-qeaa",
+      "serialHex": "ee04db12c1bc15d512b99f5ef5b99da6",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    }
+  ],
+  "version": 7,
+  "status": "REGISTERED",
+  "registeredAt": "2026-09-12T14:00:00Z",
+  "updatedAt": "2026-10-15T02:46:15.920156Z"
+}

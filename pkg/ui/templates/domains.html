@@ -1,0 +1,115 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "declarant.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/declarant?lang={{.Lang}}">{{T .Lang "declarant.breadcrumb.portal"}}</a></li>
+      <li>/</li>
+      <li><a href="/declarant/certificates?wrp={{.WRP.Identifier}}&lang={{.Lang}}">{{T .Lang "declarant.certs.breadcrumb"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "declarant.domains.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-4">
+    <div class="col-12 col-md-8">
+      <h1 style="font-size:26px; margin:0 0 8px;">
+        {{T .Lang "declarant.domains.heading"}}
+      </h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "declarant.domains.lead" .Service.ServiceTradeName .Service.ServiceIdentifier .WRP.LegalName}}
+      </p>
+    </div>
+    <div class="col-12 col-md-4 text-right">
+      {{template "link-button" (dict "Href" (printf "/declarant/certificates?wrp=%s&lang=%s" .WRP.Identifier .Lang) "Variant" "secondary" "Size" "sm" "Label" (T .Lang "declarant.domains.back"))}}
+    </div>
+  </div>
+
+  {{if .SuccessMsg}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Message" .SuccessMsg)}}
+  {{end}}
+
+  {{if .ErrorMsg}}
+  {{template "alert" (dict "Type" "danger" "Class" "mb-4" "Message" .ErrorMsg)}}
+  {{end}}
+
+  <!-- Domain control information -->
+  <div class="card p-4 mb-4" style="background:#eff6ff; border:1.5px solid #bfdbfe; border-radius:6px;">
+    <h2 style="font-size:16px; margin:0 0 8px; color:#1e40af;">
+      {{T .Lang "declarant.domains.info.heading"}}
+    </h2>
+    <p class="text-sm mb-2" style="color:#1e3a8a;">
+      {{T .Lang "declarant.domains.info.intro"}}
+    </p>
+    <ul class="text-xs mb-0" style="color:#1e3a8a; padding-left:20px; line-height:1.6;">
+      <li>{{T .Lang "declarant.domains.info.fqdn"}}</li>
+      <li>{{T .Lang "declarant.domains.info.wildcards"}}</li>
+      <li>{{T .Lang "declarant.domains.info.max"}}</li>
+      <li>{{T .Lang "declarant.domains.info.dns"}}</li>
+      <li>{{T .Lang "declarant.domains.info.superseded"}}</li>
+    </ul>
+  </div>
+
+  <!-- Domain edit form -->
+  <div class="card p-4 mb-4" style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:6px;">
+    <form method="POST" action="/declarant/domains" id="domainesForm" data-single-submit>
+      <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+      <input type="hidden" name="wrp" value="{{.WRP.Identifier}}">
+      <input type="hidden" name="service_id" value="{{.Service.ServiceIdentifier}}">
+      <input type="hidden" name="lang" value="{{.Lang}}">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 style="font-size:18px; margin:0; font-weight:700; color:#00057B;">
+            {{T .Lang "declarant.domains.form.heading"}}
+          </h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0;">
+            {{T .Lang "declarant.domains.form.help"}}
+          </p>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-add-domain" data-action="addDomainRow" style="white-space:nowrap;">
+          {{T .Lang "declarant.domains.form.add"}}
+        </button>
+      </div>
+
+      <div id="domains-list-container" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+        {{if gt (len .Service.DNSNames) 0}}
+          {{range .Service.DNSNames}}
+          <div class="domain-row" style="display:flex; gap:8px; align-items:center;">
+            <input class="input domain-input" type="text" name="dns_names[]" value="{{.}}" placeholder="{{T $.Lang "declarant.js.domain_placeholder"}}" pattern="^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9\-]*[a-z0-9])?$" style="font-family:monospace; font-size:13px;" data-on-change="sanitizeDomainInput">
+            <button type="button" class="btn btn--tertiary btn--sm" data-action="removeDomainRow" title="{{T $.Lang "declarant.js.domain_delete"}}" style="color:#ef4444; padding:6px 12px;">✕</button>
+          </div>
+          {{end}}
+        {{else}}
+          <div class="domain-row" style="display:flex; gap:8px; align-items:center;">
+            <input class="input domain-input" type="text" name="dns_names[]" placeholder="{{T $.Lang "declarant.js.domain_placeholder"}}" pattern="^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9\-]*[a-z0-9])?$" style="font-family:monospace; font-size:13px;" data-on-change="sanitizeDomainInput">
+            <button type="button" class="btn btn--tertiary btn--sm" data-action="removeDomainRow" title="{{T $.Lang "declarant.js.domain_delete"}}" style="color:#ef4444; padding:6px 12px;">✕</button>
+          </div>
+        {{end}}
+      </div>
+
+      <div id="domain-limit-warning" class="text-xs text-danger mb-3" style="display:none;">
+        {{T .Lang "declarant.domains.form.limit"}}
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:center; border-top:1px solid #e2e8f0; padding-top:16px;">
+        <button type="submit" class="btn btn--primary">
+          {{T .Lang "declarant.domains.form.submit"}}
+        </button>
+        <a href="/declarant/certificates?wrp={{.WRP.Identifier}}&lang={{.Lang}}" class="btn btn--tertiary">
+          {{T .Lang "declarant.shared.cancel"}}
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{{template "i18n-js" (dict "Lang" .Lang "Prefix" "declarant.js.")}}
+{{template "safe-html-js"}}
+<script src="/static/js/domains.js" defer></script>
+{{end}}

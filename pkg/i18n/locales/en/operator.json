@@ -1,0 +1,1744 @@
+{
+  "operator.common.breadcrumb_aria": {
+    "text": "you are here:",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): accessible name (aria-label) of the breadcrumb navigation."
+  },
+  "operator.common.breadcrumb_queue": {
+    "text": "Operator queue",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): breadcrumb link to the operator request queue.",
+    "max": 23
+  },
+  "operator.common.breadcrumb_portal": {
+    "text": "Operator Portal",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): breadcrumb link to the operator portal (request queue).",
+    "max": 24
+  },
+  "operator.common.unassigned": {
+    "text": "Unassigned",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): shown when no operator is assigned to the request.",
+    "max": 16
+  },
+  "operator.common.col_type": {
+    "text": "Type",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): table column header: type of request or of certificate.",
+    "max": 16
+  },
+  "operator.common.col_status": {
+    "text": "Status",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): table column header: status.",
+    "max": 16
+  },
+  "operator.common.col_action": {
+    "text": "Action",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): table column header: action buttons.",
+    "max": 16
+  },
+  "operator.common.company_name": {
+    "text": "Official name",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): row label of the identity table: official name of the WRP (Annex I, point 1)."
+  },
+  "operator.common.trade_name": {
+    "text": "User-friendly name: {1}",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): identity table, under the official name; {1} = user-friendly name of the WRP (Annex I, point 2: a trade name or a service name); short form."
+  },
+  "operator.common.identifiers": {
+    "text": "Identifiers",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): row label of the identity table: official identifiers (SIREN, VAT, LEI…)."
+  },
+  "operator.common.legal_representative": {
+    "text": "Legal representative",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): row label of the identity table."
+  },
+  "operator.common.electronic_contact": {
+    "text": "Electronic contact",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): row label of the identity table: e-mail and phone of the organisation."
+  },
+  "operator.common.cert_addresses_title": {
+    "text": "Addresses in the access certificate",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Row label."
+  },
+  "operator.common.cert_addresses_hint": {
+    "text": "The certificate carries the ASCII form shown in code when it differs from what was typed. A value that cannot be converted is left out of the certificate.",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Explanation under the row label."
+  },
+  "operator.common.cert_addr_website": {
+    "text": "Website",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of the organisation's official URL."
+  },
+  "operator.common.cert_addr_contact_email": {
+    "text": "Contact e-mail",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of the organisation's contact address."
+  },
+  "operator.common.cert_addr_contact_phone": {
+    "text": "Contact telephone number",
+    "context": "Operator pages (request and organisation record), block of the addresses of the access certificate: label of the telephone number of the organisation, which the certificate carries as typed."
+  },
+  "operator.common.cert_addr_contact_uri": {
+    "text": "Contact page",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of the organisation's contact URI."
+  },
+  "operator.common.cert_addr_service_support": {
+    "text": "{1}: support page",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of a service's support URI; {1} = service identifier."
+  },
+  "operator.common.cert_addr_service_email": {
+    "text": "{1}: contact e-mail",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of a service's contact address; {1} = service identifier."
+  },
+  "operator.common.cert_addr_service_phone": {
+    "text": "{1}: contact telephone number",
+    "context": "Operator pages (request and organisation record), block of the addresses of the access certificate: label of the telephone number of a service, which the certificate carries as typed; {1} = identifier of the service."
+  },
+  "operator.common.cert_addr_service_uri": {
+    "text": "{1}: contact page",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Label of a service's contact URI; {1} = service identifier."
+  },
+  "operator.common.cert_addr_left_out": {
+    "text": "left out of the certificate",
+    "context": "Operator pages (review of a request, WRP record): addresses and URLs of the declaration that the access certificate carries, with the ASCII form that is signed. Shown when the value cannot be converted to ASCII."
+  },
+  "operator.common.dns_names_label": {
+    "text": "Comma-separated FQDN domain names (max 10):",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): label of the field to edit the domain names of a service (operator action)."
+  },
+  "operator.common.reason": {
+    "text": "Reason: {1}",
+    "context": "Operator pages (queue, review of a request, WRP record, ex-post monitoring): reason recorded with a manual exemption; {1} = reason typed by the operator."
+  },
+  "operator.queue.breadcrumb_current": {
+    "text": "Operator Portal — Review queue",
+    "context": "Operator request queue: current page in the breadcrumb.",
+    "max": 48
+  },
+  "operator.queue.badge_portal": {
+    "text": "OPERATOR PORTAL",
+    "context": "Operator request queue: badge above the heading.",
+    "max": 24
+  },
+  "operator.queue.badge_regulation": {
+    "text": "ART. 6 IMPLEMENTING REGULATION (EU) 2025/848",
+    "context": "Operator request queue: badge above the heading: legal basis of the review.",
+    "max": 50
+  },
+  "operator.queue.title": {
+    "text": "Request work queue",
+    "context": "Operator request queue: page heading (h1) and accessible name of the table of requests."
+  },
+  "operator.queue.lead": {
+    "text": "Review and verification of organisations' declarations about the identity block and entitlements (Annex III). Regulatory deadline: 10 working days.",
+    "context": "Operator request queue: lead paragraph under the heading."
+  },
+  "operator.queue.link_surveillance": {
+    "text": "🔍 Surveillance a posteriori",
+    "context": "Operator request queue: button to the ex-post monitoring of declared intended uses.",
+    "max": 44
+  },
+  "operator.queue.link_declarant_view": {
+    "text": "👤 Declarant view",
+    "context": "Operator request queue: button to the declarant portal.",
+    "max": 26
+  },
+  "operator.queue.scope_note": {
+    "text": "Decision scope: only identity block requests (creation, official name, identifiers, representatives, entitlements) need your approval. Attribute usages and contacts are registered without prior decision (art. 6(3a)). Maximum response time: 10 working days.",
+    "context": "Operator request queue: information box above the tabs."
+  },
+  "operator.requests_unreadable": {
+    "text": "{1} request(s) could not be read: this page is incomplete.",
+    "context": "Operator queue, organisation page, review page and declarant home: line shown when stored requests could not be read and are left out; {1} = number of requests left out."
+  },
+  "operator.queue.tab_todo": {
+    "text": "📥 To process ({1})",
+    "context": "Operator request queue: tab; {1} = number of requests to process.",
+    "max": 29
+  },
+  "operator.queue.tab_mine": {
+    "text": "👤 My requests ({1})",
+    "context": "Operator request queue: tab; {1} = number of requests assigned to the signed-in operator.",
+    "max": 31
+  },
+  "operator.queue.tab_supplements": {
+    "text": "⏳ Additional information pending ({1})",
+    "context": "Operator request queue: tab; {1} = number of requests waiting for additional information from the declarant.",
+    "max": 61
+  },
+  "operator.queue.tab_all": {
+    "text": "📋 All requests ({1})",
+    "context": "Operator request queue: tab; {1} = number of requests.",
+    "max": 32
+  },
+  "operator.queue.empty_title": {
+    "text": "No request in this queue",
+    "context": "Operator request queue: title of the message shown when the tab is empty."
+  },
+  "operator.queue.empty_message": {
+    "text": "All identity declarations have been reviewed, or no application matches the filters.",
+    "context": "Operator request queue: message shown when the tab is empty."
+  },
+  "operator.queue.col_reference": {
+    "text": "Reference",
+    "context": "Operator request queue: table column header: request reference.",
+    "max": 16
+  },
+  "operator.queue.col_organisation": {
+    "text": "Organisation",
+    "context": "Operator request queue: table column header.",
+    "max": 20
+  },
+  "operator.queue.col_submitted": {
+    "text": "Submitted on",
+    "context": "Operator request queue: table column header: submission date.",
+    "max": 20
+  },
+  "operator.queue.col_deadline": {
+    "text": "Legal deadline",
+    "context": "Operator request queue: table column header: response deadline.",
+    "max": 23
+  },
+  "operator.queue.col_alerts": {
+    "text": "Alerts",
+    "context": "Operator request queue: table column header: warnings of the automatic checks.",
+    "max": 16
+  },
+  "operator.queue.col_assigned": {
+    "text": "Assigned to",
+    "context": "Operator request queue: table column header: operator in charge.",
+    "max": 18
+  },
+  "operator.queue.deadline_overdue": {
+    "text": "⚠️ OVERDUE ({1})",
+    "context": "Operator request queue: badge: response deadline exceeded; {1} = deadline date.",
+    "max": 26
+  },
+  "operator.queue.deadline_urgent": {
+    "one": "⏳ J-{1} ({2})",
+    "other": "⏳ J-{1} ({2})",
+    "context": "Operator request queue: badge: deadline within 3 days; {1} = number of days left (\"J-3\" = 3 days left), {2} = deadline date.",
+    "max": 21
+  },
+  "operator.queue.deadline_normal": {
+    "one": "J-{1} ({2})",
+    "other": "J-{1} ({2})",
+    "context": "Operator request queue: deadline cell; {1} = number of days left (\"J-3\" = 3 days left), {2} = deadline date.",
+    "max": 18
+  },
+  "operator.queue.warnings": {
+    "one": "⚠️ {1} alert",
+    "other": "⚠️ {1} alerts",
+    "context": "Operator request queue: badge: number of warnings raised by the automatic checks; {1} = number.",
+    "max": 21
+  },
+  "operator.queue.compliant": {
+    "text": "✓ No warning",
+    "context": "Operator request queue: shown when the automatic checks raised no warning.",
+    "max": 18
+  },
+  "operator.queue.held_badge": {
+    "text": "Held",
+    "context": "Operator queue, type column: badge on a change that was held for review instead of being applied at once.",
+    "max": 24
+  },
+  "operator.queue.take_over": {
+    "text": "Take over",
+    "context": "Operator request queue: button: assign the request to oneself.",
+    "max": 20
+  },
+  "operator.queue.review": {
+    "text": "Review →",
+    "context": "Operator request queue: button: open the review of the request.",
+    "max": 16
+  },
+  "operator.instruction.breadcrumb_current": {
+    "text": "Instruction {1}",
+    "context": "Operator review of a request: current page in the breadcrumb; {1} = request reference."
+  },
+  "operator.instruction.badge": {
+    "text": "INSTRUCTION ART. 6",
+    "context": "Operator review of a request: badge above the heading (review under article 6 of Implementing Regulation (EU) 2025/848).",
+    "max": 29
+  },
+  "operator.instruction.title": {
+    "text": "Request {1}",
+    "context": "Operator review of a request: page heading (h1); {1} = request reference."
+  },
+  "operator.instruction.submitted_by": {
+    "text": "Submitted by <strong>{1}</strong>",
+    "context": "Operator review of a request: lead line after the organisation name; {1} = user who submitted the request.",
+    "html": true
+  },
+  "operator.instruction.deadline_label": {
+    "text": "RESPONSE DEADLINE",
+    "context": "Operator review of a request: small caption of the deadline box.",
+    "max": 28
+  },
+  "operator.instruction.overdue": {
+    "text": "⚠️ OVERDUE",
+    "context": "Operator review of a request: deadline box: deadline exceeded.",
+    "max": 16
+  },
+  "operator.instruction.days_left": {
+    "one": "J-{1}",
+    "other": "J-{1}",
+    "context": "Operator review of a request: deadline box; {1} = number of days left (\"J-3\" = 3 days left).",
+    "max": 16
+  },
+  "operator.instruction.operator_label": {
+    "text": "OPERATOR",
+    "context": "Operator review of a request: small caption of the assigned operator box.",
+    "max": 16
+  },
+  "operator.instruction.conflict_title": {
+    "text": "⚠️ Version conflict detected",
+    "context": "Operator review of a request: heading of the version conflict box."
+  },
+  "operator.instruction.held_title": {
+    "text": "Change held for review",
+    "context": "Review page: title of the notice shown on a change that was held for an operator instead of being applied at once.",
+    "max": 48
+  },
+  "operator.instruction.held_text": {
+    "text": "This change was not applied at once. {1} Accept it or refuse it like any other request, using the checks below. The declarant can also withdraw it.",
+    "context": "Review page: text of the notice shown on a change held for an operator; {1} = the reason of the hold, a full sentence."
+  },
+  "operator.instruction.conflict_text": {
+    "text": "{1} The register has recorded changes made after this request was created.",
+    "context": "Operator review of a request: version conflict box; {1} = explanation of the conflict (sentence given by the server)."
+  },
+  "operator.instruction.sync_version": {
+    "text": "🔄 Rebase on the current record (v{1})",
+    "context": "Operator review of a request: button of the version conflict box; {1} = version number of the registered WRP.",
+    "max": 61
+  },
+  "operator.instruction.sync_version_current": {
+    "text": "🔄 Rebase on the current record",
+    "context": "Operator review of a request: button of the version conflict box when the version number is unknown.",
+    "max": 66
+  },
+  "operator.instruction.abandon_conflict_confirm": {
+    "text": "Do you confirm that you close this conflicting application as abandoned? It is kept with the status Abandoned.",
+    "context": "Operator review of a request: confirmation dialog before closing a conflicting request as abandoned."
+  },
+  "operator.instruction.abandon_button": {
+    "text": "Close as abandoned",
+    "context": "Operator review of a request: button: close the request with the status Abandoned (nothing is deleted).",
+    "max": 29
+  },
+  "operator.instruction.identity_title": {
+    "text": "🏛️ Organisation identity block",
+    "context": "Operator review of a request: heading (h2) of the identity block (subject to the operator's decision)."
+  },
+  "operator.instruction.identity_badge": {
+    "text": "Subject to decision (art. 6)",
+    "context": "Operator review of a request: badge next to the identity block heading.",
+    "max": 45
+  },
+  "operator.instruction.diff_intro": {
+    "text": "Comparison between the currently registered state (v{1}) and the proposed data:",
+    "context": "Operator review of a request: introduction of the comparison table; {1} = version number of the registered WRP."
+  },
+  "operator.instruction.diff_modified": {
+    "text": "(modified)",
+    "context": "Operator review of a request: marker next to a changed field.",
+    "max": 16
+  },
+  "operator.instruction.row_country_psb": {
+    "text": "Country & PSB",
+    "context": "Operator review of a request: row label of the identity table: country and public sector body (PSB) status."
+  },
+  "operator.instruction.psb_yes": {
+    "text": "YES (PSB)",
+    "context": "Operator review of a request: the organisation is a public sector body.",
+    "max": 16
+  },
+  "operator.instruction.psb_no": {
+    "text": "NO",
+    "context": "Operator review of a request: the organisation is not a public sector body.",
+    "max": 16
+  },
+  "operator.instruction.row_official_url": {
+    "text": "Official URL",
+    "context": "Operator review of a request: row label of the identity table."
+  },
+  "operator.instruction.row_art_6_3_d": {
+    "text": "Art. 6(3)(d)",
+    "context": "Operator review of a request: row label of the identity table: reference of the statement of no registration in another Member State."
+  },
+  "operator.instruction.sworn_ok": {
+    "text": "✓ Sworn statement validated: no registration in another national EUDI register",
+    "context": "Operator review of a request: statement of article 6(3)(d) confirmed by the declarant."
+  },
+  "operator.instruction.sworn_missing": {
+    "text": "⚠️ Declaration not confirmed",
+    "context": "Operator review of a request: statement of article 6(3)(d) not confirmed."
+  },
+  "operator.instruction.transparency_note": {
+    "text": "<strong>Transparency statement:</strong> The services and attribute purposes below are registered under the WRP's responsibility. They are subject to ex-post checks (monitoring) and are not part of the identity block approval.",
+    "context": "Operator review of a request: note above the declared services.",
+    "html": true
+  },
+  "operator.instruction.services_title": {
+    "text": "Declared services and intended uses ({1})",
+    "context": "Operator review of a request: heading (h3); {1} = number of declared services."
+  },
+  "operator.instruction.purpose": {
+    "text": "Purpose: {1}",
+    "context": "Operator review of a request: purpose of an intended use; {1} = purpose typed by the organisation."
+  },
+  "operator.instruction.policy_label": {
+    "text": "Policy:",
+    "context": "Operator review of a request: label before the link to the privacy policy of an intended use."
+  },
+  "operator.instruction.credential_claims": {
+    "one": "{2} ({3}): {1} attribute",
+    "other": "{2} ({3}): {1} attributes",
+    "context": "Operator review of a request: chip describing a requested attestation; {1} = number of requested attributes, {2} = format code (dc+sd-jwt, mso_mdoc), {3} = attestation type identifier."
+  },
+  "operator.instruction.domains_title": {
+    "text": "🌐 Domain name ownership (SAN dNSName WRPAC)",
+    "context": "Operator review of a request: heading (h3) of the domain name ownership check."
+  },
+  "operator.instruction.domains_hint": {
+    "text": "DNS TXT challenge (<code>_eudi-registrar.&lt;domain&gt;</code>) or a documented manual exemption.",
+    "context": "Operator review of a request: explanation under the domain heading; keep the DNS record name, translate only the placeholder word inside &lt;&gt;.",
+    "html": true
+  },
+  "operator.instruction.check_dns_button": {
+    "text": "🔍 Check DNS TXT records",
+    "context": "Operator review of a request: button: run the DNS TXT check of the declared domains.",
+    "max": 37
+  },
+  "operator.instruction.no_domains": {
+    "text": "No declared domain requires validation.",
+    "context": "Operator review of a request: shown when no domain is declared."
+  },
+  "operator.instruction.domain_exemption": {
+    "text": "✓ Exemption",
+    "context": "Operator review of a request: badge: domain accepted by a manual exemption of the operator.",
+    "max": 18
+  },
+  "operator.instruction.domain_pending": {
+    "text": "⏳ Pending",
+    "context": "Operator review of a request: badge: domain ownership not yet verified.",
+    "max": 16
+  },
+  "operator.instruction.verified_by": {
+    "text": "By {1}",
+    "context": "Operator review of a request: author of a domain verification; {1} = operator user name."
+  },
+  "operator.instruction.verified_previously": {
+    "text": "Already registered with the registrar",
+    "context": "Shown next to a domain whose ownership was already verified for an earlier registration"
+  },
+  "operator.instruction.verified_by_on": {
+    "text": "By {1} on {2}",
+    "context": "Operator review of a request: author and date of a domain verification; {1} = operator user name, {2} = date and time."
+  },
+  "operator.instruction.dns_record_required": {
+    "text": "Required DNS record:",
+    "context": "Operator review of a request: label before the DNS TXT record the organisation must publish."
+  },
+  "operator.instruction.grant_exemption": {
+    "text": "⚖️ Grant a manual exemption...",
+    "context": "Operator review of a request: expandable section: form to grant a manual exemption for a domain."
+  },
+  "operator.instruction.exemption_placeholder": {
+    "text": "Mandatory reason for the exemption (e.g. WHOIS check / TLS certificate)...",
+    "context": "Operator review of a request: placeholder of the exemption reason field."
+  },
+  "operator.instruction.validate": {
+    "text": "Validate",
+    "context": "Operator review of a request: button: grant the manual exemption.",
+    "max": 16
+  },
+  "operator.instruction.edit_domains_summary": {
+    "text": "✏️ Edit a service's domains (operator action)",
+    "context": "Operator review of a request: expandable section: forms to edit the domain names of the services."
+  },
+  "operator.instruction.service_label": {
+    "text": "Service: {1} ({2})",
+    "context": "Operator review of a request: service edited by the form; {1} = service name, {2} = service identifier."
+  },
+  "operator.instruction.dns_placeholder": {
+    "text": "e.g. auth.example.org, api.example.org",
+    "context": "Operator review of a request: placeholder of the domain names field (example domain names)."
+  },
+  "operator.instruction.change_reason_placeholder": {
+    "text": "Reason for the operator change...",
+    "context": "Operator review of a request: placeholder of the reason field of a domain change."
+  },
+  "operator.instruction.save_domains": {
+    "text": "Save domains",
+    "context": "Operator review of a request: button: save the domain names of the service.",
+    "max": 20
+  },
+  "operator.instruction.checks_title": {
+    "text": "🤖 Automatic checks",
+    "context": "Operator review of a request: heading (h3) of the automatic checks."
+  },
+  "operator.instruction.blocking": {
+    "text": "Blocking",
+    "context": "Operator review of a request: badge: a failed check of this kind prevents acceptance.",
+    "max": 16
+  },
+  "operator.instruction.mandate_title": {
+    "text": "📄 Power of attorney & supporting documents (art. 6(3)(b))",
+    "context": "Operator review of a request: heading (h3) of the power of attorney viewer."
+  },
+  "operator.instruction.full_screen": {
+    "text": "Full screen ↗",
+    "context": "Operator review of a request: button: open the power of attorney in a new tab.",
+    "max": 21
+  },
+  "operator.instruction.mandate_iframe_title": {
+    "text": "Secure view of the power of attorney",
+    "context": "Operator review of a request: title (accessible name) of the embedded power of attorney viewer."
+  },
+  "operator.instruction.mandate_show": {
+    "text": "Show the power of attorney",
+    "context": "Operator review of a request: button that opens the uploaded power of attorney when it is an image (the file is loaded only when the button is used)."
+  },
+  "operator.instruction.mandate_image_text": {
+    "text": "The power of attorney is an image. It is loaded only when you open it, and each opening is recorded in the audit log.",
+    "context": "Operator review of a request: text shown instead of the viewer when the uploaded power of attorney is an image."
+  },
+  "operator.instruction.mandate_hint": {
+    "text": "Check the signature, the signatory's identity (CEO / Manager) and its match with the declared representative.",
+    "context": "Operator review of a request: instructions under the power of attorney viewer."
+  },
+  "operator.instruction.grid_title": {
+    "text": "⚖️ Regulatory verification grid",
+    "context": "Operator review of a request: heading (h3) of the verification grid."
+  },
+  "operator.instruction.accept_confirm": {
+    "text": "Accept the registration request of {1}? The certificates that the request calls for are issued, and this cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog before the accept button sends the decision on a new organisation; {1} = legal name of the organisation. It promises no certificate: what was issued is told after the decision."
+  },
+  "operator.instruction.accept_confirm_uses": {
+    "text": "Accept the change of intended uses of {1}? Registration certificates are issued again where the change calls for it; the access certificate does not change. This cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog of the accept button when the request changes intended uses only; {1} = legal name of the organisation."
+  },
+  "operator.instruction.accept_confirm_update": {
+    "text": "Accept the change of identity of {1}? Certificates are issued again only where the change calls for it, and this cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog of the accept button when the request changes the identity of an existing organisation; {1} = legal name of the organisation."
+  },
+  "operator.instruction.accept_confirm_measure": {
+    "text": "Accept the request of {1}? Registration certificates are issued only for the intended uses under an operator measure that you ticked as confirmed; the others stay withheld. This cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog of the accept button when some intended uses are under an operator measure; {1} = legal name of the organisation."
+  },
+  "operator.instruction.accept_confirm_measure_withheld": {
+    "text": "Accept the request of {1}? No registration certificate is issued now: the certificates under an operator measure stay withheld, and the content you ticked is signed when an operator lifts the measure. This cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog of the accept button when every intended use under an operator measure has a certificate that is withheld, so that the acceptance issues nothing for them; {1} = legal name of the organisation."
+  },
+  "operator.instruction.accept_confirm_measure_mixed": {
+    "text": "Accept the request of {1}? Registration certificates are issued only for the intended uses under an operator measure that you ticked as confirmed and whose certificate is not withheld; for a certificate that stays withheld, the content you ticked is signed when an operator lifts the measure. This cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog of the accept button when some intended uses under an operator measure are issued by the acceptance and others have a certificate that stays withheld; {1} = legal name of the organisation."
+  },
+  "operator.instruction.supplement_confirm": {
+    "text": "Send a request for documents to the declarant of {1}? The request goes back to the declarant until they answer.",
+    "context": "Operator review of a request: confirmation dialog before the request for documents is sent; {1} = legal name of the organisation."
+  },
+  "operator.instruction.refuse_confirm": {
+    "text": "Refuse the request of {1}? The declarant is sent your reason, and this cannot be undone.",
+    "context": "Operator review of a request: confirmation dialog before the refusal is sent; {1} = legal name of the organisation."
+  },
+  "operator.instruction.grid_intro_change": {
+    "text": "This change does not touch the identity of the organisation: the criteria already validated on the registered version are locked. Tick the remaining criteria; the “Accept” button stays locked while the grid is incomplete.",
+    "context": "Operator review of a request: introduction of the verification grid for a change that leaves the identity of the organisation unchanged (some criteria are locked)."
+  },
+  "operator.instruction.grid_intro": {
+    "text": "Accepting a WRP requires full manual verification of the {1} mandatory criteria below. The “Accept” button stays locked while the grid is incomplete.",
+    "context": "Operator review of a request: introduction of the verification grid; {1} = number of criteria (7, or 8 with an Annex III entitlement)."
+  },
+  "operator.instruction.preexisting_title": {
+    "text": "✓ Organisation already registered (version {1}).",
+    "context": "Operator review of a request: box shown for a change that does not touch the identity block; {1} = version number of the registered WRP."
+  },
+  "operator.instruction.preexisting_validated": {
+    "text": "Identity validated on <strong>{1}</strong> by <strong>{2}</strong> through the original request <a href=\"/operator/requests/{3}\" class=\"underline text-bold\">{3}</a>.",
+    "context": "Operator review of a request: box for an already registered organisation; {1} = date of the original decision, {2} = operator who decided, {3} = reference of the original request (keep the link as is).",
+    "html": true
+  },
+  "operator.instruction.preexisting_note": {
+    "text": "The criteria for legal identity (1, 2, 3), power of attorney (4) and no double registration (7) are pre-validated on the existing version.",
+    "context": "Operator review of a request: box for an already registered organisation."
+  },
+  "operator.instruction.criterion_1": {
+    "text": "1. <strong>Legal identity verified</strong> against an official source (INSEE / Infogreffe / RCS / JO).",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. The official sources named are those of the French deployment (business registers and official journal).",
+    "html": true
+  },
+  "operator.instruction.criterion_2": {
+    "text": "2. <strong>Identifiers and country prefix</strong> (SIREN with valid Luhn checksum, VAT with {1}, ISO 3166-1).",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. {1} = country prefix of the deployment (FR, EL…). SIREN is the French business identifier checked by the automatic checks.",
+    "html": true
+  },
+  "operator.instruction.criterion_3": {
+    "text": "3. <strong>Organisation URL</strong> checked, active and consistent with the service domain.",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. ",
+    "html": true
+  },
+  "operator.instruction.criterion_4": {
+    "text": "4. <strong>Representative's power of attorney</strong> duly signed with valid legal signing authority.",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. ",
+    "html": true
+  },
+  "operator.instruction.criterion_5": {
+    "text": "5. <strong>Roles and entitlements (Annex I, point 12)</strong> justified by the legal basis or the approval (verification under Annex III).",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. ",
+    "html": true
+  },
+  "operator.instruction.criterion_6": {
+    "text": "6. <strong>Intermediary</strong> declared consistently and bilaterally (or not applicable).",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. ",
+    "html": true
+  },
+  "operator.instruction.criterion_7": {
+    "text": "7. <strong>No registration</strong> in another Member State (art. 6(3)(d)) attested.",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. ",
+    "html": true
+  },
+  "operator.instruction.criterion_8": {
+    "text": "8. <strong>Annex III trust status (PID / EAA / TSP)</strong>: active listing verified on the national Trusted List (Art. 22) or the Commission list (Art. 5a(18) / Art. 45f(3)).",
+    "context": "Operator review of a request: criterion of the verification grid (checkbox label); keep the article references. Shown only when an Annex III entitlement is requested; article references of Regulation (EU) No 910/2014.",
+    "html": true
+  },
+  "operator.instruction.prevalidated": {
+    "text": "(Validated on {1} by {2} · v{3})",
+    "context": "Operator review of a request: after a pre-validated criterion; {1} = date of the original decision, {2} = operator, {3} = version number."
+  },
+  "operator.instruction.preview_title": {
+    "text": "Preview of the effect of acceptance",
+    "context": "Operator review of a request: heading (h4) of the box describing what acceptance issues."
+  },
+  "operator.instruction.preview_wrpac": {
+    "text": "• <strong>1 WRPAC access certificate</strong> (JAR x5c signature) issued by <code>{1}</code> with a KEK-encrypted key (365-day validity).",
+    "context": "Operator review of a request: effect of acceptance; {1} = name of the issuing certification authority.",
+    "html": true
+  },
+  "operator.instruction.preview_wrprc": {
+    "one": "• <strong>{1} WRPRC token</strong> signed by <code>{2}</code> and set to the active bit on the Token Status List.",
+    "other": "• <strong>{1} WRPRC tokens</strong> signed by <code>{2}</code> and set to the active bit on the Token Status List.",
+    "context": "Operator review of a request: effect of acceptance; {1} = number of registration certificates (one per service), {2} = name of the signer.",
+    "html": true
+  },
+  "operator.instruction.preview_measure": {
+    "text": "Registration certificates are issued only for the intended uses under a measure that you confirm above, with the content shown there; the others stay withheld. Whether an access certificate is issued is recorded when the request is accepted.",
+    "context": "Operator review of a request: text of the box describing what acceptance issues, shown in place of the usual list when some intended uses are under an operator measure."
+  },
+  "operator.instruction.preview_measure_withheld": {
+    "text": "No registration certificate is issued by this acceptance: the certificates under a measure stay withheld, and each is signed with the content shown above only when an operator lifts the measure. Whether an access certificate is issued is recorded when the request is accepted.",
+    "context": "Operator review of a request: text of the box describing what acceptance issues, shown in place of the usual list when every use under an operator measure has a certificate that is withheld."
+  },
+  "operator.instruction.preview_measure_mixed": {
+    "text": "Registration certificates are issued only for the intended uses under a measure that you confirm above and whose certificate is not withheld, with the content shown there. For a certificate that stays withheld, the acceptance only accepts the content, which is signed when an operator lifts the measure. Whether an access certificate is issued is recorded when the request is accepted.",
+    "context": "Operator review of a request: text of the box describing what acceptance issues, shown in place of the usual list when some uses under an operator measure are issued by the acceptance and others stay withheld."
+  },
+  "operator.instruction.supplement_label": {
+    "text": "Message to the declarant (additional documents required) *",
+    "context": "Operator review of a request: label of the request for additional documents; * = mandatory field."
+  },
+  "operator.instruction.supplement_placeholder": {
+    "text": "Specify the missing documents (e.g. recent Kbis extract, stamped power of attorney, etc.)...",
+    "context": "Operator review of a request: placeholder of the request for additional documents (Kbis = French company registration extract)."
+  },
+  "operator.instruction.refusal_label": {
+    "text": "Detailed reason for the refusal * (the means of appeal will be attached automatically)",
+    "context": "Operator review of a request: label of the refusal reason; * = mandatory field."
+  },
+  "operator.instruction.refusal_placeholder": {
+    "text": "e.g. unresolved inconsistency between the filed articles of association and the requesting entity...",
+    "context": "Operator review of a request: placeholder of the refusal reason."
+  },
+  "operator.instruction.appeal_added": {
+    "text": "Means of appeal added: <em>{1}</em>",
+    "context": "Operator review of a request: under the refusal reason; {1} = means of appeal text of the deployment (setting).",
+    "html": true
+  },
+  "operator.js.accept_incomplete": {
+    "text": "✓ Accept (grid incomplete)",
+    "context": "Operator review of a request: accept button while the verification grid is incomplete (button disabled).",
+    "max": 42
+  },
+  "operator.instruction.request_documents": {
+    "text": "⏳ Request documents",
+    "context": "Operator review of a request: button: ask the declarant for additional documents.",
+    "max": 31
+  },
+  "operator.instruction.refuse": {
+    "text": "✕ Refuse",
+    "context": "Operator review of a request: button: refuse the request.",
+    "max": 16
+  },
+  "operator.instruction.decision_disabled": {
+    "text": "🛑 Decision disabled because of the version conflict.",
+    "context": "Operator review of a request: shown instead of the decision buttons."
+  },
+  "operator.instruction.decision_made": {
+    "text": "✓ Decision already made: <strong>{1}</strong>.",
+    "context": "Operator review of a request: shown instead of the decision buttons; {1} = status of the request.",
+    "html": true
+  },
+  "operator.instruction.decision_made_on": {
+    "text": "✓ Decision already made: <strong>{1}</strong> on {2}.",
+    "context": "Operator review of a request: shown instead of the decision buttons; {1} = status of the request, {2} = date and time of the decision.",
+    "html": true
+  },
+  "operator.instruction.thread_title": {
+    "text": "💬 Discussion thread & internal notes",
+    "context": "Operator review of a request: heading (h3) of the comments."
+  },
+  "operator.instruction.internal_note_badge": {
+    "text": "Internal note",
+    "context": "Operator review of a request: badge on a comment not visible to the declarant.",
+    "max": 21
+  },
+  "operator.instruction.no_comments": {
+    "text": "No comments yet.",
+    "context": "Operator review of a request: shown when there is no comment."
+  },
+  "operator.instruction.comment_placeholder": {
+    "text": "Add a review note...",
+    "context": "Operator review of a request: placeholder of the comment field."
+  },
+  "operator.instruction.internal_checkbox": {
+    "text": "🔒 Internal note (not visible to the declarant)",
+    "context": "Operator review of a request: checkbox label of the comment form."
+  },
+  "operator.instruction.publish": {
+    "text": "Publish",
+    "context": "Operator review of a request: button: post the comment.",
+    "max": 16
+  },
+  "operator.instruction.close_title": {
+    "text": "Close the application",
+    "context": "Operator review of a request: heading (h4) of the box to close the request as abandoned."
+  },
+  "operator.instruction.close_text": {
+    "text": "Closes this application with the status Abandoned (test, duplicate). Nothing is deleted: the application and its documents are kept.",
+    "context": "Operator review of a request: explanation of the box to close the request as abandoned."
+  },
+  "operator.instruction.abandon_confirm": {
+    "text": "Do you confirm that you close this application as abandoned? It is kept with the status Abandoned.",
+    "context": "Operator review of a request: confirmation dialog before closing the request as abandoned."
+  },
+  "operator.instruction.confirm_request_target": {
+    "text": "Request: {1} — Organisation: {2}",
+    "context": "Operator review of a request: first line of the confirmation dialog for closing the request; {1} = request number, {2} = legal name of the organisation."
+  },
+  "operator.js.send_supplement": {
+    "text": "Send the document request",
+    "context": "Operator review of a request: decision button after choosing « Request documents » (JavaScript).",
+    "max": 40
+  },
+  "operator.js.confirm_refusal": {
+    "text": "Confirm the refusal",
+    "context": "Operator review of a request: decision button after choosing « Refuse » (JavaScript).",
+    "max": 31
+  },
+  "operator.js.accept_ready": {
+    "text": "✓ Accept the request",
+    "context": "Operator review of a request: accept button once every criterion of the grid is checked (JavaScript).",
+    "max": 32
+  },
+  "operator.wrp.breadcrumb_current": {
+    "text": "Record {1}",
+    "context": "Operator record of a relying party (WRP): current page in the breadcrumb; {1} = legal name of the organisation."
+  },
+  "operator.wrp.badge_record": {
+    "text": "FULL WRP RECORD",
+    "context": "Operator record of a relying party (WRP): badge above the heading.",
+    "max": 24
+  },
+  "operator.wrp.lead": {
+    "text": "Identifier: <code>{1}</code> • Version {2} • Registered on {3}",
+    "context": "Operator record of a relying party (WRP): line under the heading; {1} = WRP identifier, {2} = version number, {3} = registration date.",
+    "html": true
+  },
+  "operator.wrp.public_record": {
+    "text": "TS5 public record ↗",
+    "context": "Operator record of a relying party (WRP): button: open the public record (TS5 format) in a new tab.",
+    "max": 31
+  },
+  "operator.wrp.admin_title": {
+    "text": "🏛️ Administrative and legal data",
+    "context": "Operator record of a relying party (WRP): heading (h2) of the identity table."
+  },
+  "operator.wrp.not_provided": {
+    "text": "Not provided",
+    "context": "Operator record of a relying party (WRP): shown for an empty field."
+  },
+  "operator.wrp.postal_address": {
+    "text": "Postal address",
+    "context": "Operator record of a relying party (WRP): row label of the identity table."
+  },
+  "operator.wrp.not_public": {
+    "text": "Not public - Annex I §4",
+    "context": "Operator record of a relying party (WRP): badge: the postal address is not published (Annex I §4 of Implementing Regulation (EU) 2025/848).",
+    "max": 37
+  },
+  "operator.wrp.dpa": {
+    "text": "DPA",
+    "context": "Operator record of a relying party (WRP): row label of the identity table: data protection supervisory authority (DPA) competent for the organisation."
+  },
+  "operator.wrp.lifecycle_title": {
+    "text": "⚙️ Lifecycle decision (Art. 9)",
+    "context": "Operator record of a relying party (WRP): heading (h2) of the suspension / cancellation form."
+  },
+  "operator.wrp.lifecycle_intro": {
+    "text": "Suspension, lifting or cancellation. A registrar-initiated action requires a proportionality assessment (art. 9(4)) and notification within 24h (art. 9(5)).",
+    "context": "Operator record of a relying party (WRP): introduction of the lifecycle form."
+  },
+  "operator.wrp.held_title": {
+    "text": "Changes waiting for an operator",
+    "context": "Operator record of a relying party (WRP): title of the list of changes held for review.",
+    "max": 48
+  },
+  "operator.wrp.held_intro": {
+    "text": "These changes were not applied at once. The organisation cannot have another one held until they are decided or withdrawn.",
+    "context": "Operator record of a relying party (WRP): introduction of the list of changes held for review."
+  },
+  "operator.wrp.held_filed": {
+    "text": "filed by {1} on {2}",
+    "context": "Operator record of a relying party (WRP): one held change; {1} = account that filed it, {2} = date and time."
+  },
+  "operator.wrp.cancelled_final": {
+    "text": "This registration is cancelled. A cancellation is final: no action is possible, and a new registration needs a new request.",
+    "context": "Operator record of a relying party (WRP): replaces the lifecycle form when the registration is cancelled."
+  },
+  "operator.wrp.action_label": {
+    "text": "Regulatory action to perform *",
+    "context": "Operator record of a relying party (WRP): label of the action list; * = mandatory field."
+  },
+  "operator.wrp.action_choose": {
+    "text": "Choose an action",
+    "context": "Operator record of a relying party (WRP): first, empty choice of the action list; the form is refused until an action is chosen.",
+    "max": 32
+  },
+  "operator.wrp.opt_suspend": {
+    "text": "🔴 Suspend the WRP (revoke all certificates)",
+    "context": "Operator record of a relying party (WRP): option of the action list."
+  },
+  "operator.wrp.opt_cancel": {
+    "text": "⛔ Cancel the registration (permanent revocation of all certificates)",
+    "context": "Operator record of a relying party (WRP): option of the action list."
+  },
+  "operator.wrp.opt_lift": {
+    "text": "🟢 Lift the suspension (issue NEW certificates)",
+    "context": "Operator record of a relying party (WRP): option of the action list (suspended WRP)."
+  },
+  "operator.wrp.origin_label": {
+    "text": "Origin of the decision *",
+    "context": "Operator record of a relying party (WRP): label of the origin list; * = mandatory field."
+  },
+  "operator.wrp.origin_choose": {
+    "text": "Choose the origin",
+    "context": "Operator record of a relying party (WRP): first, empty choice of the origin list; the form is refused until an origin is chosen.",
+    "max": 32
+  },
+  "operator.wrp.origin_control_body": {
+    "text": "Decision of a supervisory body / supervising authority (art. 9(1))",
+    "context": "Operator record of a relying party (WRP): option of the origin list (eIDAS supervisory body, not the data protection authority)."
+  },
+  "operator.wrp.origin_wrp_self": {
+    "text": "Request made by the WRP itself (art. 9(3))",
+    "context": "Operator record of a relying party (WRP): option of the origin list."
+  },
+  "operator.wrp.origin_operator": {
+    "text": "Registrar's own initiative (art. 9(2) & 9(4))",
+    "context": "Operator record of a relying party (WRP): option of the origin list."
+  },
+  "operator.wrp.control_ref_label": {
+    "text": "Request reference / Authority decision *",
+    "context": "Operator record of a relying party (WRP): label of the reference field; * = mandatory field."
+  },
+  "operator.wrp.control_ref_placeholder": {
+    "text": "e.g. CNIL Decision MED-2026-089 or ANSSI-REF-42",
+    "context": "Operator record of a relying party (WRP): placeholder of the reference field (example references of French authorities)."
+  },
+  "operator.wrp.prop_title": {
+    "text": "⚖️ Mandatory proportionality assessment (art. 9(4))",
+    "context": "Operator record of a relying party (WRP): heading (h3) of the proportionality assessment."
+  },
+  "operator.wrp.prop_impact_label": {
+    "text": "Impact on end users and fundamental rights *",
+    "context": "Operator record of a relying party (WRP): field label; * = mandatory field."
+  },
+  "operator.wrp.prop_impact_placeholder": {
+    "text": "Describe the impact on citizens' access to essential services...",
+    "context": "Operator record of a relying party (WRP): field placeholder."
+  },
+  "operator.wrp.prop_severity_label": {
+    "text": "Severity of the disruption caused *",
+    "context": "Operator record of a relying party (WRP): field label; * = mandatory field."
+  },
+  "operator.wrp.prop_severity_placeholder": {
+    "text": "Severity analysis relative to the breach found...",
+    "context": "Operator record of a relying party (WRP): field placeholder."
+  },
+  "operator.wrp.prop_costs_label": {
+    "text": "Resulting costs and economic consequences *",
+    "context": "Operator record of a relying party (WRP): field label; * = mandatory field."
+  },
+  "operator.wrp.prop_costs_placeholder": {
+    "text": "Estimated interruption costs for the relying party...",
+    "context": "Operator record of a relying party (WRP): field placeholder."
+  },
+  "operator.wrp.prop_prior_notice": {
+    "text": "The WRP was notified beforehand with a formal notice",
+    "context": "Operator record of a relying party (WRP): checkbox label."
+  },
+  "operator.wrp.reason_label": {
+    "text": "Detailed reason for the decision *",
+    "context": "Operator record of a relying party (WRP): field label; * = mandatory field."
+  },
+  "operator.wrp.reason_placeholder": {
+    "text": "State the legal ground and the facts supporting the decision...",
+    "context": "Operator record of a relying party (WRP): field placeholder."
+  },
+  "operator.wrp.impact_title": {
+    "text": "Immediate cryptographic impact:",
+    "context": "Operator record of a relying party (WRP): heading (h4) of the impact summary."
+  },
+  "operator.wrp.confirm_suspend": {
+    "text": "Suspend this organisation? Its {1} access certificate(s) and {2} registration certificate(s) will be revoked at once.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog of the lifecycle form when « suspend » is selected; {1} = number of active access certificates, {2} = number of active registration certificates."
+  },
+  "operator.wrp.confirm_resume": {
+    "text": "Lift the suspension of this organisation? New access and registration certificates are issued, except those that an operator measure withholds.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog of the lifecycle form when « lift the suspension » is selected."
+  },
+  "operator.wrp.confirm_cancel": {
+    "text": "Cancel the registration of this organisation? This is final: every certificate of the organisation will be revoked and nothing can be restored.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog of the lifecycle form when « cancel » is selected."
+  },
+  "operator.wrp.confirm_target": {
+    "text": "Organisation: {1}",
+    "context": "Operator record of a relying party (WRP): first line of every confirmation dialog of the life-cycle form; {1} = legal name of the organisation."
+  },
+  "operator.wrp.submit": {
+    "text": "Confirm the decision and notify (art. 9(5))",
+    "context": "Operator record of a relying party (WRP): submit button of the lifecycle form.",
+    "max": 69
+  },
+  "operator.js.impact_resume": {
+    "text": "This action will restore the ACTIVE status and issue NEW WRPAC access and WRPRC registration certificates with new keys. The old certificates remain permanently revoked.",
+    "context": "Operator record of a relying party (WRP): impact summary when « lift the suspension » is chosen (JavaScript)."
+  },
+  "operator.js.impact_suspend": {
+    "text": "This action will immediately revoke {1} WRPAC certificate(s) on the CRL and {2} WRPRC certificate(s) on the Token Status List.",
+    "context": "Operator record of a relying party (WRP): impact summary when « suspend » is chosen (JavaScript); {1} = number of active access certificates, {2} = number of active registration certificates."
+  },
+  "operator.js.impact_cancel": {
+    "text": "This action will permanently cancel the registration of the WRP and irreversibly revoke all its cryptographic assets.",
+    "context": "Operator record of a relying party (WRP): impact summary when « cancel » is chosen (JavaScript)."
+  },
+  "operator.wrp.domains_title": {
+    "text": "🌐 Declared domain names (SAN dNSName WRPAC)",
+    "context": "Operator record of a relying party (WRP): heading (h2) of the domain names section."
+  },
+  "operator.wrp.domains_intro": {
+    "text": "Domains allowed in the access certificate. Any change made by the operator creates a review request subject to four-eyes control.",
+    "context": "Operator record of a relying party (WRP): introduction of the domain names section."
+  },
+  "operator.wrp.domain_count": {
+    "one": "{1} domain",
+    "other": "{1} domains",
+    "context": "Operator record of a relying party (WRP): badge: number of domain names of a service.",
+    "max": 18
+  },
+  "operator.wrp.active_domains": {
+    "text": "Active domains:",
+    "context": "Operator record of a relying party (WRP): label before the domain names of a service."
+  },
+  "operator.wrp.no_domains": {
+    "text": "No domain declared for this service",
+    "context": "Operator record of a relying party (WRP): shown when a service has no domain name."
+  },
+  "operator.wrp.edit_domains_summary": {
+    "text": "✏️ Edit domains (operator initiative)",
+    "context": "Operator record of a relying party (WRP): expandable section: form to change the domain names of a service."
+  },
+  "operator.wrp.dns_placeholder": {
+    "text": "e.g. auth.example.org, sso.example.org",
+    "context": "Operator record of a relying party (WRP): placeholder of the domain names field (example domain names)."
+  },
+  "operator.wrp.change_reason_label": {
+    "text": "Detailed reason for the operator change (mandatory):",
+    "context": "Operator record of a relying party (WRP): field label."
+  },
+  "operator.wrp.change_reason_placeholder": {
+    "text": "Justification for the domain update...",
+    "context": "Operator record of a relying party (WRP): field placeholder."
+  },
+  "operator.wrp.submit_update": {
+    "text": "Submit update (four-eyes)",
+    "context": "Operator record of a relying party (WRP): button: submit the domain change for a second operator's approval.",
+    "max": 40
+  },
+  "operator.wrp.certs_title": {
+    "text": "🔐 Cryptographic Certificates (WRPAC & WRPRC)",
+    "context": "Operator record of a relying party (WRP): heading (h2) of the certificates table."
+  },
+  "operator.wrp.certs_intro": {
+    "text": "History of the certificates issued for this WRP. Individual revocation is possible in case of key compromise or removal of an intended use.",
+    "context": "Operator record of a relying party (WRP): introduction of the certificates table."
+  },
+  "operator.wrp.col_serial": {
+    "text": "ID / Serial no.",
+    "context": "Operator record of a relying party (WRP): table column header.",
+    "max": 24
+  },
+  "operator.wrp.col_service": {
+    "text": "Linked service",
+    "context": "Operator record of a relying party (WRP): table column header.",
+    "max": 23
+  },
+  "operator.wrp.col_issued": {
+    "text": "Issued on",
+    "context": "Operator record of a relying party (WRP): table column header: issue date.",
+    "max": 16
+  },
+  "operator.wrp.col_expires": {
+    "text": "Expires on",
+    "context": "Operator record of a relying party (WRP): table column header: expiry date.",
+    "max": 16
+  },
+  "operator.wrp.cert_revoked_on": {
+    "text": "Revoked ({1})",
+    "context": "Operator record of a relying party (WRP): badge: revoked certificate; {1} = revocation date.",
+    "max": 21
+  },
+  "operator.wrp.revoke_confirm": {
+    "text": "Confirm revocation of this certificate?",
+    "context": "Operator record of a relying party (WRP): confirmation dialog before revoking a certificate."
+  },
+  "operator.wrp.confirm_cert_target": {
+    "text": "Organisation: {1} — Certificate: {2}, {3}",
+    "context": "Operator record of a relying party (WRP): first line of the confirmation dialogs of a revocation and of a lift; {1} = legal name of the organisation, {2} = type of the certificate (WRPAC or WRPRC), {3} = intended use or service of the certificate."
+  },
+  "operator.wrp.revoke": {
+    "text": "Revoke",
+    "context": "Operator record of a relying party (WRP): button: revoke the certificate.",
+    "max": 16
+  },
+  "operator.wrp.revoke_reason_code": {
+    "text": "Reason",
+    "context": "Operator record of a relying party (WRP): label of the list in which the operator chooses why a certificate is revoked.",
+    "max": 24
+  },
+  "operator.wrp.revoke_reason_choose": {
+    "text": "Choose a reason",
+    "context": "Operator record of a relying party (WRP): first, empty choice of the list of revocation reasons.",
+    "max": 32
+  },
+  "operator.wrp.revoke_reason_text": {
+    "text": "Explain the reason (kept with the measure)",
+    "context": "Operator record of a relying party (WRP): field label and placeholder: free text that explains the revocation and is kept with it."
+  },
+  "operator.wrp.revoke_reason.keyCompromise": {
+    "text": "Key compromise",
+    "context": "Operator record of a relying party (WRP): revocation reason (RFC 5280 keyCompromise): the private key of the certificate is or may be compromised.",
+    "max": 40
+  },
+  "operator.wrp.revoke_reason.cessationOfOperation": {
+    "text": "The use or the service is withdrawn",
+    "context": "Operator record of a relying party (WRP): revocation reason (RFC 5280 cessationOfOperation): the intended use or the service is withdrawn.",
+    "max": 48
+  },
+  "operator.wrp.revoke_reason.privilegeWithdrawn": {
+    "text": "Measure of the operator",
+    "context": "Operator record of a relying party (WRP): revocation reason (RFC 5280 privilegeWithdrawn): measure taken by the operator, for example after a control.",
+    "max": 40
+  },
+  "operator.wrp.revoke_reason.affiliationChanged": {
+    "text": "Data of the organisation changed",
+    "context": "Operator record of a relying party (WRP): revocation reason (RFC 5280 affiliationChanged): the data of the organisation that the certificate carries changed.",
+    "max": 48
+  },
+  "operator.wrp.revoke_reason.superseded": {
+    "text": "Replaced by another certificate",
+    "context": "Operator record of a relying party (WRP): revocation reason (RFC 5280 superseded): the certificate is replaced by another one.",
+    "max": 48
+  },
+  "operator.wrp.inactive": {
+    "text": "Inactive",
+    "context": "Operator record of a relying party (WRP): shown instead of the revoke button for a revoked certificate.",
+    "max": 16
+  },
+  "operator.wrp.no_certs": {
+    "text": "No certificate issued for this WRP.",
+    "context": "Operator record of a relying party (WRP): empty certificates table."
+  },
+  "operator.wrp.history_title": {
+    "text": "📜 Status log and legal notifications (art. 9(5))",
+    "context": "Operator record of a relying party (WRP): heading (h2) of the status history."
+  },
+  "operator.wrp.history_intro": {
+    "text": "Record of when the notices were sent to relying parties and trust service providers, to be compared with the 24-hour legal notification deadline.",
+    "context": "Operator record of a relying party (WRP): introduction of the status history."
+  },
+  "operator.wrp.origin_badge": {
+    "text": "Origin: {1}",
+    "context": "Operator record of a relying party (WRP): badge of a status change; {1} = origin code (CONTROL_BODY, WRP_SELF, OPERATOR_INITIATIVE)."
+  },
+  "operator.wrp.history_reason": {
+    "text": "<strong>Reason:</strong> {1}",
+    "context": "Operator record of a relying party (WRP): reason of a status change; {1} = reason typed by the operator.",
+    "html": true
+  },
+  "operator.wrp.history_control_ref": {
+    "text": "<strong>Reference of the supervisory body:</strong> {1}",
+    "context": "Operator record of a relying party (WRP): reference given by the supervisory body for a status change; {1} = reference typed by the operator.",
+    "html": true
+  },
+  "operator.wrp.history_actor": {
+    "text": "<strong>Applied by:</strong> {1}",
+    "context": "Operator record of a relying party (WRP): account that applied a status change; {1} = account name.",
+    "html": true
+  },
+  "operator.wrp.history_proportionality": {
+    "text": "<strong>Proportionality assessment:</strong> Impact: {1} • Severity: {2} • Costs: {3}",
+    "context": "Operator record of a relying party (WRP): proportionality assessment of a status change; {1}, {2}, {3} = texts typed by the operator.",
+    "html": true
+  },
+  "operator.wrp.notified_wrp": {
+    "text": "✓ WRP notified on {1} (24h deadline met)",
+    "context": "Operator record of a relying party (WRP): notification of a status change; {1} = date and time."
+  },
+  "operator.wrp.notified_providers": {
+    "text": "✓ WRPAC/WRPRC providers notified on {1}",
+    "context": "Operator record of a relying party (WRP): notification of a status change; {1} = date and time."
+  },
+  "operator.wrp.no_history": {
+    "text": "No status change since the initial registration.",
+    "context": "Operator record of a relying party (WRP): empty status history."
+  },
+  "operator.surveillance.breadcrumb_current": {
+    "text": "Surveillance a posteriori",
+    "context": "Operator ex-post monitoring of declared intended uses: current page in the breadcrumb (ex-post monitoring).",
+    "max": 40
+  },
+  "operator.surveillance.badge": {
+    "text": "SURVEILLANCE A POSTERIORI",
+    "context": "Operator ex-post monitoring of declared intended uses: badge above the heading (ex-post monitoring).",
+    "max": 40
+  },
+  "operator.surveillance.title": {
+    "text": "Monitoring of intended uses and sensitive attributes",
+    "context": "Operator ex-post monitoring of declared intended uses: page heading (h1) and accessible name of the table."
+  },
+  "operator.surveillance.lead": {
+    "text": "Ex-post proportionality check (art. 6(3a) & 9(2)(c)). Detection of sensitive or excessive attribute requests that do not match the legal purposes.",
+    "context": "Operator ex-post monitoring of declared intended uses: lead paragraph under the heading."
+  },
+  "operator.surveillance.queue_button": {
+    "text": "📥 Request queue",
+    "context": "Operator ex-post monitoring of declared intended uses: button back to the request queue.",
+    "max": 24
+  },
+  "operator.surveillance.metric_total": {
+    "text": "TOTAL ACTIVE INTENDED USES",
+    "context": "Operator ex-post monitoring of declared intended uses: caption of a key figure."
+  },
+  "operator.surveillance.metric_sensitive": {
+    "text": "INTENDED USES WITH SENSITIVE ATTRIBUTES",
+    "context": "Operator ex-post monitoring of declared intended uses: caption of a key figure."
+  },
+  "operator.surveillance.metric_rule": {
+    "text": "MONITORING RULE",
+    "context": "Operator ex-post monitoring of declared intended uses: caption of the monitoring rule box."
+  },
+  "operator.surveillance.rule_text": {
+    "text": "Does not block registration (art. 6(3a)); penalised by suspension ex officio (art. 9(2)(c)).",
+    "context": "Operator ex-post monitoring of declared intended uses: monitoring rule."
+  },
+  "operator.surveillance.col_org": {
+    "text": "Organisation (WRP)",
+    "context": "Operator ex-post monitoring of declared intended uses: table column header.",
+    "max": 29
+  },
+  "operator.surveillance.col_service": {
+    "text": "Service & purpose",
+    "context": "Operator ex-post monitoring of declared intended uses: table column header.",
+    "max": 28
+  },
+  "operator.surveillance.col_attestation": {
+    "text": "Attestation & Format",
+    "context": "Operator ex-post monitoring of declared intended uses: table column header.",
+    "max": 32
+  },
+  "operator.surveillance.col_attributes": {
+    "text": "Requested attributes",
+    "context": "Operator ex-post monitoring of declared intended uses: table column header.",
+    "max": 32
+  },
+  "operator.surveillance.col_risk": {
+    "text": "Risk level",
+    "context": "Operator ex-post monitoring of declared intended uses: table column header.",
+    "max": 16
+  },
+  "operator.surveillance.sensitive_badge": {
+    "text": "⚠️ Sensitive attribute",
+    "context": "Operator ex-post monitoring of declared intended uses: badge: the intended use requests a sensitive attribute.",
+    "max": 36
+  },
+  "operator.surveillance.standard_badge": {
+    "text": "Standard",
+    "context": "Operator ex-post monitoring of declared intended uses: badge: the intended use requests no sensitive attribute.",
+    "max": 16
+  },
+  "operator.surveillance.wrp_record": {
+    "text": "WRP record",
+    "context": "Operator ex-post monitoring of declared intended uses: button: open the operator record of the WRP.",
+    "max": 24
+  },
+  "operator.surveillance.suspend": {
+    "text": "Suspend (9(2)(c)) →",
+    "context": "Operator ex-post monitoring of declared intended uses: button: open the WRP record to suspend it under article 9(2)(c).",
+    "max": 31
+  },
+  "operator.surveillance.empty": {
+    "text": "No attribute usage recorded in the register.",
+    "context": "Operator ex-post monitoring of declared intended uses: empty table."
+  },
+  "operator.check.ts5_schema_valid": {
+    "text": "TS5 JSON schema validation",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.wrp_identifier_present": {
+    "text": "WRP identifier",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.siren_valid": {
+    "text": "SIREN validity check",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.field_format_valid": {
+    "text": "Format of identifiers, country code and credential types",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.siret_valid": {
+    "text": "SIRET validity check",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.vat_country_prefix": {
+    "text": "VAT number country prefix (Annex I §6)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.vat_valid": {
+    "text": "Intra-community VAT number format",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.eori_country_prefix": {
+    "text": "EORI number country prefix (Annex I §6)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.eori_valid": {
+    "text": "EORI number format",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.tax_country_prefix": {
+    "text": "Tax number country prefix (Annex I §6)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.lei_valid": {
+    "text": "LEI format (ISO 17442)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.other_id_country_prefix": {
+    "text": "National identifier country prefix (Annex I §3(h) & §6)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.ntr_siren_luhn": {
+    "text": "SIREN check in NTR",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.services_present": {
+    "text": "Service declaration",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.service_name_present": {
+    "text": "Service name",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.entitlements_present": {
+    "text": "Service entitlements",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.entitlement_known": {
+    "text": "Entitlement validity",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.provided_attestations_entitlement": {
+    "text": "Consistency of entitlements and provided attestations",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.catalog_provided_attestations": {
+    "text": "Validation of provided attestations against the catalogue",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). Generic title: the check records several variants (matches, off-catalogue, format differs…), the detail says which."
+  },
+  "operator.check.privacy_policy_present": {
+    "text": "Privacy policy",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.privacy_policy_https": {
+    "text": "HTTPS privacy policy",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.purpose_present": {
+    "text": "Declared purpose",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.credential_format_type_coherent": {
+    "text": "Format ↔ credential type consistency",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.claim_path_valid": {
+    "text": "DCQL claim path format",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.sensitive_claims_surveillance": {
+    "text": "Sensitive attributes requested (ex-post monitoring)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.catalog_claims_validation": {
+    "text": "Validation of claims against the attestation catalogue",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). Generic title: the check records several variants (matches, off-catalogue, format differs…), the detail says which."
+  },
+  "operator.check.contact_present": {
+    "text": "Contact details (Annex I §7)",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.certified_values_valid": {
+    "text": "Names, contact details and URLs that go to certificates",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.service_identifiers_unique": {
+    "text": "Unique service and intended-use identifiers",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.identifiers_unique": {
+    "text": "Identifiers not used by another organisation",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.intended_uses_entitlement": {
+    "text": "Intended uses and the Service_Provider entitlement",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.identifier_ascii": {
+    "text": "Identifier characters",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.claim_path_unique": {
+    "text": "Attribute declared once",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.check.declaration_size": {
+    "text": "Size of the declaration",
+    "context": "Operator review, automatic checks: title of the check with this identifier (the detail stays in English, recorded with the request). "
+  },
+  "operator.instruction.abandon_reason_label": {
+    "text": "Reason for closing (sent to the declarant)",
+    "context": "Operator review of a request: label of the mandatory reason field next to the button that closes the request as abandoned; the reason is recorded in the history and the audit log and sent to the declarant."
+  },
+  "operator.instruction.mandate_download": {
+    "text": "Download the document",
+    "context": "Operator review of a request: button that downloads the uploaded power of attorney when it is a PDF."
+  },
+  "operator.instruction.mandate_download_text": {
+    "text": "The power of attorney is a document that this page does not display. Download it and open it on your computer.",
+    "context": "Operator review of a request: text shown instead of the viewer when the uploaded power of attorney is a PDF (browsers do not show a PDF in a sandboxed frame)."
+  },
+  "operator.wrp.lift_hold": {
+    "text": "Lift revocation",
+    "context": "Operator record of a relying party (WRP): button on a certificate an operator revoked on its own; lifts the measure so that a certificate is issued again.",
+    "max": 24
+  },
+  "operator.wrp.lift_hold_reason": {
+    "text": "Reason for lifting",
+    "context": "Operator record of a relying party (WRP): field label and placeholder, reason for lifting the revocation of a certificate.",
+    "max": 32
+  },
+  "operator.wrp.lift_hold_confirm": {
+    "text": "Lift this revocation? A new certificate is issued in place of the revoked one.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog before lifting the revocation an operator imposed on a certificate."
+  },
+  "operator.wrp.lift_hold_confirm_several": {
+    "text": "Lift this revocation? It lifts all the measures on this use together, and {1} certificates are issued, one for each intermediary.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog before lifting the revocation of a registration certificate when the lift clears several measures of the same use and issues several certificates (one for each intermediary); {1} = number of certificates issued."
+  },
+  "operator.wrp.lift_hold_confirm_nothing": {
+    "text": "Lift this revocation? This lift issues no certificate.",
+    "context": "Operator record of a relying party (WRP): confirmation dialog before lifting the revocation of a certificate when the lift issues nothing (the record no longer calls for the certificate, or the organisation is suspended)."
+  },
+  "operator.wrp.renewal_held_title": {
+    "text": "Renewals on hold",
+    "context": "Operator record of a relying party (WRP): title of the card that lists registration certificates whose renewal is on hold."
+  },
+  "operator.wrp.renewal_held_intro": {
+    "text": "While a measure is in force, a certificate is renewed only with the content it certified. These certificates are not renewed because their content is not the one they certified: they stay valid until they expire. A change of the use, confirmed by an operator, gives them a new certificate.",
+    "context": "Operator record of a relying party (WRP): explanation of the card of renewals on hold."
+  },
+  "operator.wrp.renewal_held_use": {
+    "text": "Intended use {1} of service {2}: expires on {3}, not renewed.",
+    "context": "Operator record of a relying party (WRP): line of a renewal on hold; {1} = intended use, {2} = service, {3} = expiry date."
+  },
+  "operator.wrp.renewal_held_provider": {
+    "text": "Provider certificate of service {1}: expires on {2}, not renewed.",
+    "context": "Operator record of a relying party (WRP): line of a renewal on hold for a provider certificate; {1} = service, {2} = expiry date."
+  },
+  "operator.wrp.lift_title": {
+    "text": "Lift the revocation of",
+    "context": "Operator record of a relying party (WRP): title of the card where a measure on a certificate is lifted; followed by the identifier of the certificate.",
+    "max": 40
+  },
+  "operator.wrp.lift_withdrawn_by": {
+    "text": "Withdrawn by {1}.",
+    "context": "Operator record of a relying party (WRP): line under the title of the lift card; {1} = who withdrew the certificate. The reason code and text follow."
+  },
+  "operator.wrp.lift_content_title": {
+    "text": "Content that will be signed",
+    "context": "Operator record of a relying party (WRP): heading of the content that lifting the measure would sign."
+  },
+  "operator.wrp.lift_same": {
+    "text": "This is the content of the withdrawn certificate.",
+    "context": "Operator record of a relying party (WRP): statement when the certificate to be signed has the content of the withdrawn one."
+  },
+  "operator.wrp.lift_differs": {
+    "text": "This content is not the one of the withdrawn certificate. The fields that differ are marked: read them before you lift the revocation.",
+    "context": "Operator record of a relying party (WRP): warning when the certificate to be signed has other content than the withdrawn one; the fields that differ are marked."
+  },
+  "operator.wrp.lift_unknown": {
+    "text": "The content of the withdrawn certificate is not stored: nothing can be compared. Read the content below, it is what will be signed.",
+    "context": "Operator record of a relying party (WRP): warning when the withdrawn certificate's own content is not stored, so that no comparison can be shown."
+  },
+  "operator.wrp.lift_nothing": {
+    "text": "The record no longer calls for this certificate (the use was removed): lifting the revocation issues nothing, and the measure on this use ends: if the organisation declares the use again, no operator reviews it.",
+    "context": "Operator record of a relying party (WRP): statement when the record no longer calls for the certificate, so that lifting the measure issues nothing."
+  },
+  "operator.wrp.lift_unavailable": {
+    "text": "The content to be signed could not be worked out: the revocation cannot be lifted now.",
+    "context": "Operator record of a relying party (WRP): message when the content to be signed cannot be worked out, so that the revocation cannot be lifted from this page."
+  },
+  "operator.wrp.lift_blocked_no_access_certificate": {
+    "text": "The organisation has no valid access certificate: no registration certificate can be signed, so the revocation cannot be lifted now. A new access certificate must be issued first.",
+    "context": "Operator record of a relying party (WRP): message in place of the lift form when the organisation has no valid access certificate."
+  },
+  "operator.wrp.lift_blocked_not_registered": {
+    "text": "The organisation is suspended or cancelled: the revocation is lifted once the suspension is over, on the content shown then.",
+    "context": "Operator record of a relying party (WRP): message in place of the lift form when the organisation is suspended or cancelled."
+  },
+  "operator.wrp.lift_all_holds": {
+    "text": "This certificate is withdrawn through several intermediaries or withdrawn more than once ({1}): lifting the revocation lifts all of them together and issues a certificate for each intermediary shown below.",
+    "context": "Operator record of a relying party (WRP): warning on the page of a lift when the same intended use is withdrawn through several certificates; {1} lists them."
+  },
+  "operator.wrp.lift_through_intermediary": {
+    "text": "Certificate through the intermediary {1}",
+    "context": "Operator record of a relying party (WRP): line above a certificate to be signed; {1} = identifier of the intermediary it is issued through."
+  },
+  "operator.wrp.lift_col_field": {
+    "text": "Field",
+    "context": "Operator record of a relying party (WRP): table column header: name of the field of the certificate.",
+    "max": 24
+  },
+  "operator.wrp.lift_col_withdrawn": {
+    "text": "Withdrawn certificate",
+    "context": "Operator record of a relying party (WRP): table column header: value in the withdrawn certificate.",
+    "max": 32
+  },
+  "operator.wrp.lift_col_to_sign": {
+    "text": "To be signed",
+    "context": "Operator record of a relying party (WRP): table column header: value in the certificate that would be signed.",
+    "max": 32
+  },
+  "operator.wrp.lift_changed": {
+    "text": "differs",
+    "context": "Operator record of a relying party (WRP): mark on a field whose value differs from the withdrawn certificate.",
+    "max": 16
+  },
+  "operator.wrp.lift_field.names": {
+    "text": "Names",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: trade name and legal name.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.intended_use": {
+    "text": "Intended use",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: identifier of the intended use.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.entitlements": {
+    "text": "Entitlements",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: entitlements.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.purpose": {
+    "text": "Purpose",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: declared purpose.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.privacy_policy": {
+    "text": "Privacy policy",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: privacy policy address.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.attributes": {
+    "text": "Attributes",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: the attributes the use asks for.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.service_description": {
+    "text": "Service description",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: description of the service.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.info_uri": {
+    "text": "Information page",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: information page of the organisation.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.support_uri": {
+    "text": "Support contact",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: support contact.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.intermediary": {
+    "text": "Intermediary",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: intermediary.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.supervisory_authority": {
+    "text": "Supervisory authority",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: supervisory authority.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.sub": {
+    "text": "Organisation identifier",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: the identifier of the organisation the certificate is about.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.country": {
+    "text": "Country",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: the country of the organisation.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.public_body": {
+    "text": "Public sector body",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: whether the organisation is a public sector body.",
+    "max": 32
+  },
+  "operator.wrp.lift_field.provides_attestations": {
+    "text": "Attestations provided",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: the attestations the service may issue (provider certificate).",
+    "max": 32
+  },
+  "operator.wrp.lift_field.act": {
+    "text": "Acting intermediary",
+    "context": "Operator record of a relying party (WRP): name of a field of the certificate: the intermediary that acts for the organisation.",
+    "max": 32
+  },
+  "operator.notices.title": {
+    "text": "Article 9(5) legal notices not delivered",
+    "context": "Operator request queue, alert for legal notices that were not delivered: title of the alert."
+  },
+  "operator.notices.lead": {
+    "one": "{1} legal notice was not delivered. It is due within 24 hours of the decision: act now (correct the address in the register and send it again, or acknowledge it with a reason).",
+    "other": "{1} legal notices were not delivered. They are due within 24 hours of the decision: act now (correct the address in the register and send them again, or acknowledge them with a reason).",
+    "context": "Operator request queue, alert for legal notices that were not delivered: message; {1} = number of notices."
+  },
+  "operator.notices.col_organisation": {
+    "text": "Organisation",
+    "context": "Operator request queue, alert for legal notices that were not delivered: table column header: the organisation the notice is about.",
+    "max": 24
+  },
+  "operator.notices.col_category": {
+    "text": "Recipient",
+    "context": "Operator request queue, alert for legal notices that were not delivered: table column header: category of recipient (the organisation, the access certificate provider, the registration certificate provider).",
+    "max": 24
+  },
+  "operator.notices.col_address": {
+    "text": "Address",
+    "context": "Operator request queue, alert for legal notices that were not delivered: table column header: the e-mail address the notice was sent to.",
+    "max": 24
+  },
+  "operator.notices.col_state": {
+    "text": "State",
+    "context": "Operator request queue, alert for legal notices that were not delivered: table column header: delivery state of the notice.",
+    "max": 24
+  },
+  "operator.notices.col_error": {
+    "text": "Last error",
+    "context": "Operator request queue, alert for legal notices that were not delivered: table column header: the last error of the mail server or of the registrar.",
+    "max": 24
+  },
+  "operator.notices.category_wrp": {
+    "text": "The organisation",
+    "context": "Operator request queue, alert for legal notices that were not delivered: category of recipient: the organisation (one of its contact addresses)."
+  },
+  "operator.notices.category_wrpac": {
+    "text": "Access certificate provider (WRPAC)",
+    "context": "Operator request queue, alert for legal notices that were not delivered: category of recipient."
+  },
+  "operator.notices.category_wrprc": {
+    "text": "Registration certificate provider (WRPRC)",
+    "context": "Operator request queue, alert for legal notices that were not delivered: category of recipient."
+  },
+  "operator.notices.no_address": {
+    "text": "no usable address",
+    "context": "Operator request queue, alert for legal notices that were not delivered: shown in place of the address when the notice has none."
+  },
+  "operator.notices.state_refused": {
+    "text": "Refused by the mail server",
+    "context": "Operator request queue, alert for legal notices that were not delivered: state of a notice the mail server refused for good."
+  },
+  "operator.notices.state_not_sent": {
+    "text": "Not sent: no valid address",
+    "context": "Operator request queue, alert for legal notices that were not delivered: state of a notice that has no valid recipient."
+  },
+  "operator.notices.state_failed": {
+    "text": "Failed",
+    "context": "Operator request queue, alert for legal notices that were not delivered: state of a notice that failed."
+  },
+  "operator.notices.state_pending": {
+    "text": "Pending, past the threshold",
+    "context": "Operator request queue, alert for legal notices that were not delivered: state of a notice that is still being retried and is older than the alert threshold (20 hours)."
+  },
+  "operator.notices.state_config_fault": {
+    "text": "Held back: the mail configuration is at fault",
+    "context": "Operator request queue, alert for legal notices that were not delivered: state of a notice that the mail server refused because of the registrar's mail settings (credentials, sender address); it is retried."
+  },
+  "operator.notices.resend": {
+    "text": "Send again",
+    "context": "Operator request queue, alert for legal notices that were not delivered: button: queue the notice again for the current addresses of the register.",
+    "max": 24
+  },
+  "operator.notices.acknowledge": {
+    "text": "Acknowledge",
+    "context": "Operator request queue, alert for legal notices that were not delivered: button: acknowledge the alert (the notice stays recorded as undelivered).",
+    "max": 24
+  },
+  "operator.notices.reason_label": {
+    "text": "Reason (required)",
+    "context": "Operator request queue, alert for legal notices that were not delivered: label of the field where the operator gives the reason for acknowledging.",
+    "max": 32
+  },
+  "operator.notices.actions_hint": {
+    "text": "Send again after the address was corrected in the register: the same text goes to the current addresses (a notice to a provider goes to its configured address). Acknowledge removes the alert; the notice stays recorded as undelivered, with your account and your reason.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: help text under the table of undelivered notices."
+  },
+  "operator.notices.read_failed_title": {
+    "text": "The alerts for legal notices could not be read",
+    "context": "Operator request queue, alert for legal notices that were not delivered: title of the alert shown when reading the undelivered notices failed."
+  },
+  "operator.notices.read_failed_message": {
+    "text": "Undelivered legal notices may exist that are not shown here. Check the application log and the database, and reload the page.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: message of the alert shown when reading the undelivered notices failed."
+  },
+  "operator.notices.flash_resent": {
+    "text": "The notice was queued again for the current addresses.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: confirmation after \"send again\"."
+  },
+  "operator.notices.flash_acknowledged": {
+    "text": "The alert was acknowledged. The notice stays recorded as undelivered.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: confirmation after \"acknowledge\"."
+  },
+  "operator.notices.flash_already": {
+    "text": "This notice was already acknowledged or sent again.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: message when the notice was already handled (for example a second click)."
+  },
+  "operator.notices.flash_resent_partial": {
+    "text": "The notice was queued again, but some contact addresses are not valid and were left out. The audit log lists them: correct them in the register.",
+    "context": "Operator request queue, alert for legal notices that were not delivered: confirmation after \"send again\" when at least one contact address was not valid and was left out."
+  },
+  "operator.instruction.measure_title": {
+    "text": "Intended use under a measure",
+    "context": "Operator review of a request: heading (legend) of the box listing intended uses that the acceptance would issue a certificate for although an operator withdrew a certificate of the same service."
+  },
+  "operator.instruction.measure_intro": {
+    "text": "An operator withdrew a registration certificate of this organisation. Accepting this request issues or replaces the registration certificates listed below (a new intended use or service, or a use whose content changes): confirm each one explicitly, or refuse the request.",
+    "context": "Operator review of a request: explanation above the confirmation checkboxes for intended uses under an operator measure."
+  },
+  "operator.instruction.measure_intro_withheld": {
+    "text": "An operator withdrew a registration certificate of this organisation, and the certificates below stay withheld. Accepting this request accepts their new content: nothing is issued now, and each certificate is signed with that content only when an operator lifts the measure. Confirm each one explicitly, or refuse the request.",
+    "context": "Operator review of a request: explanation above the confirmation checkboxes when every listed use has a certificate that is withheld by an operator measure, so that accepting the request issues nothing for it."
+  },
+  "operator.instruction.measure_intro_mixed": {
+    "text": "An operator withdrew a registration certificate of this organisation. Accepting this request issues or replaces the registration certificates listed below that are not withheld (a new intended use or service, or a use whose content changes). For a certificate that stays withheld it only accepts the new content, which is signed when an operator lifts the measure. Confirm each one explicitly, or refuse the request.",
+    "context": "Operator review of a request: explanation above the confirmation checkboxes when some listed uses are issued by the acceptance and others have a certificate that stays withheld by an operator measure."
+  },
+  "operator.instruction.measure_confirm": {
+    "text": "I confirm that a certificate is issued for the intended use {1} of service {2}.",
+    "context": "Operator review of a request: label of the checkbox that confirms an intended use under an operator measure; {1} = intended use identifier, {2} = service identifier."
+  },
+  "operator.instruction.measure_confirm_intermediary": {
+    "text": "I confirm that a certificate is issued for the intended use {1} of service {2}, through intermediary {3}.",
+    "context": "Operator review of a request: label of the checkbox that confirms an intended use under an operator measure when it goes through an intermediary; {1} = intended use identifier, {2} = service identifier, {3} = intermediary identifier."
+  },
+  "operator.instruction.measure_accept_withheld": {
+    "text": "I accept this content for the intended use {1} of service {2}. Nothing is issued now: it is signed when an operator lifts the measure.",
+    "context": "Operator review of a request: label of the checkbox that accepts the new content of an intended use whose certificate is withheld by an operator measure; the acceptance issues nothing for it; {1} = intended use identifier, {2} = service identifier."
+  },
+  "operator.instruction.measure_accept_withheld_intermediary": {
+    "text": "I accept this content for the intended use {1} of service {2}, through intermediary {3}. Nothing is issued now: it is signed when an operator lifts the measure.",
+    "context": "Operator review of a request: label of the checkbox that accepts the new content of an intended use whose certificate is withheld by an operator measure, when it goes through an intermediary; the acceptance issues nothing for it; {1} = intended use identifier, {2} = service identifier, {3} = intermediary identifier."
+  },
+  "operator.instruction.measure_detail": {
+    "text": "Measure: the certificate of intended use {1} of service {2} was withdrawn on {3} by {4}. Reason recorded: {5}",
+    "context": "Operator review of a request: detail under a confirmation checkbox; {1} = intended use of the withdrawn certificate, {2} = service identifier, {3} = date, {4} = operator who withdrew it, {5} = reason recorded."
+  },
+  "operator.wrp.history_request_ref": {
+    "text": "<strong>Reference of the organisation's request:</strong> {1}",
+    "context": "Operator record of a relying party (WRP): reference of the request of the organisation itself, written down by the operator for a status change; {1} = reference typed by the operator.",
+    "html": true
+  },
+  "operator.wrp.request_ref_label": {
+    "text": "Reference of the organisation's request (mandatory when the origin is the organisation)",
+    "context": "Operator record of a relying party (WRP): label of the field where the operator writes the reference of the organisation's own request, required when the origin of the decision is the organisation."
+  },
+  "operator.instruction.measure_confirm_provider": {
+    "text": "I confirm that the provider certificate of service {1} is issued.",
+    "context": "Operator review of a request: label of the checkbox that confirms a provider certificate (no intended use) under an operator measure; {1} = service identifier."
+  },
+  "operator.instruction.measure_confirm_provider_intermediary": {
+    "text": "I confirm that the provider certificate of service {1} is issued, through intermediary {2}.",
+    "context": "Operator review of a request: label of the checkbox that confirms a provider certificate under an operator measure when it goes through an intermediary; {1} = service identifier, {2} = intermediary identifier."
+  },
+  "operator.instruction.measure_accept_withheld_provider": {
+    "text": "I accept this content for the provider certificate of service {1}. Nothing is issued now: it is signed when an operator lifts the measure.",
+    "context": "Operator review of a request: label of the checkbox that accepts the new content of a provider certificate (no intended use) that is withheld by an operator measure; the acceptance issues nothing for it; {1} = service identifier."
+  },
+  "operator.instruction.measure_accept_withheld_provider_intermediary": {
+    "text": "I accept this content for the provider certificate of service {1}, through intermediary {2}. Nothing is issued now: it is signed when an operator lifts the measure.",
+    "context": "Operator review of a request: label of the checkbox that accepts the new content of a provider certificate that is withheld by an operator measure, when it goes through an intermediary; the acceptance issues nothing for it; {1} = service identifier, {2} = intermediary identifier."
+  },
+  "operator.instruction.measure_changed_note": {
+    "text": "Changed use: a certificate already exists for it, and the new one would certify other content.",
+    "context": "Operator review of a request: note under a confirmation checkbox when the certificate to issue replaces a certificate that already exists for the same service and intended use with other content, while an operator measure is in force."
+  },
+  "operator.instruction.measure_detail_provider": {
+    "text": "Measure: the provider certificate of service {1} was withdrawn on {2} by {3}. Reason recorded: {4}",
+    "context": "Operator review of a request: detail under a confirmation checkbox when the withdrawn certificate is a provider certificate; {1} = service, {2} = date, {3} = operator who withdrew it, {4} = reason recorded."
+  },
+  "operator.wrp.access_beyond_title": {
+    "text": "Access certificate wider than the record",
+    "context": "Operator record of a relying party (WRP): title of the card that says the access certificate certifies more than the record holds."
+  },
+  "operator.wrp.access_beyond_intro": {
+    "text": "The access certificate of this organisation still carries a domain name, an address or a link that the record no longer holds, for instance after a service was removed: a change applied without review does not replace an access certificate. A change of the organisation that an operator accepts issues a new one, which carries what the record holds. Telephone numbers are not compared.",
+    "context": "Operator record of a relying party (WRP): explanation of the card that says the access certificate certifies more than the record holds."
+  },
+  "operator.wrp.renewal_blocked_title": {
+    "text": "Renewal blocked by the access certificate",
+    "context": "Operator record of a relying party (WRP): title of the card that says the renewal of the registration certificates is blocked by the access certificate."
+  },
+  "operator.wrp.renewal_blocked_intro": {
+    "text": "The registration certificates of this organisation are due for renewal, and its access certificate cannot sign the new ones: {1} Nothing is issued in the background and the certificates stay valid until they expire. A change of the organisation that an operator accepts issues a new access certificate.",
+    "context": "Operator record of a relying party (WRP): explanation of the card of a renewal blocked by the access certificate; {1} = the reason, a sentence."
+  },
+  "operator.wrp.renewal_blocked_reason_other": {
+    "text": "it does not name the organisation by the identifier of its record.",
+    "context": "Operator record of a relying party (WRP): reason inserted in the card of a blocked renewal; a sentence without its first word capitalised."
+  },
+  "operator.wrp.renewal_blocked_reason_none": {
+    "text": "the organisation has no valid access certificate.",
+    "context": "Operator record of a relying party (WRP): reason inserted in the card of a blocked renewal; a sentence without its first word capitalised."
+  }
+}

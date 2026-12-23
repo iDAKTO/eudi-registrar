@@ -1,0 +1,165 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "operator.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "operator.queue.breadcrumb_current"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-3">
+    <div class="col-12 col-md-8">
+      <div class="mb-1">
+        {{template "badge" (dict "Label" (T .Lang "operator.queue.badge_portal"))}}
+        {{template "badge" (dict "Variant" "info" "Label" (T .Lang "operator.queue.badge_regulation"))}}
+      </div>
+      <h1 style="font-size:26px; margin:0 0 8px;">{{T .Lang "operator.queue.title"}}</h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "operator.queue.lead"}}
+      </p>
+    </div>
+    <div class="col-12 col-md-4 text-right">
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        {{template "link-button" (dict "Href" (printf "/operator/surveillance?lang=%s" .Lang) "Variant" "secondary" "Size" "sm" "Label" (T .Lang "operator.queue.link_surveillance"))}}
+        {{template "link-button" (dict "Href" (printf "/declarant?lang=%s" .Lang) "Variant" "tertiary" "Size" "sm" "Label" (T .Lang "operator.queue.link_declarant_view"))}}
+      </div>
+    </div>
+  </div>
+
+  {{template "notice-alerts" (dict "Lang" .Lang "Alerts" .OverdueAlerts "CSRFToken" .CSRFToken)}}
+
+  {{if .Unreadable}}
+  {{template "alert" (dict "Type" "warning" "Class" "mb-3" "Message" .Unreadable)}}
+  {{end}}
+
+  <!-- Information note, art. 6(3a) -->
+  {{template "alert" (dict "Type" "info" "Class" "mb-3" "Message" (T .Lang "operator.queue.scope_note"))}}
+
+  <!-- Filter tabs -->
+  <div style="border-bottom:1px solid #e2e8f0; margin-bottom:24px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/operator?tab=todo&lang={{.Lang}}" style="padding:8px 16px; text-decoration:none; font-weight:600; font-size:14px; border-bottom:2px solid {{if eq .CurrentTab "todo"}}#00057B{{else}}transparent{{end}}; color:{{if eq .CurrentTab "todo"}}#00057B{{else}}#334155{{end}};">
+        {{T .Lang "operator.queue.tab_todo" .CountTodo}}
+      </a>
+      <a href="/operator?tab=mine&lang={{.Lang}}" style="padding:8px 16px; text-decoration:none; font-weight:600; font-size:14px; border-bottom:2px solid {{if eq .CurrentTab "mine"}}#00057B{{else}}transparent{{end}}; color:{{if eq .CurrentTab "mine"}}#00057B{{else}}#334155{{end}};">
+        {{T .Lang "operator.queue.tab_mine" .CountMine}}
+      </a>
+      <a href="/operator?tab=supplements&lang={{.Lang}}" style="padding:8px 16px; text-decoration:none; font-weight:600; font-size:14px; border-bottom:2px solid {{if eq .CurrentTab "supplements"}}#00057B{{else}}transparent{{end}}; color:{{if eq .CurrentTab "supplements"}}#00057B{{else}}#334155{{end}};">
+        {{T .Lang "operator.queue.tab_supplements" .CountSupplements}}
+      </a>
+      <a href="/operator?tab=all&lang={{.Lang}}" style="padding:8px 16px; text-decoration:none; font-weight:600; font-size:14px; border-bottom:2px solid {{if eq .CurrentTab "all"}}#00057B{{else}}transparent{{end}}; color:{{if eq .CurrentTab "all"}}#00057B{{else}}#334155{{end}};">
+        {{T .Lang "operator.queue.tab_all" .CountAll}}
+      </a>
+    </div>
+  </div>
+
+  <!-- Request table -->
+  {{if eq (len .Items) 0}}
+  {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "operator.queue.empty_title") "Message" (T .Lang "operator.queue.empty_message"))}}
+  {{else}}
+  <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "operator.queue.title"}}">
+    <table class="table table--sticky-action" aria-label="{{T .Lang "operator.queue.title"}}">
+      <thead>
+        <tr>
+          <th scope="col">{{T .Lang "operator.queue.col_reference"}}</th>
+          <th scope="col">{{T .Lang "operator.common.col_type"}}</th>
+          <th scope="col">{{T .Lang "operator.queue.col_organisation"}}</th>
+          <th scope="col">{{T .Lang "operator.queue.col_submitted"}}</th>
+          <th scope="col">{{T .Lang "operator.queue.col_deadline"}}</th>
+          <th scope="col">{{T .Lang "operator.common.col_status"}}</th>
+          <th scope="col">{{T .Lang "operator.queue.col_alerts"}}</th>
+          <th scope="col">{{T .Lang "operator.queue.col_assigned"}}</th>
+          <th scope="col" style="text-align: right;">{{T .Lang "operator.common.col_action"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Items}}
+        <tr>
+          <td>
+            <a href="/operator/requests/{{.RequestID}}?lang={{$.Lang}}" class="table-ref" style="font-weight:700;">
+              {{.RequestID}}
+            </a>
+          </td>
+          <td title="{{.Type}}">
+            {{if eq .Type "UPDATE_IDENTITY"}}
+            {{template "badge" (dict "Variant" "warning" "Label" (requestType $.Lang .Type))}}
+            {{else}}
+            {{template "badge" (dict "Variant" "info" "Label" (requestType $.Lang .Type))}}
+            {{end}}
+            {{if .HeldReason}}
+            <div style="margin-top:4px;">{{template "badge" (dict "Variant" "warning" "Label" (T $.Lang "operator.queue.held_badge"))}}</div>
+            <div class="text-xs text-muted" style="margin-top:2px;">{{.HeldReason}}</div>
+            {{end}}
+          </td>
+          <td>
+            <div style="font-weight:700;" class="text-sm">{{.LegalName}}</div>
+            <code class="text-xs">{{.WRPIdentifier}}</code>
+          </td>
+          <td class="text-sm">
+            {{.SubmittedAtStr}}
+          </td>
+          <td>
+            {{if eq .Urgency "OVERDUE"}}
+            {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "operator.queue.deadline_overdue" .DeadlineStr))}}
+            {{else if eq .Urgency "URGENT"}}
+            {{template "badge" (dict "Variant" "warning" "Label" (TN $.Lang "operator.queue.deadline_urgent" .DaysRemaining .DeadlineStr))}}
+            {{else}}
+            <span class="text-sm">
+              {{TN $.Lang "operator.queue.deadline_normal" .DaysRemaining .DeadlineStr}}
+            </span>
+            {{end}}
+          </td>
+          <td>
+            {{if eq .Status "UNDER_REVIEW"}}
+            {{template "badge" (dict "Variant" "info" "Label" (statusLabel $.Lang .Status))}}
+            {{else if eq .Status "INFO_REQUIRED"}}
+            {{template "badge" (dict "Variant" "warning" "Label" (statusLabel $.Lang .Status))}}
+            {{else if eq .Status "ACCEPTED"}}
+            {{template "badge" (dict "Variant" "success" "Label" (statusLabel $.Lang .Status))}}
+            {{else if eq .Status "REFUSED"}}
+            {{template "badge" (dict "Variant" "danger" "Label" (statusLabel $.Lang .Status))}}
+            {{else}}
+            {{template "badge" (dict "Label" (statusLabel $.Lang .Status))}}
+            {{end}}
+          </td>
+          <td>
+            {{if gt .WarningsCount 0}}
+            {{template "badge" (dict "Variant" "warning" "Label" (TN $.Lang "operator.queue.warnings" .WarningsCount))}}
+            {{else}}
+            <span class="text-xs text-bold" style="color: #15803d;">{{T $.Lang "operator.queue.compliant"}}</span>
+            {{end}}
+          </td>
+          <td class="text-sm">
+            {{if .AssignedTo}}
+            <span>👤 <strong>{{.AssignedTo}}</strong></span>
+            {{else}}
+            <span class="text-muted" style="font-style:italic;">{{T $.Lang "operator.common.unassigned"}}</span>
+            {{end}}
+          </td>
+          <td style="text-align: right; white-space: nowrap;">
+            {{if not .AssignedTo}}
+            <form action="/operator/requests/{{.RequestID}}/assign" method="POST" style="display: inline-block;" data-single-submit>
+              <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+              <input type="hidden" name="assignee" value="{{$.User.Username}}">
+              {{template "button" (dict "Type" "submit" "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "operator.queue.take_over"))}}
+            </form>
+            {{end}}
+            {{template "link-button" (dict "Href" (printf "/operator/requests/%s?lang=%s" .RequestID $.Lang) "Variant" "primary" "Size" "sm" "Label" (T $.Lang "operator.queue.review"))}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  {{end}}
+
+</div>
+{{end}}

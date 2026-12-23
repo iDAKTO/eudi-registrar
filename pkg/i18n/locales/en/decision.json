@@ -1,0 +1,6 @@
+{
+  "decision.error.already_registered": {
+    "text": "Cannot accept the request: an organisation is already registered under this identifier. Refuse this creation request.",
+    "context": "Plain-text error page (HTTP 409) when an operator accepts a creation request for an organisation that was registered after the request was filed."
+  }
+}

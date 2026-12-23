@@ -1,0 +1,96 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "common.nav_trust"}}</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-2">{{T .Lang "common.nav_trust"}}</h1>
+  <p class="lead mb-4">
+    {{T .Lang "public.trust.lead"}}
+  </p>
+
+  <div class="grid-row grid-row--gutters">
+    <!-- 1. Registry signing key & JWKS -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "public.trust.jws_title"}}</h2>
+          {{template "badge" (dict "Variant" "success" "Label" (T .Lang "common.status_active"))}}
+        </div>
+        <p class="text-sm mb-2">
+          {{T .Lang "public.trust.jws_desc"}}
+        </p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.jwks_endpoint_label"}}</strong> <code>/.well-known/jwks.json</code></p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.signer_label"}}</strong> <code>{{.Trust.RegisterSignerCN}}</code></p>
+        <p class="text-xs mb-3"><strong>{{T .Lang "public.trust.parent_ca_label"}}</strong> <code>{{.Trust.RegisterSignerCA}}</code></p>
+        {{template "link-button" (dict "Href" "/.well-known/jwks.json" "Variant" "secondary" "Size" "sm" "Target" "_blank" "Rel" "noopener" "Label" (T .Lang "public.trust.download_jwks"))}}
+      </div>
+    </div>
+
+    <!-- 2. WRPAC authority -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "public.trust.wrpac_title"}}</h2>
+          {{template "badge" (dict "Variant" "info" "Label" "TS 119 411-8")}}
+        </div>
+        <p class="text-sm mb-2">
+          {{T .Lang "public.trust.wrpac_desc" "https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"}}
+        </p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.intermediate_ca_label"}}</strong> <code>{{.Trust.WRPACCACN}}</code></p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.root_ca_label"}}</strong> <code>{{.Trust.WRPACRootCN}}</code></p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.crl_distribution_label"}}</strong> <code>/crl/ca-wrpac.crl</code></p>
+        <p class="text-xs mb-3"><strong>{{T .Lang "public.trust.aia_label"}}</strong> <code>/certs/ca-wrpac.crt</code></p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          {{template "link-button" (dict "Href" "/crl/ca-wrpac.crl" "Variant" "secondary" "Size" "sm" "Label" (T .Lang "public.trust.crl_button"))}}
+          {{template "link-button" (dict "Href" "/certs/ca-wrpac.crt" "Variant" "tertiary" "Size" "sm" "Label" (T .Lang "public.trust.ca_cert_button"))}}
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. WRPRC provider -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "public.trust.wrprc_title"}}</h2>
+          {{template "badge" (dict "Variant" "info" "Label" "TS 119 475")}}
+        </div>
+        <p class="text-sm mb-2">
+          {{T .Lang "public.trust.wrprc_desc"}}
+        </p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.wrprc_signer_label"}}</strong> <code>{{.Trust.WRPRCSignerCN}}</code></p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.status_list_label"}}</strong> {{T .Lang "public.trust.status_list_value"}}</p>
+        <p class="text-xs mb-3"><strong>{{T .Lang "public.trust.status_list_url_label"}}</strong> <code>/status/wrprc.jwt</code></p>
+        {{template "link-button" (dict "Href" "/status/wrprc.jwt" "Variant" "secondary" "Size" "sm" "Target" "_blank" "Rel" "noopener" "Label" (T .Lang "public.trust.view_status_list"))}}
+      </div>
+    </div>
+
+    <!-- 4. LoTE authority lists -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "public.trust.lote_title"}}</h2>
+          {{template "badge" (dict "Variant" "info" "Label" "CIR 2026/1730")}}
+        </div>
+        <p class="text-sm mb-2">
+          {{T .Lang "public.trust.lote_desc"}}
+        </p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.lote_registrars_label"}}</strong> <code>lote-registrars.jwt</code></p>
+        <p class="text-xs mb-1"><strong>{{T .Lang "public.trust.lote_wrpac_label"}}</strong> <code>lote-wrpac.jwt</code></p>
+        <p class="text-xs mb-3"><strong>{{T .Lang "public.trust.lote_wrprc_label"}}</strong> <code>lote-wrprc.jwt</code></p>
+        <p class="text-xs text-muted mb-0">
+          {{T .Lang "public.trust.lote_note"}}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,54 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{/*
+  Partials shared by every theme. Neutral classes (lang-switch): the styles
+  live in each theme.
+
+  "lang-switch": language selector of the header (EN / FR / ΕΛ). The languages
+  offered are those of the catalogue (langs function); each link keeps the other
+  parameters of the page (LangSwitchQuery) and the chosen language is kept in
+  a cookie.
+
+  "i18n-js": catalogue texts for the JavaScript of a page, called with
+  (dict "Lang" .Lang "Prefix" "<key prefix>"). The script exposes
+  I18N.t(key, arg1, arg2…) and I18N.n(key, count, arg2…); {1}, {2}… are
+  replaced by the arguments (for I18N.n, {1} is the count).
+
+  "safe-html-js": helpers for every script that writes markup into the page
+  (innerHTML and the other HTML sinks). Nothing but their results may reach a
+  sink (a test scans every script of every template and refuses anything
+  else):
+    html`<b>${value}</b>`  tagged template; every interpolated value is
+                           escaped, except the results of the helpers below
+                           and of nested html`` fragments;
+    escapeHTML(value)      the escaped text of a value;
+    tEsc(key, args…)       a catalogue text, escaped (plain-text keys);
+    tHTML(key, args…)      a catalogue text that is itself HTML (keys marked
+                           "html"), arguments escaped;
+    nHTML(key, n, args…)   the same for a plural key.
+  The results are SafeHTML objects: they are not escaped a second time when
+  they are interpolated, and they convert to a string when concatenated.
+*/}}
+{{define "lang-switch"}}
+<nav class="lang-switch" aria-label="{{T .Lang "common.lang.selector"}}">
+  {{- range $i, $l := langs .Lang -}}
+    {{- if $i}}<span class="lang-switch__sep" aria-hidden="true">/</span>{{end -}}
+    {{- if $l.Current -}}
+      <span class="lang-switch__item lang-switch__item--current" lang="{{$l.Code}}" title="{{$l.Name}}" aria-current="true">{{$l.Short}}</span>
+    {{- else -}}
+      <a class="lang-switch__item" href="{{langHref $.LangSwitchQuery $l.Code}}" lang="{{$l.Code}}" hreflang="{{$l.Code}}" title="{{$l.Name}}">{{$l.Short}}</a>
+    {{- end -}}
+  {{- end -}}
+</nav>
+{{end}}
+
+{{define "i18n-js"}}
+<script type="application/json" class="i18n-messages" data-lang="{{.Lang}}">{{jsT .Lang .Prefix}}</script>
+<script src="/static/js/i18n.js" defer></script>
+{{end}}
+
+{{define "safe-html-js"}}
+<script src="/static/js/safe-html.js" defer></script>
+{{end}}

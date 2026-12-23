@@ -1,0 +1,117 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/services?lang={{.Lang}}">{{T .Lang "common.nav_services"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{.WRP.LegalName}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--gutters mb-4">
+    <div class="col-12 col-md-8">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;" class="mb-1">
+        <h1 style="font-size:26px; margin:0;">{{.WRP.LegalName}}</h1>
+        {{template "badge" (dict "Status" .WRP.Status "Lang" .Lang "Label" (cond (eq .WRP.Status "REVOKED") (statusLabel .Lang "CANCELLED") ""))}}
+        {{if .WRP.IsPSB}}
+          {{template "badge" (dict "Variant" "info" "Label" (T .Lang "public.wrp.public_body_badge"))}}
+        {{end}}
+      </div>
+
+      {{if .WRP.TradeName}}
+      <p class="text-sm mb-0 text-muted">
+        {{T .Lang "public.wrp.trade_name" .WRP.TradeName}}
+      </p>
+      {{end}}
+    </div>
+
+    <div class="col-12 col-md-4 text-right">
+      {{template "link-button" (dict "Href" (printf "/wrp/%s" .WRP.Identifier) "Variant" "secondary" "Size" "sm" "Target" "_blank" "Rel" "noopener" "Label" (printf "%s ↗" (T .Lang "common.signed_api_response")))}}
+    </div>
+  </div>
+
+  <!-- WRP metadata -->
+  <div class="card p-3 mb-4">
+    <div class="grid-row grid-row--gutters">
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.wrp.identifier_label"}}</p>
+        <p class="text-sm"><code>{{.WRP.Identifier}}</code></p>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.wrp.country_label"}}</p>
+        <p class="mb-0">{{template "badge" (dict "Label" .WRP.Country)}}</p>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.wrp.legal_ids_label"}}</p>
+        <div>
+          {{range .WRP.Identifiers}}
+          <p class="text-sm mb-1"><strong>{{T $.Lang "public.wrp.legal_id_type_label" .Type}}</strong> <code>{{.Value}}</code></p>
+          {{else}}
+          <p class="text-sm"><code>{{.WRP.OrganizationIdentifier}}</code></p>
+          {{end}}
+        </div>
+      </div>
+
+      {{if .WRP.URL}}
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.wrp.website_label"}}</p>
+        <p class="text-sm"><a href="{{.WRP.URL}}" target="_blank" rel="noopener">{{.WRP.URL}} ↗</a></p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+
+  <!-- Competent supervisory authority (DPA) -->
+  {{if .WRP.SupervisoryAuthority}}
+  <div class="card p-3 mb-4" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+    <h2 style="font-size:18px; margin:0 0 8px;">{{T .Lang "public.wrp.dpa_heading" .WRP.SupervisoryAuthority.Name}}</h2>
+    <p class="text-sm mb-1">{{T .Lang "public.wrp.dpa_description" .WRP.SupervisoryAuthority.Country}}</p>
+    {{if .WRP.SupervisoryAuthority.URI}}
+    <p class="text-sm mb-1"><a href="{{.WRP.SupervisoryAuthority.URI}}" target="_blank" rel="noopener">{{.WRP.SupervisoryAuthority.URI}} ↗</a></p>
+    {{end}}
+    {{if .WRP.SupervisoryAuthority.Contact}}
+      {{if .WRP.SupervisoryAuthority.Contact.Email}}
+      <p class="text-sm mb-0">{{T .Lang "public.wrp.dpa_contact" .WRP.SupervisoryAuthority.Contact.Email}}</p>
+      {{end}}
+    {{end}}
+  </div>
+  {{end}}
+
+  <!-- Services declared for this organisation -->
+  <section aria-labelledby="org-services-title">
+    <h2 id="org-services-title" style="font-size:20px;" class="mb-3">
+      {{T .Lang "public.wrp.services_heading"}}
+    </h2>
+
+    <div class="grid-row grid-row--gutters">
+      {{range .WRP.Services}}
+      <div class="col-12 col-md-6 mb-3">
+        <div class="card p-3">
+          <h3 style="font-size:18px; margin:0 0 8px;">
+            <a href="/services/{{$.WRP.Identifier}}/{{.ServiceIdentifier}}?lang={{$.Lang}}">
+              {{.ServiceTradeName}}
+            </a>
+          </h3>
+          <p class="text-sm text-muted mb-2">
+            {{T $.Lang "public.wrp.service_id_label"}} <code>{{.ServiceIdentifier}}</code>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            {{range .Entitlements}}
+            <span class="text-xs" style="display:inline-block; padding:2px 8px; background:#f1f5f9; border-radius:4px;">{{TrEntitlement $.Lang .}}</span>
+            {{end}}
+          </div>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </section>
+</div>
+{{end}}

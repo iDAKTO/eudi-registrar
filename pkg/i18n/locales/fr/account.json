@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "language": "fr",
+    "status": "translated"
+  },
+  "account.error.invalid_role": "Le rôle doit être déclarant, opérateur ou administrateur.",
+  "account.error.self_reinvite": "Un administrateur ne peut pas réinviter son propre compte.",
+  "account.error.audit_unavailable": "L'action n'a pas été effectuée car le journal d'audit n'a pas pu être écrit. Réessayez, et prévenez l'opérateur du registre si le problème persiste.",
+  "account.error.not_disabled": "Le compte n'est pas désactivé : il ne peut pas être réactivé.",
+  "account.error.already_disabled": "Le compte est déjà désactivé.",
+  "account.error.reinvite_disabled": "Le compte est désactivé : réactivez-le avant de l'inviter à nouveau.",
+  "account.error.reserved_name": "Ce nom est réservé au registre lui-même et ne peut pas être donné à un compte. Utilisez une adresse dont la partie avant l'@ est différente.",
+  "account.error.provider_required": "Sélectionnez au moins un fournisseur d'identité : la personne ne pourra se connecter qu'avec un fournisseur sélectionné.",
+  "account.error.provider_unavailable": "Le fournisseur d'identité {1} n'est pas disponible sur ce registrar : choisissez un fournisseur activé.",
+  "account.error.invalid_characters": "Un champ de l'invitation contient un caractère de contrôle, un retour à la ligne ou un caractère de mise en forme invisible, qui n'est pas accepté.",
+  "account.error.unknown_organisation": "Aucune organisation n'a l'identifiant {1}. Vérifiez l'identifiant, ou invitez la personne une fois l'organisation enregistrée."
+}

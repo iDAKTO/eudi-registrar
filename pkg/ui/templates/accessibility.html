@@ -1,0 +1,50 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "legal.accessibility.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <h1>{{T .Lang "legal.accessibility.title"}}</h1>
+  <p class="lead">
+    {{T .Lang "legal.accessibility.lead"}}
+  </p>
+
+  {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "legal.accessibility.status_title") "Message" (T .Lang "legal.accessibility.status_message"))}}
+
+  <h2>{{T .Lang "legal.accessibility.tests_heading"}}</h2>
+  <p>{{T .Lang "legal.accessibility.tests_intro"}}</p>
+  <ul>
+    <li>{{T .Lang "legal.accessibility.result_axe"}}</li>
+    <li>{{T .Lang "legal.accessibility.result_keyboard"}}</li>
+    <li>{{T .Lang "legal.accessibility.result_focus"}}</li>
+    <li>{{T .Lang "legal.accessibility.result_skip_links"}}</li>
+    <li>{{T .Lang "legal.accessibility.result_contrast"}}</li>
+  </ul>
+
+  <h2>{{T .Lang "legal.accessibility.technologies_heading"}}</h2>
+  <ul>
+    <li>{{T .Lang "legal.accessibility.technology_html"}}</li>
+    <li>{{T .Lang "legal.accessibility.technology_css"}}</li>
+    <li>{{T .Lang "legal.accessibility.technology_js"}}</li>
+  </ul>
+
+  <h2>{{T .Lang "legal.accessibility.exemptions_heading"}}</h2>
+  <p>{{T .Lang "legal.accessibility.exemptions_text"}}</p>
+
+  <h2>{{T .Lang "legal.accessibility.appeal_heading"}}</h2>
+  <p>{{T .Lang "legal.accessibility.appeal_intro"}}</p>
+  <ul>
+    {{/* The reporting address and the competent authority are in the catalogue (legal.json). */}}
+    <li>{{T .Lang "legal.accessibility.appeal_email"}}</li>
+    <li>{{T .Lang "legal.accessibility.appeal_authority"}}</li>
+  </ul>
+</div>
+{{end}}

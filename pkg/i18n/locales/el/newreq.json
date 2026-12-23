@@ -1,0 +1,371 @@
+{
+  "_meta": {
+    "language": "el",
+    "status": "translated",
+    "notice": "Translation (glossary docs/i18n/glossary-el.md), to be reviewed by a Greek speaker (docs/i18n/REVIEW-el.md)."
+  },
+  "newreq.breadcrumb.aria": "βρίσκεστε εδώ:",
+  "newreq.breadcrumb.portal": "Χώρος εκπροσώπου",
+  "newreq.breadcrumb.current": "Νέα αίτηση",
+  "newreq.title": "Αίτηση καταχώρισης βασιζόμενου σε πορτοφόλι μέρους",
+  "newreq.lead": "Προετοιμασία της αίτησης του βασιζόμενου σε πορτοφόλι μέρους σύμφωνα με τον εκτελεστικό κανονισμό (ΕΕ) 2025/848 (ενοποιημένο κείμενο) και τις προδιαγραφές ARF TS5 / ETSI TS 119 475.",
+  "newreq.noscript": "Αυτή η φόρμα απαιτεί JavaScript: εμφανίζει ένα βήμα κάθε φορά και ελέγχει κάθε βήμα. Ενεργοποιήστε τη JavaScript στον περιηγητή σας για να τη συμπληρώσετε.",
+  "newreq.catalog_error_title": "Ο κατάλογος βεβαιώσεων δεν είναι διαθέσιμος",
+  "newreq.shortcut.title": "Νέα αίτηση / μεταβολή των προβλεπόμενων χρήσεων για: {1}",
+  "newreq.shortcut.identity": "Καταχωρισμένος οργανισμός (<code>{1}</code>) — <strong>η ταυτότητα έχει ήδη καταχωριστεί και επαληθευτεί στις {2} (έκδοση {3})</strong>. Δεν χρειάζεται να τη συμπληρώσετε ξανά.",
+  "newreq.shortcut.simplified": {
+    "text": "<strong>Απλοποιημένη διαδικασία</strong>: διαμορφώστε απευθείας τις επιγραμμικές σας υπηρεσίες και τις ζητούμενες βεβαιώσεις (DCQL). Ο χειριστής θα εξετάσει μόνο τους δηλωμένους σκοπούς, για να εκδώσει το πιστοποιητικό καταχώρισης (WRPRC).",
+    "note": "Source text changed: English typography (no space before the colon), «intended purposes» → «declared purposes», «WRPRC certificate» → «registration certificate (WRPRC)»; Greek unchanged."
+  },
+  "newreq.shortcut.badge": "Ταυτότητα καταχωρισμένη και επαληθευμένη",
+  "newreq.blocked.title": "Απαιτείται η πλήρης διαδικασία για: {1}",
+  "newreq.js.step_service": "Δήλωση υπηρεσίας και προβλεπόμενων χρήσεων",
+  "newreq.js.step_summary_confirm": "Σύνοψη και επιβεβαίωση",
+  "newreq.js.step_identity": "Νομική ταυτότητα του οργανισμού",
+  "newreq.stepper.rep_short": {
+    "text": "Εκπρόσωπος και πληρεξούσιο",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.js.step_rep": {
+    "text": "Νόμιμος εκπρόσωπος και πληρεξούσιο",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.js.step_dpa": "Αρχή προστασίας δεδομένων και δεσμεύσεις",
+  "newreq.js.step_summary_file": "Σύνοψη και υποβολή της αίτησης",
+  "newreq.identity.heading": "1. Νομική ταυτότητα του οργανισμού (παράρτημα I, σημεία 1 έως 6 και 11)",
+  "newreq.identity.intro": "Στοιχεία που ελέγχονται από τον χειριστή κατά την εξέταση, πριν από την έκδοση του πιστοποιητικού πρόσβασης (WRPAC).",
+  "newreq.identity.legal_name": {
+    "text": "Επίσημη επωνυμία",
+    "status": "translated",
+    "note": "Source text changed: English «Official company name» → «Official name» (Annex I, point 1: name as stated in an official record); Greek unchanged («επωνυμία», glossary)."
+  },
+  "newreq.identity.legal_name_placeholder": {
+    "text": "π.χ. Banque Nationale de France SAS",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly. Fictitious example of the default (French) deployment, kept as is; can be adapted for a Greek deployment."
+  },
+  "newreq.identity.trade_name": {
+    "text": "Φιλικό προς τον χρήστη όνομα (εμπορική επωνυμία ή ονομασία υπηρεσίας)",
+    "status": "translated",
+    "note": "Source text changed: English «Usual trade name (Trade Name)» → «User-friendly name (trade name or service name)» (Annex I, point 2: user-friendly name, which may be a trade name or a service name); Greek aligned with the glossary («φιλικό προς τον χρήστη όνομα»)."
+  },
+  "newreq.identity.trade_name_placeholder": {
+    "text": "π.χ. BNF Online",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly."
+  },
+  "newreq.identity.country": "Χώρα εγκατάστασης",
+  "newreq.identity.id_type": "Είδος αναγνωριστικού (παράρτημα I, §3)",
+  "newreq.nothing_changed_title": "Δεν υπάρχει τίποτα προς αλλαγή",
+  "newreq.nothing_changed": "Όσα υποβάλατε ταυτίζονται με τα καταχωρισμένα: δεν υποβλήθηκε καμία αίτηση.",
+  "newreq.refused_title": "Η υποβολή σας απορρίφθηκε",
+  "newreq.identity.id_type_choose": "Επιλέξτε τύπο",
+  "newreq.identity.id_type_siren": "Εθνικός αριθμός / SIREN (NTR)",
+  "newreq.identity.id_type_vat": "Ενδοκοινοτικός αριθμός ΦΠΑ (VAT)",
+  "newreq.identity.id_type_lei": "Αναγνωριστικός κωδικός νομικής οντότητας (LEI)",
+  "newreq.identity.id_type_eori": "Τελωνειακός αριθμός EORI",
+  "newreq.identity.id_type_euid": "Ευρωπαϊκός μοναδικός ταυτοποιητής (EUID)",
+  "newreq.identity.id_type_excise": "Αριθμός ειδικού φόρου κατανάλωσης",
+  "newreq.identity.id_type_tax": "Εθνικός αριθμός φορολογικού μητρώου",
+  "newreq.identity.id_type_other": "Άλλο επίσημο αναγνωριστικό",
+  "newreq.identity.id_value": "Αριθμός καταχώρισης",
+  "newreq.identity.id_value_placeholder": {
+    "text": "π.χ. 000000091 ή FR000000091",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly."
+  },
+  "newreq.identity.url": "Επίσημος ιστότοπος του βασιζόμενου σε πορτοφόλι μέρους (παράρτημα I, §5)",
+  "newreq.identity.is_psb": "Φορέας του δημόσιου τομέα (isPSB)",
+  "newreq.identity.contact_heading": "Επίσημα ηλεκτρονικά στοιχεία επικοινωνίας (παράρτημα I, §7)",
+  "newreq.identity.contact_help": "Πρέπει να δηλωθεί τουλάχιστον ένα επίσημο ηλεκτρονικό στοιχείο επικοινωνίας του οργανισμού (διεύθυνση ηλεκτρονικού ταχυδρομείου, τηλέφωνο ή URL υποστήριξης).",
+  "newreq.identity.contact_email": "Επίσημη διεύθυνση ηλεκτρονικού ταχυδρομείου",
+  "newreq.field.phone": "Τηλέφωνο",
+  "newreq.identity.contact_uri": "URL υποστήριξης / επικοινωνίας",
+  "newreq.identity.next": {
+    "text": "Επόμενο βήμα: εκπρόσωπος και πληρεξούσιο →",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.rep.heading": {
+    "text": "2. Νόμιμος εκπρόσωπος και πληρεξούσιο (άρθρο 6(3)(β))",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.rep.intro": "Φυσικό πρόσωπο εξουσιοδοτημένο να ενεργεί για λογαριασμό του οργανισμού. Τα στοιχεία και τα έγγραφα αυτά είναι αυστηρά εμπιστευτικά, διατηρούνται για 10 έτη (άρθρο 10) και προορίζονται αποκλειστικά για την εξέταση από τον χειριστή.",
+  "newreq.rep.name": "Ονοματεπώνυμο του εκπροσώπου",
+  "newreq.rep.name_placeholder": "Γιάννης Παπαδόπουλος",
+  "newreq.rep.role": "Θέση / ιδιότητα",
+  "newreq.rep.role_placeholder": "Διευθύνων σύμβουλος / εξουσιοδοτημένος εκπρόσωπος",
+  "newreq.rep.email": "Επαγγελματική διεύθυνση ηλεκτρονικού ταχυδρομείου",
+  "newreq.rep.mandate_heading": {
+    "text": "Δικαιολογητικό του πληρεξουσίου (απόσπασμα μητρώου επιχειρήσεων, εξουσιοδότηση ή πράξη διορισμού)",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.rep.mandate_ref": "Στοιχεία αναφοράς του εγγράφου",
+  "newreq.rep.mandate_ref_placeholder": {
+    "text": "π.χ. απόσπασμα ΓΕΜΗ αρ. 2026/894, πληρεξούσιο του διευθύνοντος συμβούλου της 12/01/2026",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly. Example adapted to the Greek business register (ΓΕΜΗ) instead of the French Kbis extract."
+  },
+  "newreq.rep.mandate_file": "Δικαιολογητικό έγγραφο",
+  "newreq.rep.mandate_file_help": "Αποδεκτοί μορφότυποι: PDF, PNG, JPEG. Μέγιστο μέγεθος: 10 MB. Διατήρηση: 10 έτη (άρθρο 10).",
+  "newreq.rep.mandate_file_optional": {
+    "text": "(Προαιρετικό, εάν το αρχικό πληρεξούσιο έχει ήδη υποβληθεί)",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.nav.previous": "← Πίσω",
+  "newreq.rep.next": {
+    "text": "Επόμενο βήμα: εποπτική αρχή και άρθρο 6(3)(δ) →",
+    "note": "« DPA » rendered «εποπτική αρχή» (short for «αρμόδια εποπτική αρχή», the GDPR supervisory authority) to fit 50 characters; no Greek acronym for DPA."
+  },
+  "newreq.dpa.heading": "3. Αρχή προστασίας δεδομένων και νομικές δεσμεύσεις",
+  "newreq.dpa.intro": {
+    "text": "Ορισμός της αρμόδιας εποπτικής αρχής βάσει του ΓΚΠΔ και υπεύθυνη δήλωση αποκλειστικής καταχώρισης.",
+    "note": "Here « attestation » is a sworn statement, not an EUDI attestation: «υπεύθυνη δήλωση» (Greek administrative formula)."
+  },
+  "newreq.dpa.box_heading": "Αρμόδια εποπτική αρχή (αρχή προστασίας δεδομένων, παράρτημα I, §7)",
+  "newreq.dpa.name": "Ονομασία της αρχής",
+  "newreq.dpa.country": "Χώρα της αρχής προστασίας δεδομένων",
+  "newreq.dpa.uri": "URL του επίσημου ιστότοπου της αρχής προστασίας δεδομένων",
+  "newreq.dpa.email": "Επίσημη διεύθυνση ηλεκτρονικού ταχυδρομείου της αρχής προστασίας δεδομένων",
+  "newreq.dpa.phone": "Επίσημος αριθμός τηλεφώνου της αρχής προστασίας δεδομένων (διεθνής μορφή E.164)",
+  "newreq.dpa.no_other_heading": "Απουσία καταχώρισης σε άλλο κράτος μέλος (άρθρο 6(3)(δ))",
+  "newreq.dpa.no_other_oath": "Δηλώνω υπεύθυνα ότι ο ανωτέρω οργανισμός <strong>δεν διαθέτει ενεργή καταχώριση</strong> σε άλλο εθνικό μητρώο βασιζόμενων σε πορτοφόλι μερών κράτους μέλους της Ευρωπαϊκής Ένωσης, κατά την έννοια του άρθρου 6 παράγραφος 3 στοιχείο δ) του εκτελεστικού κανονισμού (ΕΕ) 2025/848 (ενοποιημένο κείμενο).",
+  "newreq.dpa.next": "Επόμενο βήμα: υπηρεσίες και προβλεπόμενες χρήσεις →",
+  "newreq.service.heading": "{1}. Δήλωση υπηρεσίας και χρήση χαρακτηριστικών (παράρτημα I, σημεία 7 έως 10 και 12)",
+  "newreq.service.intro": "Ορισμός της υπηρεσίας, τομεακά δικαιώματα (10 δικαιώματα) και δίγλωσσοι σκοποί (FR/EN) των δεδομένων που ζητούνται από το πορτοφόλι.",
+  "newreq.service.select_existing": "Επιγραμμική υπηρεσία που καλύπτεται από το πιστοποιητικό:",
+  "newreq.service.new_option": "+ Δήλωση νέας επιγραμμικής υπηρεσίας…",
+  "newreq.service.name": "Ονομασία της επιγραμμικής υπηρεσίας",
+  "newreq.service.name_placeholder": {
+    "text": "π.χ. Άνοιγμα λογαριασμού και επαλήθευση ταυτότητας",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly."
+  },
+  "newreq.service.policy": "URL της πολιτικής προστασίας της ιδιωτικής ζωής (ΓΚΠΔ)",
+  "newreq.service.purpose_fr": "Σκοπός στα γαλλικά (Purpose FR)",
+  "newreq.service.purpose_fr_placeholder": {
+    "text": "π.χ. Vérification de l'identité du client lors de l'ouverture d'un compte bancaire.",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly. The field expects a French text: example kept in French."
+  },
+  "newreq.service.purpose_en": "Σκοπός στα αγγλικά (Purpose EN)",
+  "newreq.service.purpose_en_placeholder": {
+    "text": "π.χ. Verification of customer identity for bank account opening.",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly. The field expects an English text: example kept in English."
+  },
+  "newreq.service.domains_heading": "Ονόματα τομέα που συνδέονται με την υπηρεσία (SAN dNSName του πιστοποιητικού πρόσβασης WRPAC)",
+  "newreq.service.domains_help": "Συμπληρώστε τα πλήρως προσδιορισμένα ονόματα κεντρικών υπολογιστών (FQDN) που χρησιμοποιεί η υπηρεσία (π.χ. <code>auth.example.org</code>). Χωρίς χαρακτήρα μπαλαντέρ (*), χωρίς διεύθυνση IP. Έως 10 ονόματα τομέα. Κατά την εξέταση θα απαιτηθεί έλεγχος κυριότητας με πρόκληση DNS TXT (<code>_eudi-registrar.&lt;όνομα-τομέα&gt;</code>).",
+  "newreq.service.add_domain": "+ Προσθήκη τομέα",
+  "newreq.js.domain_placeholder": "π.χ. auth.example.org",
+  "newreq.js.domain_delete": "Διαγραφή",
+  "newreq.service.domain_limit": "Συμπληρώθηκε ο μέγιστος αριθμός ονομάτων τομέα (10) ανά υπηρεσία.",
+  "newreq.ent.heading": {
+    "text": "Δικαιώματα που ζητούνται (10 δικαιώματα — εκτελεστικός κανονισμός (ΕΕ) 2025/848, παράρτημα I, §12 και παράρτημα III)",
+    "note": "Source text changed: «Regulation» → «Implementing Regulation»; the Greek already said «εκτελεστικός κανονισμός», unchanged."
+  },
+  "newreq.ent.help": "Επιλέξτε τουλάχιστον ένα δικαίωμα. Για κάθε δικαίωμα πλην του <em>Service_Provider</em>, αναφέρετε την αυθεντική πηγή του παραρτήματος III (κατάλογος εμπιστοσύνης, κατάλογος παρόχων δεδομένων ταυτοποίησης προσώπου της Επιτροπής κ.λπ.).",
+  "newreq.ent.sp": "Πάροχος υπηρεσιών (γενικός επαληθευτής)",
+  "newreq.ent.sp_help": "Γίνεται δεκτό βάσει των δηλωμένων εγγράφων (δεν απαιτείται εξωτερικός κατάλογος εμπιστοσύνης).",
+  "newreq.ent.pid": "Πάροχος δεδομένων ταυτοποίησης προσώπου (άρθρο 5α(18))",
+  "newreq.ent.pid_source": "Πηγή του παραρτήματος III: αναφορά στον κατάλογο παρόχων δεδομένων ταυτοποίησης προσώπου που δημοσιεύει η Επιτροπή",
+  "newreq.ent.pub_eaa": "Εκδότης ηλεκτρονικών βεβαιώσεων χαρακτηριστικών από ή για λογαριασμό φορέα του δημόσιου τομέα (άρθρο 45στ(3))",
+  "newreq.ent.pub_eaa_source": "Πηγή του παραρτήματος III: εγγραφή στον κατάλογο της Επιτροπής με τους εκδότες ηλεκτρονικών βεβαιώσεων χαρακτηριστικών από αυθεντική πηγή",
+  "newreq.ent.non_q_eaa": "Εκδότης μη εγκεκριμένων ηλεκτρονικών βεβαιώσεων χαρακτηριστικών",
+  "newreq.ent.non_q_eaa_source": "Πηγή του παραρτήματος III: εθνική διαδικασία επαλήθευσης ή κατάλογος εμπιστοσύνης",
+  "newreq.ent.qeaa": "Εγκεκριμένος πάροχος υπηρεσιών εμπιστοσύνης που εκδίδει εγκεκριμένες ηλεκτρονικές βεβαιώσεις χαρακτηριστικών",
+  "newreq.ent.qeaa_source": "Πηγή του παραρτήματος III: εθνικός κατάλογος εμπιστοσύνης eIDAS (άρθρο 22)",
+  "newreq.ent.qcert_esig": {
+    "text": "(Πάροχος εγκεκριμένων πιστοποιητικών για ηλεκτρονικές υπογραφές — κατάλογος εμπιστοσύνης)",
+    "status": "translated",
+    "note": "Source text changed: «(Qualified signature certificates — TL)» → «(Provider of qualified certificates for electronic signatures — TL)» (the provider, as in Annex I, point 12, not the certificates or the device); Greek updated with the official label."
+  },
+  "newreq.ent.qcert_eseal": {
+    "text": "(Πάροχος εγκεκριμένων πιστοποιητικών για ηλεκτρονικές σφραγίδες — κατάλογος εμπιστοσύνης)",
+    "status": "translated",
+    "note": "Source text changed: «(Qualified seal certificates — TL)» → «(Provider of qualified certificates for electronic seals — TL)» (the provider, as in Annex I, point 12, not the certificates or the device); Greek updated with the official label."
+  },
+  "newreq.ent.rqsigcds": {
+    "text": "(Πάροχος εγκεκριμένης διάταξης εξ αποστάσεως δημιουργίας ηλεκτρονικής υπογραφής — κατάλογος εμπιστοσύνης)",
+    "status": "translated",
+    "note": "Source text changed: English label → «(Provider managing remote qualified electronic signature creation devices — TL)» (Annex I, point 12(h): the provider manages the remote device, it does not supply it); Greek unchanged: the official Greek label of the same point, as recorded in the glossary."
+  },
+  "newreq.ent.rqsealcds": {
+    "text": "(Πάροχος εγκεκριμένης διάταξης εξ αποστάσεως δημιουργίας ηλεκτρονικής σφραγίδας — κατάλογος εμπιστοσύνης)",
+    "status": "translated",
+    "note": "Source text changed: English label → «(Provider managing remote qualified electronic seal creation devices — TL)» (Annex I, point 12(i): the provider manages the remote device, it does not supply it); Greek unchanged: the official Greek label of the same point, as recorded in the glossary."
+  },
+  "newreq.ent.esig_eseal": "(Μη εγκεκριμένη εξ αποστάσεως δημιουργία ηλεκτρονικών υπογραφών ή σφραγίδων)",
+  "newreq.subent.heading": "Τομεακά επιμέρους δικαιώματα (ETSI TS 119 475, παράρτημα A.3)",
+  "newreq.subent.help": "Αφορά ιδίως παρόχους υπηρεσιών πληρωμών (PSD2 / PSR) ή εθνικά επιμέρους δικαιώματα. Τα αναγνωριστικά εισάγονται ως URI στο πιστοποιητικό καταχώρισης (WRPRC).",
+  "newreq.subent.psp_as": {
+    "text": "<code>psp-as</code>: πάροχος υπηρεσιών πληρωμών που τηρεί τον λογαριασμό",
+    "note": "Source text changed: English typography only (no space before the colon); Greek unchanged."
+  },
+  "newreq.subent.psp_pi": {
+    "text": "<code>psp-pi</code>: πάροχος υπηρεσιών εκκίνησης πληρωμής",
+    "note": "Source text changed: English typography only (no space before the colon); Greek unchanged."
+  },
+  "newreq.subent.psp_ai": {
+    "text": "<code>psp-ai</code>: πάροχος υπηρεσιών πληροφοριών λογαριασμού",
+    "note": "Source text changed: English typography only (no space before the colon); Greek unchanged."
+  },
+  "newreq.subent.psp_ic": {
+    "text": "<code>psp-ic</code>: πάροχοι υπηρεσιών πληρωμών που εκδίδουν κάρτες πληρωμών",
+    "note": "Source text changed: English typography only (no space before the colon); Greek unchanged."
+  },
+  "newreq.subent.custom": "Άλλα επιμέρους δικαιώματα (πλήρη URI ή προσαρμοσμένα αναγνωριστικά, ένα ανά γραμμή):",
+  "newreq.subent.custom_placeholder": {
+    "text": "π.χ. https://uri.etsi.org/19475/SubEntitlement/psp/custom-role",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly."
+  },
+  "newreq.provided.heading": "Παρεχόμενες βεβαιώσεις (υποχρεωτικές για τους εκδότες PID και EAA)",
+  "newreq.provided.help": "Κάθε πάροχος βεβαιώσεων πρέπει να δηλώσει τουλάχιστον μία βεβαίωση που εκδίδει. Οι δηλώσεις αυτές υπογράφονται στο τμήμα <code>provides_attestations</code> του πιστοποιητικού καταχώρισης (WRPRC).",
+  "newreq.provided.custom_option": "Άλλη βεβαίωση (εκτός καταλόγου)…",
+  "newreq.provided.add": "+ Προσθήκη παρεχόμενης βεβαίωσης",
+  "newreq.provided.custom_heading": "Δήλωση παρεχόμενης βεβαίωσης εκτός καταλόγου",
+  "newreq.custom.cancel": "Άκυρο",
+  "newreq.custom.warning": "Η βεβαίωση αυτή δεν περιλαμβάνεται στον κατάλογο βεβαιώσεων αυτής της εγκατάστασης. Θα προκαλέσει προειδοποίηση που δεν εμποδίζει την υποβολή (WARN).",
+  "newreq.custom.type": "Είδος / vct / docType",
+  "newreq.custom.type_placeholder": {
+    "text": "π.χ. urn:custom:vct:1 ή com.custom.doc.1",
+    "note": "Source text changed: «E.g.» written «e.g.» everywhere; Greek «Π.χ.» → «π.χ.» accordingly."
+  },
+  "newreq.custom.format": "Μορφότυπος βεβαίωσης",
+  "newreq.custom.confirm": "Επιβεβαίωση της προσθήκης εκτός καταλόγου",
+  "newreq.requested.legend": "Βεβαιώσεις και έγγραφα που ζητούνται από το πορτοφόλι (παράρτημα I, §9 — κατάλογος βεβαιώσεων)",
+  "newreq.requested.help": "Δηλώστε ένα ή περισσότερα έγγραφα που απαιτούνται για τον σκοπό σας (π.χ. PID + άδεια οδήγησης ή PID + τραπεζική βεβαίωση). Για κάθε έγγραφο, επιλέξτε μόνο τα χαρακτηριστικά που είναι αυστηρά αναλογικά.",
+  "newreq.requested.add_label": "+ Προσθήκη επιπλέον εγγράφου / βεβαίωσης:",
+  "newreq.requested.custom_option": "Άλλη βεβαίωση (εκτός καταλόγου)…",
+  "newreq.requested.add": "+ Προσθήκη στον φάκελο",
+  "newreq.requested.custom_heading": "Δήλωση βεβαίωσης εκτός καταλόγου",
+  "newreq.requested.claims_label": "Διαδρομές χαρακτηριστικών (μία ανά γραμμή, π.χ. <code>[\"address\",\"locality\"]</code> ή απλό όνομα)",
+  "newreq.service.back_to_certs": "← Άκυρο / Επιστροφή στα πιστοποιητικά",
+  "newreq.service.next": "Επόμενο βήμα: σύνοψη →",
+  "newreq.summary.heading_short": "2. Σύνοψη και επιβεβαίωση",
+  "newreq.summary.heading_full": "5. Σύνοψη και υποβολή της αίτησης",
+  "newreq.summary.intro": "Το σύστημα κατατάσσει αυτόματα τα στοιχεία σε δύο κατηγορίες:",
+  "newreq.summary.identity_ok_heading": "Νομική ταυτότητα καταχωρισμένη και επαληθευμένη (ενεργό πιστοποιητικό πρόσβασης)",
+  "newreq.summary.identity_ok_text": {
+    "text": "Ο οργανισμός, η νομική του καταχώριση και το πληρεξούσιο του εκπροσώπου έχουν ήδη εξεταστεί από χειριστή.",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.summary.company_name": {
+    "text": "Επωνυμία: <strong>{1}</strong>",
+    "status": "translated",
+    "note": "Source text changed: English «Company name: <strong>{1}</strong>» → «Official name: <strong>{1}</strong>» (Annex I, point 1: name as stated in an official record); Greek unchanged («επωνυμία», glossary)."
+  },
+  "newreq.summary.identifier": "Αναγνωριστικό: <code>{1}</code>",
+  "newreq.summary.representative": "Εκπρόσωπος: {1}",
+  "newreq.summary.wrp_status": "Κατάσταση του βασιζόμενου σε πορτοφόλι μέρους: {1}",
+  "newreq.summary.operator_heading": "Επαλήθευση ταυτότητας (χειριστής)",
+  "newreq.summary.operator_text": {
+    "one": "Διαβιβάζεται στον φορέα καταχώρισης για τον έλεγχο του πληρεξουσίου και των νομικών εγγράφων. <strong>Κανονιστική προθεσμία: {1} εργάσιμη ημέρα</strong> (άρθρο 6(2)).",
+    "other": "Διαβιβάζεται στον φορέα καταχώρισης για τον έλεγχο του πληρεξουσίου και των νομικών εγγράφων. <strong>Κανονιστική προθεσμία: {1} εργάσιμες ημέρες</strong> (άρθρο 6(2)).",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.summary.op_item_company": {
+    "text": "Επωνυμία και εθνικό αναγνωριστικό",
+    "status": "translated",
+    "note": "Source text changed: English «Company name & national identifier» → «Official name & national identifier» (Annex I, point 1: name as stated in an official record); Greek unchanged («επωνυμία», glossary)."
+  },
+  "newreq.summary.op_item_mandate": {
+    "text": "Πληρεξούσιο του νόμιμου εκπροσώπου (διατηρείται για 10 έτη)",
+    "status": "translated",
+    "note": "Source text changed: English «mandate» → «power of attorney» (the document of Article 6(3)(b)); Greek aligned with the glossary: «πληρεξούσιο» (official term of the same point)."
+  },
+  "newreq.summary.op_item_no_other": "Υπεύθυνη δήλωση απουσίας άλλης καταχώρισης (άρθρο 6(3)(δ))",
+  "newreq.summary.op_item_wrpac": "Επικείμενη έκδοση του πιστοποιητικού πρόσβασης (WRPAC)",
+  "newreq.summary.transp_heading_short": "Διαφάνεια και έκδοση του πιστοποιητικού καταχώρισης (WRPRC)",
+  "newreq.summary.transp_heading_full": "Διαφάνεια (άμεση δημοσίευση)",
+  "newreq.summary.transp_text_short": "Απλοποιημένη εξέταση: επαλήθευση των σκοπών και έκδοση του πιστοποιητικού καταχώρισης (WRPRC) χωρίς νέο έλεγχο ταυτότητας.",
+  "newreq.summary.transp_text_full": "Δημοσιεύονται αυτόματα στον κατάλογο και στο πιστοποιητικό καταχώρισης (WRPRC) μόλις επαληθευτεί η οντότητα.",
+  "newreq.summary.transp_item_service": "Ονομασία και περιγραφή της υπηρεσίας",
+  "newreq.summary.transp_item_purposes": "Δίγλωσσοι σκοποί (Purpose FR / EN)",
+  "newreq.summary.transp_item_attributes": "Χαρακτηριστικά που ζητούνται από το πορτοφόλι",
+  "newreq.summary.transp_item_policy": "Πολιτική προστασίας της ιδιωτικής ζωής (ΓΚΠΔ)",
+  "newreq.summary.box_heading": "Σύνοψη της δήλωσής σας:",
+  "newreq.summary.organisation": "Οργανισμός:",
+  "newreq.summary.identifier_label": "Αναγνωριστικό:",
+  "newreq.summary.representative_label": "Εκπρόσωπος:",
+  "newreq.summary.service_label": "Υπηρεσία:",
+  "newreq.summary.entitlements_label": "Δικαιώματα που ζητούνται:",
+  "newreq.summary.provided_label": "Παρεχόμενες βεβαιώσεις (ρόλος εκδότη):",
+  "newreq.summary.requested_label": "Έγγραφα και βεβαιώσεις που ζητούνται από το πορτοφόλι:",
+  "newreq.summary.confirm_accuracy": "Επιβεβαιώνω ότι τα παρεχόμενα στοιχεία είναι ακριβή και ζητώ την καταχώρισή τους στο παρόν μητρώο.",
+  "newreq.summary.previous": "← Πίσω (υπηρεσίες και προβλεπόμενες χρήσεις)",
+  "newreq.submit.disabled": "Η υποβολή δεν είναι δυνατή (ο κατάλογος δεν είναι προσβάσιμος)",
+  "newreq.submit.wrprc": "Υποβολή της αίτησης για πιστοποιητικό καταχώρισης (WRPRC) →",
+  "newreq.submit.registration": "Υποβολή της αίτησης καταχώρισης →",
+  "newreq.js.provided_empty": "Δεν έχει δηλωθεί ακόμη παρεχόμενη βεβαίωση.",
+  "newreq.js.badge_off_catalogue": "Εκτός καταλόγου",
+  "newreq.js.provided_remove": "✕ Αφαίρεση",
+  "newreq.js.provided_type_required": "Συμπληρώστε το είδος ή το doctype της παρεχόμενης βεβαίωσης.",
+  "newreq.js.label_bida": "Εθνικά δεδομένα ταυτοποίησης προσώπου (BIDA)",
+  "newreq.js.label_pid": "Δεδομένα ταυτοποίησης προσώπου (PID)",
+  "newreq.js.label_mdl": "Ψηφιακή άδεια οδήγησης (mDL)",
+  "newreq.js.label_av": "Βεβαίωση ηλικίας",
+  "newreq.js.label_pid_sdjwt": "Δεδομένα ταυτοποίησης προσώπου (PID SD-JWT)",
+  "newreq.js.label_hpa": "Κάρτα επαγγελματία υγείας",
+  "newreq.js.label_photoid": "Ταυτότητα με φωτογραφία (ISO 23220)",
+  "newreq.js.http_error": "Σφάλμα HTTP {1}",
+  "newreq.js.mdoc_contains": "{1} (περιέχει: {2})",
+  "newreq.js.remove_document": "✕ Αφαίρεση του εγγράφου",
+  "newreq.js.claims_intro": "<strong>Ζητούμενα χαρακτηριστικά για το έγγραφο αυτό:</strong> επιλέξτε τα δεδομένα που χρειάζεστε.",
+  "newreq.js.claims_loading": "Φόρτωση των χαρακτηριστικών από τον κατάλογο…",
+  "newreq.js.claims_error": "<strong>Σφάλμα:</strong> δεν ήταν δυνατή η φόρτωση των χαρακτηριστικών από τον κατάλογο ({1}).",
+  "newreq.js.retry": "Νέα προσπάθεια",
+  "newreq.js.claims_none": "Δεν υπάρχει διαθέσιμο χαρακτηριστικό στο σχήμα της βεβαίωσης αυτής.",
+  "newreq.js.badge_mandatory": "Υποχρεωτικό",
+  "newreq.js.network_error": "Σφάλμα δικτύου ή μη προσβάσιμος κατάλογος",
+  "newreq.js.already_added": "Το έγγραφο / η βεβαίωση υπάρχει ήδη στον φάκελό σας.",
+  "newreq.js.required_field": "Υποχρεωτικό πεδίο",
+  "newreq.js.fill_required": "Συμπληρώστε αυτό το υποχρεωτικό πεδίο για να συνεχίσετε.",
+  "newreq.js.missing_field": "Λείπει υποχρεωτικό πεδίο: {1}, βήμα {2}",
+  "newreq.js.invalid_field": "Μη έγκυρη τιμή στο πεδίο: {1}, βήμα {2}",
+  "newreq.js.fix_invalid": "Διορθώστε αυτήν την τιμή για να συνεχίσετε.",
+  "newreq.js.entitlement_required": "Επιλέξτε τουλάχιστον ένα δικαίωμα για να συνεχίσετε.",
+  "newreq.js.attestation_required": "Επιλέξτε τουλάχιστον ένα χαρακτηριστικό μιας βεβαίωσης για να συνεχίσετε.",
+  "newreq.js.sum_no_entitlement": "Δεν έχει επιλεγεί δικαίωμα",
+  "newreq.js.sum_no_provided": "Δεν έχει δηλωθεί παρεχόμενη βεβαίωση",
+  "newreq.js.badge_catalogue": "Κατάλογος",
+  "newreq.js.sum_no_attestation": "Δεν έχει επιλεγεί βεβαίωση",
+  "newreq.js.sum_attr_selected": {
+    "one": "<code>{2}</code> — <strong>{1}</strong> επιλεγμένο χαρακτηριστικό:",
+    "other": "<code>{2}</code> — <strong>{1}</strong> επιλεγμένα χαρακτηριστικά:"
+  },
+  "newreq.js.step_heading": {
+    "text": "Βήμα {1} από {2}: {3}",
+    "note": "Source text changed: new text."
+  },
+  "newreq.js.step_end": "Τέλος",
+  "newreq.js.id_prefixed": "Η τιμή του αναγνωριστικού δεν πρέπει να περιέχει το πρόθεμα του πλήρους αναγνωριστικού (π.χ. {2}): συμπληρώστε μόνο τον αριθμό {1}.",
+  "newreq.js.id_type_required": "Επιλέξτε τον τύπο του αναγνωριστικού.",
+  "newreq.js.siren_format": "Μη έγκυρη μορφή αριθμού SIREN: συμπληρώστε 9 ψηφία (ή FR και στη συνέχεια 9 ψηφία).",
+  "newreq.js.siren_luhn": "Μη έγκυρος αριθμός SIREN: το ψηφίο ελέγχου (Luhn) είναι εσφαλμένο.",
+  "newreq.js.org_registered": "Ο οργανισμός αυτός είναι ήδη καταχωρισμένος. Οι αλλαγές γίνονται από τον χώρο του οργανισμού, μέσω συνδεδεμένου λογαριασμού.",
+  "newreq.js.org_cancelled": "Ακυρωμένος οργανισμός: η εκ νέου καταχώριση γίνεται από τον χειριστή (ενέργεια «Εκ νέου καταχώριση»).",
+  "newreq.js.request_pending": "Υπάρχει ήδη αίτηση σε εξέλιξη για αυτό το αναγνωριστικό.",
+  "newreq.js.precheck_running": "Έλεγχος σε πραγματικό χρόνο με τον κατάλογο βεβαιώσεων αυτής της εγκατάστασης…",
+  "newreq.js.precheck_issuer_none": "Υπηρεσία εκδότη: πρέπει να δηλώσετε τουλάχιστον μία παρεχόμενη βεβαίωση.",
+  "newreq.js.precheck_issuer_ok_title": "Οι προκαταρκτικοί έλεγχοι ήταν επιτυχείς — προφίλ εκδότη βεβαιώσεων",
+  "newreq.js.precheck_issuer_ok_text": {
+    "one": "Δηλώθηκε {1} παρεχόμενη βεβαίωση. Δεν απαιτείται σκοπός επαλήθευσης.",
+    "other": "Δηλώθηκαν {1} παρεχόμενες βεβαιώσεις. Δεν απαιτείται σκοπός επαλήθευσης."
+  },
+  "newreq.js.precheck_no_selection": "Δεν έχει επιλεγεί έγγραφο ή χαρακτηριστικό. Επιλέξτε τουλάχιστον μία βεβαίωση στο βήμα {1}.",
+  "newreq.js.precheck_ok_title": "Οι προκαταρκτικοί έλεγχοι ήταν επιτυχείς — δεν εντοπίστηκε πρόβλημα",
+  "newreq.js.precheck_ok_text": "Όλα τα έγγραφα ({1}) και τα επιλεγμένα χαρακτηριστικά επικυρώθηκαν βάσει του εκτελεστικού κανονισμού (ΕΕ) 2025/848. Η αίτησή σας θα περάσει τους αυτοματοποιημένους ελέγχους.",
+  "newreq.js.err_unknown_doctype": "Βεβαίωση εκτός καταλόγου: <code>{1}</code>",
+  "newreq.js.err_format": "Μη συμβατός μορφότυπος για: <code>{1}</code>",
+  "newreq.js.err_invalid_path": "Μη έγκυρη διαδρομή χαρακτηριστικού: <code>{1}</code> ({2})",
+  "newreq.js.err_unknown_claim": "Χαρακτηριστικό εκτός καταλόγου: <code>{1}</code> ({2})",
+  "newreq.js.precheck_fail_title": "Οι προκαταρκτικοί έλεγχοι απέτυχαν — κίνδυνος άμεσης απόρριψης από τον αυτοματοποιημένο έλεγχο",
+  "newreq.js.precheck_fail_intro": "Ο κατάλογος βεβαιώσεων αυτής της εγκατάστασης απέρριψε τα ακόλουθα χαρακτηριστικά:",
+  "newreq.js.precheck_fail_hint": {
+    "text": "Επιστρέψτε στο βήμα {1} («Δήλωση υπηρεσίας») για να διορθώσετε ή να αποεπιλέξετε τα χαρακτηριστικά αυτά πριν από την υποβολή.",
+    "note": "Source text changed: English quotation marks only (“…” instead of «…»); Greek unchanged."
+  },
+  "newreq.js.precheck_unreachable": "Δεν ήταν δυνατή η σύνδεση με τον μηχανισμό επικύρωσης σε πραγματικό χρόνο ({1}). Οι έλεγχοι θα εκτελεστούν κατά την υποβολή.",
+  "newreq.js.submit_blocked": "Προσοχή: πρέπει να διορθώσετε τα σφάλματα επικύρωσης που αναφέρθηκαν στο βήμα {1} για να μπορέσετε να υποβάλετε την αίτησή σας."
+}

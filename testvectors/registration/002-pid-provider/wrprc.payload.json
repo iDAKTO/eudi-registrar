@@ -1,0 +1,58 @@
+{
+  "certificate_policy": "https://registrar.example.org/cps/wrprc.html",
+  "country": "FR",
+  "entitlements": [
+    "https://uri.etsi.org/19475/Entitlement/PID_Provider"
+  ],
+  "exp": 1829458704,
+  "general_access_policy": "https://registrar.example.org/policies/general-access",
+  "iat": 1797922704,
+  "id": "a39343ff-e43d-4148-9fb0-6efabfec0c89",
+  "info_uri": "https://pid-provider.demo.example",
+  "name": "DEMO PID Provider",
+  "policy_id": [
+    "0.4.0.19475.3.1"
+  ],
+  "privacy_policy": "https://pid-provider.demo.example",
+  "provides_attestations": [
+    {
+      "format": "mso_mdoc",
+      "meta": {
+        "doctype_value": "eu.europa.ec.eudi.pid.1"
+      }
+    },
+    {
+      "format": "dc+sd-jwt",
+      "meta": {
+        "vct_values": [
+          "urn:eudi:pid:1"
+        ]
+      }
+    }
+  ],
+  "public_body": false,
+  "registry_uri": "https://registrar.example.org/wrp/FR-SIREN-000000067",
+  "srv_description": [
+    [
+      {
+        "lang": "fr",
+        "value": "Délivrance de l'attestation PID de démonstration (Person Identification Data) pour le portefeuille européen d'identité numérique (EUDI Wallet)"
+      },
+      {
+        "lang": "en",
+        "value": "Issuance of demonstration PID (Person Identification Data) attestation for the European Digital Identity Wallet (EUDI Wallet)"
+      }
+    ]
+  ],
+  "status": {
+    "idx": "0",
+    "uri": "https://registrar.example.org/status/wrprc.jwt"
+  },
+  "sub": "NTRFR-000000067",
+  "sub_ln": "DEMO PID Provider",
+  "supervisory_authority": {
+    "email": "dpo@demo.example",
+    "uri": "https://dpa.demo.example"
+  },
+  "support_uri": "https://pid-provider.demo.example/contact"
+}

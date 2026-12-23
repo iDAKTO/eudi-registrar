@@ -1,0 +1,106 @@
+{
+  "id": "5f2cb004-d4ac-45f2-8dcd-a03f1cd4ed7b",
+  "name": "Acme Bank",
+  "sub_ln": "Acme Bank & Trust S.A.",
+  "sub": "NTRFR-000000018",
+  "country": "FR",
+  "public_body": false,
+  "registry_uri": "http://localhost:8080/wrp/FR-SIREN-000000018",
+  "srv_description": [
+    [
+      {
+        "lang": "fr",
+        "value": "Ouverture de compte bancaire en ligne par présentation de portefeuille EUDI"
+      },
+      {
+        "lang": "en",
+        "value": "Online bank account opening via EUDI Wallet presentation"
+      }
+    ]
+  ],
+  "entitlements": [
+    "https://uri.etsi.org/19475/Entitlement/Service_Provider"
+  ],
+  "privacy_policy": "https://www.acme-bank.example/privacy",
+  "general_access_policy": "https://registrar.example.org/policies/general-access",
+  "info_uri": "https://www.acme-bank.example",
+  "support_uri": "https://support.acme-bank.example",
+  "supervisory_authority": {
+    "email": "contact@dpa.example",
+    "uri": "https://www.cnil.fr"
+  },
+  "policy_id": [
+    "0.4.0.19475.3.1"
+  ],
+  "certificate_policy": "https://registrar.example.org/cps/wrprc.html",
+  "iat": 1797922704,
+  "exp": 1829458704,
+  "status": {
+    "idx": "1",
+    "uri": "https://registrar.example.org/status/wrprc.jwt"
+  },
+  "intended_use_id": "ouverture-compte-index0",
+  "purpose": [
+    {
+      "lang": "fr",
+      "value": "Vérification d'identité KYC pour souscription de compte bancaire conforme LCB-FT"
+    },
+    {
+      "lang": "en",
+      "value": "KYC identity verification for bank account opening compliance"
+    }
+  ],
+  "credentials": [
+    {
+      "format": "dc+sd-jwt",
+      "meta": {
+        "vct_values": [
+          "urn:eudi:pid:1"
+        ]
+      },
+      "claims": [
+        {
+          "path": [
+            "family_name"
+          ]
+        },
+        {
+          "path": [
+            "given_name"
+          ]
+        },
+        {
+          "path": [
+            "birthdate"
+          ]
+        },
+        {
+          "path": [
+            "place_of_birth",
+            "country"
+          ]
+        },
+        {
+          "path": [
+            "nationalities",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "format": "mso_mdoc",
+      "meta": {
+        "doctype_value": "eu.europa.ec.eudi.pid.1"
+      },
+      "claims": [
+        {
+          "path": [
+            "eu.europa.ec.eudi.pid.1",
+            "age_over_18"
+          ]
+        }
+      ]
+    }
+  ]
+}

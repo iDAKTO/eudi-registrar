@@ -1,0 +1,39 @@
+# Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+# SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+
+# A pattern without a leading "**/" only matches at the root of the build context.
+# Secrets and key material are excluded at any depth.
+**/secrets/
+**/.secrets/
+**/.env
+**/.env.*
+**/*.key
+**/*.key.enc
+**/*.p12
+**/*.pfx
+**/*.jks
+**/keys/
+
+# Root-only directories (pkg/db must stay in the context: it is Go code)
+dev/
+proofs/
+db/
+.claude/
+public/
+
+# Runtime data: only the demonstration seed (data/seed) goes into the image
+data/*
+!data/seed/
+
+# Build outputs and local binaries
+bin/
+dist/
+server
+*.out
+*.test
+
+# Git and editors
+.git/
+.idea/
+.vscode/
+.DS_Store

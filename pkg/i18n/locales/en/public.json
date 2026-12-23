@@ -1,0 +1,596 @@
+{
+  "public.breadcrumb.aria": {
+    "text": "you are here:",
+    "context": "Breadcrumb trail of the public and legal pages: accessible name (aria-label) of the breadcrumb navigation, read before the trail."
+  },
+  "public.home.compliance_badge": {
+    "text": "Built to follow eIDAS 2.0 & CIR (EU) 2026/1730",
+    "context": "Home page, badge above the main heading. CIR = Commission Implementing Regulation; keep the regulation numbers.",
+    "max": 64
+  },
+  "public.home.browse_button": {
+    "text": "Browse Directory",
+    "context": "Home page, button to the public services directory (hero area and card « For Wallet Users »).",
+    "max": 28
+  },
+  "public.home.stats_heading": {
+    "text": "Register key figures",
+    "context": "Home page, heading of the key figures section (h2)."
+  },
+  "public.home.roles_heading": {
+    "text": "Journeys and services offered",
+    "context": "Home page, heading of the three audience cards (h2, visually hidden, read by screen readers)."
+  },
+  "public.home.card_users_title": {
+    "text": "For Wallet Users",
+    "context": "Home page, title of the card for citizens who use the EUDI Wallet (h3)."
+  },
+  "public.home.card_users_desc": {
+    "text": "Transparently verify which organisations and services are registered to request data from your digital wallet.",
+    "context": "Home page, description of the card for Wallet users."
+  },
+  "public.home.card_wrp_title": {
+    "text": "For Relying Parties (WRP)",
+    "context": "Home page, title of the card for wallet-relying parties (h3)."
+  },
+  "public.home.card_wrp_desc": {
+    "text": "Register your services, declare your intended uses, and download standard cryptographic certificates: WRPAC (X.509) and WRPRC (JAdES).",
+    "context": "Home page, description of the card for relying parties. WRPAC = access certificate, WRPRC = registration certificate; keep the acronyms."
+  },
+  "public.home.card_wrp_action": {
+    "text": "Relying Party Portal",
+    "context": "Home page, button of the relying party card, leads to the sign-in page of the declarant portal.",
+    "max": 32
+  },
+  "public.home.card_dev_title": {
+    "text": "For Wallets & Developers",
+    "context": "Home page, title of the card for wallet providers and developers (h3)."
+  },
+  "public.home.card_dev_desc": {
+    "text": "Integrate the standardized TS5 API, retrieve revocation lists (X.509 CRL and signed Token Status List), and verify authority trust chains.",
+    "context": "Home page, description of the card for developers. TS5 = ETSI technical specification of the register API; keep « Token Status List » (name of the IETF format)."
+  },
+  "public.home.card_dev_action": {
+    "text": "Trust Chain",
+    "context": "Home page, button of the developer card, leads to the trust and keys page.",
+    "max": 24
+  },
+  "public.services.filters_aria": {
+    "text": "Search filters",
+    "context": "Public services directory, filter panel: accessible name (aria-label) of the filter side panel."
+  },
+  "public.services.filters_title": {
+    "text": "Filters",
+    "context": "Public services directory, filter panel: heading of the panel (h2).",
+    "max": 16
+  },
+  "public.services.filter_text": {
+    "text": "Text Search",
+    "context": "Public services directory, filter panel: label of the free-text search field.",
+    "max": 24
+  },
+  "public.services.filter_text_placeholder": {
+    "text": "Name, ID, keyword...",
+    "context": "Public services directory, filter panel: placeholder of the free-text search field.",
+    "max": 40
+  },
+  "public.services.filter_entitlement": {
+    "text": "Entitlements",
+    "context": "Public services directory, filter panel: label of the entitlement drop-down list (Annex I §12 entitlements).",
+    "max": 20
+  },
+  "public.services.filter_entitlement_all": {
+    "text": "All entitlements",
+    "context": "Public services directory, filter panel: first option of the entitlement list (no filter).",
+    "max": 26
+  },
+  "public.services.filter_credential": {
+    "text": "Requested Attestation",
+    "context": "Public services directory, filter panel: label of the drop-down list of attestation types requested by the services.",
+    "max": 34
+  },
+  "public.services.filter_credential_all": {
+    "text": "All attestations",
+    "context": "Public services directory, filter panel: first option of the attestation list (no filter).",
+    "max": 26
+  },
+  "public.services.filter_attribute": {
+    "text": "Requested Attribute",
+    "context": "Public services directory, filter panel: label of the requested attribute field.",
+    "max": 30
+  },
+  "public.services.filter_attribute_placeholder": {
+    "text": "e.g. family_name, birth_date",
+    "context": "Public services directory, filter panel: placeholder of the requested attribute field; family_name and birth_date are technical attribute names, keep them.",
+    "max": 44
+  },
+  "public.services.filter_status": {
+    "text": "Status",
+    "context": "Public services directory, filter panel: label of the organisation status drop-down list.",
+    "max": 16
+  },
+  "public.services.filter_status_default": {
+    "text": "{1} (Default)",
+    "context": "Public services directory, filter panel: option of the status list selected by default; {1} = status label (« Active »)."
+  },
+  "public.services.filter_status_all": {
+    "text": "All statuses",
+    "context": "Public services directory, filter panel: option of the status list (no filter).",
+    "max": 24
+  },
+  "public.services.filter_intermediary": {
+    "text": "Intermediary",
+    "context": "Public services directory, filter panel: label of the intermediary drop-down list.",
+    "max": 20
+  },
+  "public.services.filter_intermediary_all": {
+    "text": "All",
+    "context": "Public services directory, filter panel: option of the intermediary list (no filter).",
+    "max": 16
+  },
+  "public.services.filter_intermediary_yes": {
+    "text": "Is or uses intermediary",
+    "context": "Public services directory, filter panel: option of the intermediary list: services that are intermediaries or act through one.",
+    "max": 38
+  },
+  "public.services.filter_intermediary_no": {
+    "text": "Direct services only",
+    "context": "Public services directory, filter panel: option of the intermediary list: services without intermediary.",
+    "max": 32
+  },
+  "public.services.filter_sort": {
+    "text": "Sort By",
+    "context": "Public services directory, filter panel: label of the sort order drop-down list.",
+    "max": 16
+  },
+  "public.services.sort_name": {
+    "text": "Service Name",
+    "context": "Public services directory, filter panel: sort option: alphabetical order of service names.",
+    "max": 20
+  },
+  "public.services.sort_date": {
+    "text": "Registration Date",
+    "context": "Public services directory, filter panel: sort option: registration date.",
+    "max": 28
+  },
+  "public.services.apply_button": {
+    "text": "Apply Filters",
+    "context": "Public services directory, filter panel: submit button.",
+    "max": 24
+  },
+  "public.services.count": {
+    "one": "{1} service found",
+    "other": "{1} services found",
+    "context": "Public services directory, badge next to the heading; {1} = number of services matching the filters.",
+    "max": 32
+  },
+  "public.services.empty_message": {
+    "text": "Modify your criteria or reset filters to display all services.",
+    "context": "Public services directory, message of the information box shown when no service matches the filters."
+  },
+  "public.services.table_caption": {
+    "text": "Public directory of registered relying parties and services",
+    "context": "Public services directory, results table: caption of the table (read by screen readers)."
+  },
+  "public.services.col_service": {
+    "text": "Service",
+    "context": "Public services directory, results table: column header.",
+    "max": 16
+  },
+  "public.services.col_organisation": {
+    "text": "Organisation",
+    "context": "Public services directory, results table: column header (relying party).",
+    "max": 20
+  },
+  "public.services.col_country": {
+    "text": "Country",
+    "context": "Public services directory, results table: column header (country code of the relying party).",
+    "max": 16
+  },
+  "public.services.col_entitlements": {
+    "text": "Entitlements",
+    "context": "Public services directory, results table: column header (Annex I §12 entitlements).",
+    "max": 20
+  },
+  "public.services.col_requested_data": {
+    "text": "Requested Data",
+    "context": "Public services directory, results table: column header (attestations and number of attributes requested).",
+    "max": 24
+  },
+  "public.services.col_status": {
+    "text": "Status",
+    "context": "Public services directory, results table: column header (status of the organisation or service).",
+    "max": 16
+  },
+  "public.services.public_body": {
+    "text": "Public",
+    "context": "Public services directory, results table: note under the country code when the relying party is a public sector body.",
+    "max": 16
+  },
+  "public.services.pagination_aria": {
+    "text": "Services pagination",
+    "context": "Public services directory, accessible name (aria-label) of the pagination navigation."
+  },
+  "public.services.previous": {
+    "text": "‹ Previous",
+    "context": "Public services directory, pagination link to the previous page.",
+    "max": 16
+  },
+  "public.services.next": {
+    "text": "Next ›",
+    "context": "Public services directory, pagination link to the next page.",
+    "max": 16
+  },
+  "public.service.operated_by": {
+    "text": "Operated by:",
+    "context": "Public service detail page, label before the link to the relying party that operates the service."
+  },
+  "public.service.edit_uses_button": {
+    "text": "Edit intended uses / Request a new WRPRC",
+    "context": "Public service detail page, button to the request form of the declarant portal (sign-in required). WRPRC = registration certificate.",
+    "max": 64
+  },
+  "public.service.my_certificates_link": {
+    "text": "View my certificates & WRPRC tokens →",
+    "context": "Public service detail page, button to the certificates page of the declarant portal (sign-in required).",
+    "max": 60
+  },
+  "public.service.entitlements_label": {
+    "text": "DECLARED ENTITLEMENTS (ANNEX I §12)",
+    "context": "Public service detail page, small uppercase label above the entitlements of the service (Annex I, point 12 of Regulation 2025/848)."
+  },
+  "public.service.support_label": {
+    "text": "SUPPORT / ASSISTANCE",
+    "context": "Public service detail page, small uppercase label above the support URL of the service."
+  },
+  "public.service.dns_label": {
+    "text": "ALLOWED DOMAIN NAMES (SAN DNS)",
+    "context": "Public service detail page, small uppercase label above the DNS names written in the access certificate."
+  },
+  "public.service.description_label": {
+    "text": "Description:",
+    "context": "Public service detail page, label before the description entered by the relying party."
+  },
+  "public.service.uses_heading": {
+    "text": "Declared Intended Uses & Requested Wallet Data",
+    "context": "Public service detail page, heading of the intended uses section (h2)."
+  },
+  "public.service.privacy_policy_label": {
+    "text": "Privacy policy:",
+    "context": "Public service detail page, label before the privacy policy URL of an intended use."
+  },
+  "public.service.credentials_heading": {
+    "text": "Requested Attestations and Claims",
+    "context": "Public service detail page, heading of the attestations requested by an intended use (h4, displayed in uppercase)."
+  },
+  "public.service.certs_heading": {
+    "text": "Public Certificates & Trust Status",
+    "context": "Public service detail page, heading of the certificates section (h2)."
+  },
+  "public.service.wrpac_title": {
+    "text": "WRPAC — Access Certificate",
+    "context": "Public service detail page, title of the access certificate card (h3)."
+  },
+  "public.service.subject_label": {
+    "text": "Subject:",
+    "context": "Public service detail page, label before the X.509 subject of the access certificate."
+  },
+  "public.service.issuing_ca_label": {
+    "text": "Issuing CA:",
+    "context": "Public service detail page, label before the name of the certification authority that issues the access certificate."
+  },
+  "public.service.profile_label": {
+    "text": "Profile:",
+    "context": "Public service detail page, label before the certificate profile (standard reference)."
+  },
+  "public.service.profile_value": {
+    "text": "ETSI TS 119 411-8 V1.1.1 (Signature JAR x5c)",
+    "context": "Public service detail page, certificate profile: standard reference and use (signature of the JWT-secured authorisation request with an x5c header)."
+  },
+  "public.service.validation_label": {
+    "text": "Validation:",
+    "context": "Public service detail page, label before the revocation checking method of the access certificate."
+  },
+  "public.service.validation_value": {
+    "text": "CRL (RFC 5280)",
+    "context": "Public service detail page, revocation checking method of the access certificate (certificate revocation list)."
+  },
+  "public.service.download_crl": {
+    "text": "Download the WRPAC CRL (DER)",
+    "context": "Public service detail page, link to download the certificate revocation list of the access certificates."
+  },
+  "public.service.openssl_summary": {
+    "text": "🔍 OpenSSL description (x509 -text)",
+    "context": "Public service detail page, clickable summary that shows the OpenSSL text dump of the certificate; « x509 -text » is the OpenSSL command, keep it."
+  },
+  "public.service.wrprc_title": {
+    "text": "WRPRC — Registration Certificate",
+    "context": "Public service detail page, title of the registration certificate card (h3)."
+  },
+  "public.service.format_label": {
+    "text": "Format:",
+    "context": "Public service detail page, label before the format of the registration certificate."
+  },
+  "public.service.format_value": {
+    "text": "JWS compact x5c (ES256)",
+    "context": "Public service detail page, format of the registration certificate: compact JWS serialisation with an x5c header, ES256 algorithm (technical, usually kept as is)."
+  },
+  "public.service.signer_label": {
+    "text": "Signer:",
+    "context": "Public service detail page, label before the name of the registration certificate signer."
+  },
+  "public.service.revocation_label": {
+    "text": "Revocation status:",
+    "context": "Public service detail page, label before the revocation mechanism of the registration certificate."
+  },
+  "public.service.revocation_value": {
+    "text": "Token Status List (ZLIB RFC 1950)",
+    "context": "Public service detail page, revocation mechanism of the registration certificate (IETF Token Status List compressed with ZLIB)."
+  },
+  "public.service.distribution_label": {
+    "text": "Distribution points:",
+    "context": "Public service detail page, label before the URL of the status list."
+  },
+  "public.service.view_status_list": {
+    "text": "View the Status List (JWT)",
+    "context": "Public service detail page, link to the signed status list of the registration certificates."
+  },
+  "public.wrp.public_body_badge": {
+    "text": "Public body (PSB)",
+    "context": "Public relying party (organisation) page, badge shown when the relying party is a public sector body.",
+    "max": 28
+  },
+  "public.wrp.trade_name": {
+    "text": "User-friendly name (trade name or service name): <strong>{1}</strong>",
+    "context": "Public relying party (organisation) page, line under the official name; {1} = user-friendly name of the WRP (Annex I, point 2: a trade name or a service name), entered by the organisation; long form, with the official explanation in brackets.",
+    "html": true
+  },
+  "public.wrp.identifier_label": {
+    "text": "UNIQUE REGISTER IDENTIFIER (URI)",
+    "context": "Public relying party (organisation) page, small uppercase label above the register identifier of the organisation."
+  },
+  "public.wrp.country_label": {
+    "text": "COUNTRY OF ESTABLISHMENT",
+    "context": "Public relying party (organisation) page, small uppercase label above the country code of the organisation."
+  },
+  "public.wrp.legal_ids_label": {
+    "text": "OFFICIAL LEGAL IDENTIFIERS",
+    "context": "Public relying party (organisation) page, small uppercase label above the official identifiers (business register number, VAT number, LEI…)."
+  },
+  "public.wrp.legal_id_type_label": {
+    "text": "{1}:",
+    "context": "Public record of a relying party (WRP), legal identifiers: label before an identifier; {1} = type of the identifier (code such as SIREN or VAT, kept as is). Only the punctuation is translated."
+  },
+  "public.wrp.service_id_label": {
+    "text": "ID:",
+    "context": "Public record of a relying party (WRP), list of services: label before the identifier of a service.",
+    "max": 24
+  },
+  "public.wrp.website_label": {
+    "text": "OFFICIAL WEBSITE",
+    "context": "Public relying party (organisation) page, small uppercase label above the website URL."
+  },
+  "public.wrp.dpa_heading": {
+    "text": "Competent Supervisory Authority (DPA): {1}",
+    "context": "Public relying party (organisation) page, heading of the data protection authority box (h2); {1} = official name of the authority (not translated). GDPR supervisory authority."
+  },
+  "public.wrp.dpa_description": {
+    "text": "Data protection authority competent for this entity ({1}).",
+    "context": "Public relying party (organisation) page, text of the data protection authority box; {1} = country code of the authority (FR, EL…)."
+  },
+  "public.wrp.dpa_contact": {
+    "text": "Contact: <code>{1}</code>",
+    "context": "Public relying party (organisation) page, e-mail address of the data protection authority; {1} = address.",
+    "html": true
+  },
+  "public.wrp.services_heading": {
+    "text": "Registered Services",
+    "context": "Public relying party (organisation) page, heading of the list of the organisation's registered services (h2)."
+  },
+  "public.trust.lead": {
+    "text": "Cryptographic trust chain, registration authorities, revocation distribution points and LoTE tokens.",
+    "context": "Trust and keys page (public), introduction under the heading. LoTE = List of Trusted Entities."
+  },
+  "public.trust.jws_title": {
+    "text": "1. Register API signature (JWS)",
+    "context": "Trust and keys page (public), title of card 1 (h2)."
+  },
+  "public.trust.jws_desc": {
+    "text": "All directory records and JSON responses are signed with this authority in JWS format (ES256, x5c chain).",
+    "context": "Trust and keys page (public), description of card 1."
+  },
+  "public.trust.jwks_endpoint_label": {
+    "text": "JWKS endpoint:",
+    "context": "Trust and keys page (public), label before the URL of the public key set (JWKS)."
+  },
+  "public.trust.signer_label": {
+    "text": "Signer:",
+    "context": "Trust and keys page (public), label before the name of the register signing certificate."
+  },
+  "public.trust.parent_ca_label": {
+    "text": "Parent CA:",
+    "context": "Trust and keys page (public), label before the certification authority that issued the signing certificate."
+  },
+  "public.trust.download_jwks": {
+    "text": "Download JWKS (JSON)",
+    "context": "Trust and keys page (public), button to download the public key set.",
+    "max": 32
+  },
+  "public.trust.wrpac_title": {
+    "text": "2. WRPAC Access Authority",
+    "context": "Trust and keys page (public), title of card 2 (h2): certification authority of the access certificates."
+  },
+  "public.trust.wrpac_desc": {
+    "text": "Issues the access certificates (WRPAC) used to sign the authorisation request (JAR, x5c header) validated by the Wallet (<a href=\"{1}\" target=\"_blank\" rel=\"noopener\">OpenID4VP 1.0 ↗</a>).",
+    "context": "Trust and keys page (public), description of card 2; {1} = URL of the OpenID4VP 1.0 specification (link text is the specification name, keep it).",
+    "html": true
+  },
+  "public.trust.intermediate_ca_label": {
+    "text": "Intermediate CA:",
+    "context": "Trust and keys page (public), label before the intermediate certification authority."
+  },
+  "public.trust.root_ca_label": {
+    "text": "Root CA:",
+    "context": "Trust and keys page (public), label before the root certification authority."
+  },
+  "public.trust.crl_distribution_label": {
+    "text": "CRL distribution:",
+    "context": "Trust and keys page (public), label before the URL of the certificate revocation list."
+  },
+  "public.trust.aia_label": {
+    "text": "AIA caIssuers:",
+    "context": "Trust and keys page (public), label before the URL of the issuer certificate (X.509 Authority Information Access extension, caIssuers field: technical name, keep it)."
+  },
+  "public.trust.crl_button": {
+    "text": "CRL WRPAC (DER)",
+    "context": "Trust and keys page (public), button to download the certificate revocation list of the access certificates.",
+    "max": 24
+  },
+  "public.trust.ca_cert_button": {
+    "text": "CA certificate (DER)",
+    "context": "Trust and keys page (public), button to download the certificate of the certification authority.",
+    "max": 32
+  },
+  "public.trust.wrprc_title": {
+    "text": "3. WRPRC provider",
+    "context": "Trust and keys page (public), title of card 3 (h2): provider of registration certificates."
+  },
+  "public.trust.wrprc_desc": {
+    "text": "Issues the registration certificates (WRPRC) in JWS format for each intended use declared by the WRP.",
+    "context": "Trust and keys page (public), description of card 3."
+  },
+  "public.trust.wrprc_signer_label": {
+    "text": "WRPRC signer:",
+    "context": "Trust and keys page (public), label before the name of the registration certificate signer."
+  },
+  "public.trust.status_list_label": {
+    "text": "Status List:",
+    "context": "Trust and keys page (public), label before the revocation mechanism of the registration certificates."
+  },
+  "public.trust.status_list_value": {
+    "text": "IETF Token Status List (ZLIB RFC 1950)",
+    "context": "Trust and keys page (public), name of the revocation mechanism (IETF format name, usually kept as is)."
+  },
+  "public.trust.status_list_url_label": {
+    "text": "Status List URL:",
+    "context": "Trust and keys page (public), label before the URL of the status list."
+  },
+  "public.trust.view_status_list": {
+    "text": "View the Status List (JWT)",
+    "context": "Trust and keys page (public), button to open the signed status list.",
+    "max": 42
+  },
+  "public.trust.lote_title": {
+    "text": "4. Lists of Trusted Entities (LoTE)",
+    "context": "Trust and keys page (public), title of card 4 (h2)."
+  },
+  "public.trust.lote_desc": {
+    "text": "Signed tokens that state the authorisation of certification authorities and of the registrar within the European Union.",
+    "context": "Trust and keys page (public), description of card 4."
+  },
+  "public.trust.lote_registrars_label": {
+    "text": "LoTE Registrars:",
+    "context": "Trust and keys page (public), label before the file name of the list of registrars."
+  },
+  "public.trust.lote_wrpac_label": {
+    "text": "LoTE WRPAC CAs:",
+    "context": "Trust and keys page (public), label before the file name of the list of access certificate authorities."
+  },
+  "public.trust.lote_wrprc_label": {
+    "text": "LoTE WRPRC Signers:",
+    "context": "Trust and keys page (public), label before the file name of the list of registration certificate signers."
+  },
+  "public.trust.lote_note": {
+    "text": "Distribution included in the trust model pilot package.",
+    "context": "Trust and keys page (public), note at the bottom of card 4."
+  },
+  "public.login.breadcrumb": {
+    "text": "Sign in",
+    "context": "Sign-in page, last item of the breadcrumb trail.",
+    "max": 16
+  },
+  "public.login.oidc_alert_title": {
+    "text": "Secure OIDC authentication",
+    "context": "Sign-in page, title of the information box (OpenID Connect mode)."
+  },
+  "public.login.oidc_alert_message": {
+    "text": "Sign in with your federated organisation account to access your portal.",
+    "context": "Sign-in page, message of the information box (OpenID Connect mode)."
+  },
+  "public.login.demo_alert_title": {
+    "text": "Simulated authentication (demo)",
+    "context": "Sign-in page, title of the information box (demonstration mode with fictitious accounts)."
+  },
+  "public.login.demo_alert_message": {
+    "text": "Select a pre-configured profile or use a configured federated identity provider.",
+    "context": "Sign-in page, message of the information box (demonstration mode)."
+  },
+  "public.login.title": {
+    "text": "Sign in to the Registrar Portal",
+    "context": "Sign-in page, main heading (h1)."
+  },
+  "public.login.intro": {
+    "text": "Secure access for managing Relying Parties and reviewing registration requests.",
+    "context": "Sign-in page, text under the heading."
+  },
+  "public.login.oidc_heading": {
+    "text": "Federated authentication (OpenID Connect)",
+    "context": "Sign-in page, heading of the list of identity providers (h2)."
+  },
+  "public.login.oidc_button": {
+    "text": "Sign in with <strong>{1}</strong>",
+    "context": "Sign-in page, button of an identity provider; {1} = name of the provider (proper name, not translated).",
+    "html": true
+  },
+  "public.login.mock_heading": {
+    "text": "Development accounts / local simulation",
+    "context": "Sign-in page, heading of the list of fictitious demonstration accounts (h2)."
+  },
+  "public.login.role": {
+    "text": "Role: <strong>{1}</strong>",
+    "context": "Sign-in page, role of a demonstration account; {1} = role name (Declarant, Operator, Administrator).",
+    "html": true
+  },
+  "public.login.role_name.declarant": {
+    "text": "Declarant",
+    "context": "Sign-in page, role name: representative of a relying party who files registration requests."
+  },
+  "public.login.role_name.operator": {
+    "text": "Operator",
+    "context": "Sign-in page, role name: registrar operator who reviews requests."
+  },
+  "public.login.role_name.admin": {
+    "text": "Administrator",
+    "context": "Sign-in page, role name: technical administrator."
+  },
+  "public.login.sign_in_button": {
+    "text": "Sign in",
+    "context": "Sign-in page, button of a demonstration account.",
+    "max": 16
+  },
+  "public.error.back_to_portal": {
+    "text": "Back to my portal",
+    "context": "Error page, button to the signed-in portal.",
+    "max": 28
+  },
+  "public.error.back_to_request": {
+    "text": "Back to the request",
+    "context": "Error page, button shown when the refused action was about a request: leads back to that request.",
+    "max": 28
+  },
+  "public.error.back_to_organisation": {
+    "text": "Back to the organisation",
+    "context": "Error page, button shown when the refused action was about an organisation: leads back to that organisation.",
+    "max": 28
+  },
+  "public.error.back_home": {
+    "text": "Back to the home page",
+    "context": "Error page, button to the home page, shown to a visitor who is not signed in.",
+    "max": 28
+  },
+  "public.error.browse_register": {
+    "text": "Browse the register",
+    "context": "Error page, button to the public services directory.",
+    "max": 32
+  }
+}

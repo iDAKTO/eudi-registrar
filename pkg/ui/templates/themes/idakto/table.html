@@ -1,0 +1,23 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "table"}}
+<div class="idk-table-container{{if .Class}} {{.Class}}{{end}}" tabindex="0" role="region" aria-label="{{if .AriaLabel}}{{.AriaLabel}}{{else}}{{T .Lang "theme.table.aria"}}{{end}}">
+  <table class="idk-table">
+    {{if .Caption}}<caption>{{.Caption}}</caption>{{end}}
+    {{if .Header}}
+      <thead>
+        <tr>
+          {{range .Header}}
+            <th scope="col">{{.}}</th>
+          {{end}}
+        </tr>
+      </thead>
+    {{end}}
+    <tbody>
+      {{if .Content}}{{.Content}}{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

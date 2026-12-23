@@ -1,0 +1,10 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "alert"}}
+<div class="idk-alert idk-alert--{{if .Type}}{{.Type}}{{else}}info{{end}}{{if .Class}} {{.Class}}{{end}}" role="alert">
+  {{if .Title}}<div class="idk-alert__title">{{.Title}}</div>{{end}}
+  <div class="idk-alert__content">{{.Message}}</div>
+</div>
+{{end}}

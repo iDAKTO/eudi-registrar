@@ -1,0 +1,18 @@
+# Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+# SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+
+# Local Keycloak for the OIDC end-to-end tests (make test-keycloak-e2e).
+# It imports the "eudi" realm (realm-eudi.json) with credentials generated at the first start and
+# written to .secrets/keycloak-test.env at the root of the repository (git-ignored; the file does not
+# exist in a fresh clone: scripts/setup-keycloak.sh creates it, then starts this file). Development
+# only: plain HTTP, listening on the loopback interface.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    entrypoint: ["/bin/bash", "/opt/keycloak/entrypoint.sh"]
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./entrypoint.sh:/opt/keycloak/entrypoint.sh:ro
+      - ./realm-eudi.json:/opt/keycloak/realm-template/realm-eudi.json:ro
+      - ../../.secrets:/secrets

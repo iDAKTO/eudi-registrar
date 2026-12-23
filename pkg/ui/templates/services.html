@@ -1,0 +1,172 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "common.nav_services"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--gutters">
+    <!-- Side filter panel -->
+    <aside class="col-12 col-md-4 mb-4" aria-label="{{T .Lang "public.services.filters_aria"}}">
+      <div class="card p-3">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "public.services.filters_title"}}</h2>
+          <a href="/services?lang={{.Lang}}" class="text-sm">{{T .Lang "common.reset_filters"}}</a>
+        </div>
+
+        <form action="/services" method="GET" id="filter-form">
+          <input type="hidden" name="lang" value="{{.Lang}}">
+
+          <div class="input-group">
+            <label for="filter-q" class="label">{{T .Lang "public.services.filter_text"}}</label>
+            <input type="text" id="filter-q" name="q" value="{{.Filters.Query}}" class="input" placeholder="{{T .Lang "public.services.filter_text_placeholder"}}">
+          </div>
+
+          <div class="select-group">
+            <label for="filter-entitlement" class="label">{{T .Lang "public.services.filter_entitlement"}}</label>
+            <select id="filter-entitlement" name="entitlement" class="select">
+              <option value="">{{T .Lang "public.services.filter_entitlement_all"}}</option>
+              <option value="Service_Provider" {{if eq .Filters.Entitlement "Service_Provider"}}selected{{end}}>{{TrEntitlement .Lang "Service_Provider"}}</option>
+              <option value="PID_Provider" {{if eq .Filters.Entitlement "PID_Provider"}}selected{{end}}>{{TrEntitlement .Lang "PID_Provider"}}</option>
+              <option value="QEAA_Provider" {{if eq .Filters.Entitlement "QEAA_Provider"}}selected{{end}}>{{TrEntitlement .Lang "QEAA_Provider"}}</option>
+              <option value="Non_Q_EAA_Provider" {{if eq .Filters.Entitlement "Non_Q_EAA_Provider"}}selected{{end}}>{{TrEntitlement .Lang "Non_Q_EAA_Provider"}}</option>
+              <option value="PUB_EAA_Provider" {{if eq .Filters.Entitlement "PUB_EAA_Provider"}}selected{{end}}>{{TrEntitlement .Lang "PUB_EAA_Provider"}}</option>
+            </select>
+          </div>
+
+          <div class="select-group">
+            <label for="filter-credential" class="label">{{T .Lang "public.services.filter_credential"}}</label>
+            <select id="filter-credential" name="credential" class="select">
+              <option value="">{{T .Lang "public.services.filter_credential_all"}}</option>
+              <option value="pid" {{if eq .Filters.Credential "pid"}}selected{{end}}>{{TrCredentialType .Lang "urn:eu.europa.ec.eudi:pid:1"}}</option>
+              <option value="mdl" {{if eq .Filters.Credential "mdl"}}selected{{end}}>{{TrCredentialType .Lang "org.iso.18013.5.1.mDL"}}</option>
+              <option value="diploma" {{if eq .Filters.Credential "diploma"}}selected{{end}}>{{TrCredentialType .Lang "urn:eu.europa.ec.eudi:eaa:diploma"}}</option>
+              <option value="iban" {{if eq .Filters.Credential "iban"}}selected{{end}}>{{TrCredentialType .Lang "urn:eu.europa.ec.eudi:eaa:iban"}}</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="filter-attribute" class="label">{{T .Lang "public.services.filter_attribute"}}</label>
+            <input type="text" id="filter-attribute" name="attribute" value="{{.Filters.Attribute}}" class="input" placeholder="{{T .Lang "public.services.filter_attribute_placeholder"}}">
+          </div>
+
+          <div class="select-group">
+            <label for="filter-status" class="label">{{T .Lang "public.services.filter_status"}}</label>
+            <select id="filter-status" name="status" class="select">
+              <option value="ACTIVE" {{if eq .Filters.Status "ACTIVE"}}selected{{end}}>{{T .Lang "public.services.filter_status_default" (T .Lang "common.status_active")}}</option>
+              <option value="" {{if eq .Filters.Status ""}}selected{{end}}>{{T .Lang "public.services.filter_status_all"}}</option>
+              <option value="SUSPENDED" {{if eq .Filters.Status "SUSPENDED"}}selected{{end}}>{{T .Lang "common.status_suspended"}}</option>
+              <option value="REVOKED" {{if eq .Filters.Status "REVOKED"}}selected{{end}}>{{T .Lang "common.status_revoked"}}</option>
+            </select>
+          </div>
+
+          <div class="select-group">
+            <label for="filter-intermediary" class="label">{{T .Lang "public.services.filter_intermediary"}}</label>
+            <select id="filter-intermediary" name="intermediary" class="select">
+              <option value="">{{T .Lang "public.services.filter_intermediary_all"}}</option>
+              <option value="yes" {{if eq .Filters.Intermediary "yes"}}selected{{end}}>{{T .Lang "public.services.filter_intermediary_yes"}}</option>
+              <option value="no" {{if eq .Filters.Intermediary "no"}}selected{{end}}>{{T .Lang "public.services.filter_intermediary_no"}}</option>
+            </select>
+          </div>
+
+          <div class="select-group">
+            <label for="filter-sort" class="label">{{T .Lang "public.services.filter_sort"}}</label>
+            <select id="filter-sort" name="sort" class="select">
+              <option value="name" {{if eq .Filters.Sort "name"}}selected{{end}}>{{T .Lang "public.services.sort_name"}}</option>
+              <option value="date" {{if eq .Filters.Sort "date"}}selected{{end}}>{{T .Lang "public.services.sort_date"}}</option>
+            </select>
+          </div>
+
+          <div class="mt-3">
+            {{template "button" (dict "Type" "submit" "Variant" "secondary" "Class" "w-full" "Label" (T .Lang "public.services.apply_button"))}}
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Search results -->
+    <section class="col-12 col-md-8" aria-labelledby="directory-title">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;" class="mb-3">
+        <h1 id="directory-title" style="font-size:24px; margin:0;">
+          {{T .Lang "common.nav_services"}}
+        </h1>
+        {{template "badge" (dict "Variant" "info" "Label" (TN .Lang "public.services.count" .TotalServices))}}
+      </div>
+
+      {{if eq (len .Services) 0}}
+      {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "common.empty_directory") "Message" (T .Lang "public.services.empty_message"))}}
+      <p><a href="/services?lang={{.Lang}}" class="text-sm">{{T .Lang "common.reset_filters"}}</a></p>
+      {{else}}
+      <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "common.nav_services"}}">
+        <table class="table" aria-label="{{T .Lang "common.nav_services"}}">
+          <caption>{{T .Lang "public.services.table_caption"}}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{T .Lang "public.services.col_service"}}</th>
+              <th scope="col">{{T .Lang "public.services.col_organisation"}}</th>
+              <th scope="col">{{T .Lang "public.services.col_country"}}</th>
+              <th scope="col">{{T .Lang "public.services.col_entitlements"}}</th>
+              <th scope="col">{{T .Lang "public.services.col_requested_data"}}</th>
+              <th scope="col">{{T .Lang "public.services.col_status"}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Services}}
+            <tr>
+              <td>
+                <a href="/services/{{.WRPIntId}}/{{.ServiceIdentifier}}?lang={{$.Lang}}" style="font-weight:700;">
+                  {{.ServiceTradeName}}
+                </a>
+                <br><code class="text-xs">{{.ServiceIdentifier}}</code>
+              </td>
+              <td>
+                <a href="/wrp/{{.WRPIntId}}?lang={{$.Lang}}">
+                  {{.WRPName}}
+                </a>
+                <br><span class="text-xs text-muted">{{.WRPOrgId}}</span>
+              </td>
+              <td>
+                {{template "badge" (dict "Label" .Country)}}
+                {{if .IsPSB}}<br><span class="text-xs text-muted">{{T $.Lang "public.services.public_body"}}</span>{{end}}
+              </td>
+              <td>
+                {{range .Entitlements}}
+                <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#f1f5f9; border-radius:4px; margin:2px 0;">{{TrEntitlement $.Lang .}}</span><br>
+                {{end}}
+              </td>
+              <td>
+                {{range .DataSummary}}
+                <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#f1f5f9; border-radius:4px; margin:2px 0;" title="{{.ClaimsSummary}}">{{.CredentialName}} ({{.ClaimsCount}})</span><br>
+                {{end}}
+              </td>
+              <td>
+                {{template "badge" (dict "Status" .Status "Lang" $.Lang "Label" (cond (eq .Status "REVOKED") (statusLabel $.Lang "CANCELLED") ""))}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      {{if gt .TotalPages 1}}
+      <nav role="navigation" aria-label="{{T .Lang "public.services.pagination_aria"}}" style="display:flex; justify-content:center; gap:8px; margin:24px 0;">
+        <a href="?{{.QueryString}}&page={{.PrevPage}}" style="padding:6px 12px; text-decoration:none; border:1px solid #ccc; border-radius:4px; font-size:13px; {{if le .CurrentPage 1}}opacity:0.5; pointer-events:none;{{end}}">{{T .Lang "public.services.previous"}}</a>
+        {{range .Pages}}
+          <a href="?{{$.QueryString}}&page={{.Number}}" style="padding:6px 12px; text-decoration:none; border:1px solid #ccc; border-radius:4px; font-size:13px; {{if .IsCurrent}}background:#00057B; color:#fff; font-weight:700;{{end}}" {{if .IsCurrent}}aria-current="page"{{end}}>{{.Number}}</a>
+        {{end}}
+        <a href="?{{.QueryString}}&page={{.NextPage}}" style="padding:6px 12px; text-decoration:none; border:1px solid #ccc; border-radius:4px; font-size:13px; {{if ge .CurrentPage .TotalPages}}opacity:0.5; pointer-events:none;{{end}}">{{T .Lang "public.services.next"}}</a>
+      </nav>
+      {{end}}
+      {{end}}
+    </section>
+  </div>
+</div>
+{{end}}

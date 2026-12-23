@@ -1,0 +1,50 @@
+{
+  "README.md": {
+    "origin": "pkg/dcqlcheck/vector_test.go (documentation of vector 001)",
+    "sha256": "3ec1361db7fad65474518ad031cb7ebb7213cfc2f8390df86fa09fc6cc13f817"
+  },
+  "ca-root-wrpac.pem": {
+    "origin": "\u003cREGISTRAR_CA_DIR\u003e/certs/ca-root-wrpac-v1.pem (crypto.CALoader.WRPACCA.RootCert)",
+    "sha256": "b8486bd50215d46f67b31be2c1b782c2272426de1e096d7eba183e572956c1b7"
+  },
+  "ca-wrpac.crl": {
+    "origin": "\u003cREGISTRAR_CA_DIR\u003e/crl/ca-wrpac.crl",
+    "sha256": "22acad9836451707e88c8f4de4ad282aa9d0622b8b23811ae82ca289f3557aac"
+  },
+  "ca-wrpac.pem": {
+    "origin": "\u003cREGISTRAR_CA_DIR\u003e/certs/ca-wrpac-v1.pem (crypto.CALoader.WRPACCA.Certificate)",
+    "sha256": "49f445ba83be99d349f82e1fdab5c7d527bea36de21dafb60d5d2167b468e9e0"
+  },
+  "chain.pem": {
+    "origin": "crypto.CALoader.WRPRCSigner (Chain [wrprc-signer-v2, ca-wrprc-signer-v1] + RootCert ca-root-wrprc-v1)",
+    "sha256": "d426338bc2511a68f2884b3eb4cd52ad0b3a62c6f3cfe0da7c5469a0f7462af5"
+  },
+  "dcql-cases.json": {
+    "origin": "pkg/dcqlcheck/vector_test.go (15 DCQL query cases)",
+    "sha256": "1beffffe56922180c7bd69a9f780402cf80bbfa6c9be6e071f546a6e40897141"
+  },
+  "status-list.jwt": {
+    "origin": "issuance.Service.GetStatusList (signed by wrprc-statuslist-signer-v1)",
+    "sha256": "a0c6c17778c8e427ef3f871ae8df1b32a31786f173d426a0bbccde3ee1771385"
+  },
+  "wrpac.pem": {
+    "origin": "issuance.Service.ApplyAcceptedRequest -\u003e crypto.IssueWRPAC (issued by ca-wrpac-v1)",
+    "sha256": "9c01061bff96c93bf8d7725927bbb21712f7bf325037f451ae45a67fa347bab2"
+  },
+  "wrprc-index0.jwt": {
+    "origin": "issuance.Service.ApplyAcceptedRequest (req2) -\u003e crypto.SignWRPRCJWS (signed by wrprc-signer-v2)",
+    "sha256": "2557c0ab46e2aa5607c64a71d6f77417b171e619899b1f46e7e9047c36c21e2e"
+  },
+  "wrprc-index0.payload.json": {
+    "origin": "python decode_jwt(wrprc-index0.jwt)",
+    "sha256": "8a1fdcac71bc1a52500ff26f918da23f11c156762ffd8213097431cbe33b1dc5"
+  },
+  "wrprc.jwt": {
+    "origin": "issuance.Service.ApplyAcceptedRequest (req) -\u003e crypto.SignWRPRCJWS (signed by wrprc-signer-v2)",
+    "sha256": "a811285551b806c142240c6d5eb96c4b7b1e65ee6fc0a6eebb5c9e4109289efb"
+  },
+  "wrprc.payload.json": {
+    "origin": "python decode_jwt(wrprc.jwt)",
+    "sha256": "6664b2e52e529a1b51da5a09403a7ba8b68d9c091aba55a1dfe59ab806805a9e"
+  }
+}

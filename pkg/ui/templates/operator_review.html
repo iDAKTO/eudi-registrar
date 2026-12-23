@@ -1,0 +1,683 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "operator.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a href="/operator?lang={{.Lang}}">{{T .Lang "operator.common.breadcrumb_queue"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "operator.instruction.breadcrumb_current" .Request.RequestID}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-3">
+    <div class="col-12 col-md-8">
+      <div class="mb-1">
+        {{template "badge" (dict "Variant" "info" "Label" (T .Lang "operator.instruction.badge"))}}
+      </div>
+      <h1 style="font-size:26px; margin:0 0 8px;">
+        {{T .Lang "operator.instruction.title" .Request.RequestID}}
+        {{if eq .Request.Status "UNDER_REVIEW"}}
+          {{template "badge" (dict "Variant" "info" "Label" (statusLabel .Lang .Request.Status))}}
+        {{else if eq .Request.Status "INFO_REQUIRED"}}
+          {{template "badge" (dict "Variant" "warning" "Label" (statusLabel .Lang .Request.Status))}}
+        {{else if eq .Request.Status "ACCEPTED"}}
+          {{template "badge" (dict "Variant" "success" "Label" (statusLabel .Lang .Request.Status))}}
+        {{else if eq .Request.Status "REFUSED"}}
+          {{template "badge" (dict "Variant" "danger" "Label" (statusLabel .Lang .Request.Status))}}
+        {{else}}
+          {{template "badge" (dict "Label" (statusLabel .Lang .Request.Status))}}
+        {{end}}
+      </h1>
+      <p class="lead text-muted mb-0">
+        {{.Request.Proposed.LegalName}} ({{.Request.Proposed.Identifier}}) • {{T .Lang "operator.instruction.submitted_by" .Request.SubmittedBy}}
+      </p>
+    </div>
+
+    <!-- Alerts and deadline -->
+    <div class="col-12 col-md-4">
+      <div class="card p-2" style="background:#f8fafc;">
+        <div class="grid-row grid-row--middle">
+          <div class="col-6">
+            <div class="text-xs text-muted">{{T .Lang "operator.instruction.deadline_label"}}</div>
+            <div class="text-bold" style="color:{{if eq .Urgency "OVERDUE"}}#b91c1c{{else if eq .Urgency "URGENT"}}#b45309{{else}}#0369a1{{end}};">
+              {{if eq .Urgency "OVERDUE"}}{{T .Lang "operator.instruction.overdue"}}{{else}}{{TN .Lang "operator.instruction.days_left" .DaysRemaining}}{{end}}
+            </div>
+          </div>
+          <div class="col-6" style="border-left:1px solid #e2e8f0; padding-left:12px;">
+            <div class="text-xs text-muted">{{T .Lang "operator.instruction.operator_label"}}</div>
+            <div class="text-bold text-sm">
+              {{if .Request.AssignedTo}}👤 {{.Request.AssignedTo}}{{else}}<span class="text-muted" style="font-style:italic;">{{T .Lang "operator.common.unassigned"}}</span>{{end}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{if .SuccessMsg}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-3" "Message" .SuccessMsg)}}
+  {{end}}
+
+  {{if .ErrorMsg}}
+  {{template "alert" (dict "Type" "danger" "Class" "mb-3" "Message" .ErrorMsg)}}
+  {{end}}
+
+  {{if .HeldReason}}
+  {{template "alert" (dict "Type" "warning" "Class" "mb-3" "Title" (T .Lang "operator.instruction.held_title") "Message" (T .Lang "operator.instruction.held_text" .HeldReason))}}
+  {{end}}
+
+  {{if .HasVersionConflict}}
+  <div class="card p-3 mb-3" style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #ef4444; border-radius:6px;">
+    <h3 style="font-size:16px; margin:0 0 6px; color:#b91c1c;">{{T .Lang "operator.instruction.conflict_title"}}</h3>
+    <p class="text-sm mb-2" style="color:#7f1d1d;">
+      {{T .Lang "operator.instruction.conflict_text" .ConflictMessage}}
+    </p>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <form action="/operator/requests/{{.Request.RequestID}}/sync-version" method="POST" style="margin:0;" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <button type="submit" class="btn" style="background:#0284c7; color:#fff; border:none; padding:6px 14px; border-radius:4px; font-weight:600; cursor:pointer; font-size:13px;">
+          {{if .ExistingWRP}}{{T .Lang "operator.instruction.sync_version" .ExistingWRP.Version}}{{else}}{{T .Lang "operator.instruction.sync_version_current"}}{{end}}
+        </button>
+      </form>
+      <form action="/operator/requests/{{.Request.RequestID}}/delete" method="POST" data-confirm="{{T .Lang "operator.instruction.abandon_conflict_confirm"}}" style="margin:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <input class="input" type="text" name="reason" required maxlength="1000" aria-label="{{T .Lang "operator.instruction.abandon_reason_label"}}" placeholder="{{T .Lang "operator.instruction.abandon_reason_label"}}" style="min-width:min(260px,100%);">
+        <button type="submit" class="btn" style="background:#fff; color:#b91c1c; border:1px solid #fca5a5; padding:6px 14px; border-radius:4px; font-weight:600; cursor:pointer; font-size:13px;">
+          {{T .Lang "operator.instruction.abandon_button"}}
+        </button>
+      </form>
+    </div>
+  </div>
+  {{end}}
+
+  <!-- Two-column layout -->
+  <div class="grid-row grid-row--gutters">
+
+    <!-- LEFT COLUMN: REQUEST CONTENT AND IDENTITY BLOCK DIFF -->
+    <div class="col-12 col-md-6 mb-3">
+
+      <!-- Verifiable identity block -->
+      <div class="card p-3 mb-3">
+        <div style="display:flex; justify-content:space-between; align-items:center;" class="mb-2">
+          <h2 style="font-size:18px; margin:0;">{{T .Lang "operator.instruction.identity_title"}}</h2>
+          {{template "badge" (dict "Variant" "info" "Label" (T .Lang "operator.instruction.identity_badge"))}}
+        </div>
+
+        {{if .ExistingWRP}}
+        <!-- Diff view for a modification -->
+        <p class="text-sm text-muted mb-2">
+          {{T .Lang "operator.instruction.diff_intro" .ExistingWRP.Version}}
+        </p>
+        {{range .DiffFields}}
+        <div class="card p-2 mb-1" style="background:#f8fafc;">
+          <div class="text-xs text-bold text-muted mb-1">
+            {{.Label}} {{if .IsChanged}}<span style="color: #b45309;">{{T $.Lang "operator.instruction.diff_modified"}}</span>{{end}}
+          </div>
+          {{if .IsChanged}}
+          <div class="text-sm" style="color: #ef4444; text-decoration: line-through;">- {{.OldVal}}</div>
+          <div class="text-sm text-bold" style="color: #15803d;">+ {{.NewVal}}</div>
+          {{else}}
+          <div class="text-sm">{{.NewVal}}</div>
+          {{end}}
+        </div>
+        {{end}}
+
+        {{else}}
+        <!-- Creation view -->
+        <div class="table-container mb-0">
+          <table class="table">
+            <tbody>
+              <tr>
+                <td class="text-bold" style="width: 35%;">{{T .Lang "operator.common.company_name"}}</td>
+                <td>
+                  <div class="text-bold">{{.Request.Proposed.LegalName}}</div>
+                  {{if .Request.Proposed.TradeName}}
+                  <div class="text-xs text-muted">{{T .Lang "operator.common.trade_name" .Request.Proposed.TradeName}}</div>
+                  {{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.identifiers"}}</td>
+                <td>
+                  {{range .Request.Proposed.Identifiers}}
+                  <code>{{.Type}}: {{.Value}}</code><br>
+                  {{else}}
+                  <code>{{.Request.Proposed.Identifier}}</code>
+                  {{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.instruction.row_country_psb"}}</td>
+                <td>
+                  {{country .Lang .Request.Proposed.Country}} • {{if .Request.Proposed.IsPSB}}<span style="color:#0369a1; font-weight:700;">{{T .Lang "operator.instruction.psb_yes"}}</span>{{else}}<span class="text-muted">{{T .Lang "operator.instruction.psb_no"}}</span>{{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.instruction.row_official_url"}}</td>
+                <td>
+                  {{if .Request.Proposed.URL}}<a href="{{.Request.Proposed.URL}}" class="url-wrap" target="_blank" rel="noopener">{{.Request.Proposed.URL}} ↗</a>{{with asciiForm .Request.Proposed.URL}} <code>{{.}}</code>{{end}}{{else}}<span class="text-muted">—</span>{{end}}
+                </td>
+              </tr>
+              {{if .Request.Proposed.LegalRepresentative}}
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.legal_representative"}}</td>
+                <td>
+                  <strong>{{.Request.Proposed.LegalRepresentative.Name}}</strong> ({{.Request.Proposed.LegalRepresentative.Role}})<br>
+                  <span class="text-xs text-muted">{{.Request.Proposed.LegalRepresentative.Email}} • {{.Request.Proposed.LegalRepresentative.Phone}}</span>
+                </td>
+              </tr>
+              {{end}}
+              {{if .Request.Proposed.Contact}}
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.electronic_contact"}}</td>
+                <td>
+                  {{.Request.Proposed.Contact.Email}}{{with asciiForm .Request.Proposed.Contact.Email}} <code>{{.}}</code>{{end}} • {{.Request.Proposed.Contact.Phone}}
+                </td>
+              </tr>
+              {{end}}
+              {{with certAddresses .Request.Proposed}}
+              <tr>
+                <td class="text-bold">{{T $.Lang "operator.common.cert_addresses_title"}}<br><span class="text-xs text-muted" style="font-weight:400;">{{T $.Lang "operator.common.cert_addresses_hint"}}</span></td>
+                <td>
+                  {{range .}}<div class="text-xs"><span class="text-muted">{{if .Service}}{{T $.Lang .Key .Service}}{{else}}{{T $.Lang .Key}}{{end}} :</span> {{.Value}}{{if .Signed}} <code>{{.Signed}}</code>{{end}}{{if .LeftOut}} <em>({{T $.Lang "operator.common.cert_addr_left_out"}})</em>{{end}}</div>{{end}}
+                </td>
+              </tr>
+              {{end}}
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.instruction.row_art_6_3_d"}}</td>
+                <td>
+                  {{if .Request.Proposed.NoOtherNationalRegistration}}
+                  <span class="text-bold" style="color: #15803d;">{{T .Lang "operator.instruction.sworn_ok"}}</span>
+                  {{else}}
+                  <span class="text-bold" style="color: #b91c1c;">{{T .Lang "operator.instruction.sworn_missing"}}</span>
+                  {{end}}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {{end}}
+
+      </div>
+
+      <!-- Services & usages (greyed section, transparency declaration) -->
+      <div class="card p-3 mb-3" style="background:#f8fafc; opacity: 0.9;">
+        <div class="p-2 mb-2" style="background:#f0f9ff; border-radius:4px;">
+          <p class="text-xs mb-0">
+            {{T .Lang "operator.instruction.transparency_note"}}
+          </p>
+        </div>
+
+        <h3 style="font-size:16px; margin:0 0 8px;">{{T .Lang "operator.instruction.services_title" (len .Request.Proposed.Services)}}</h3>
+        {{range .Request.Proposed.Services}}
+        <div class="card p-2 mb-2" style="background:#fff;">
+          <div class="grid-row grid-row--middle mb-1">
+            <div class="col-12 col-sm-8">
+              <strong>{{.ServiceTradeName}}</strong> <code class="text-xs">({{.ServiceIdentifier}})</code>
+            </div>
+            <div class="col-12 col-sm-4 text-right">
+              {{range .Entitlements}}
+              <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#f1f5f9; border-radius:4px; margin-right:4px;" title="{{.}}">{{TrEntitlement $.Lang .}}</span>
+              {{end}}
+            </div>
+          </div>
+
+          {{range .IntendedUses}}
+          <div class="p-2 mb-1" style="background:#f8fafc; border-left:3px solid #00057B; border-radius:4px;">
+            <p class="text-sm text-bold mb-1">
+              {{T $.Lang "operator.instruction.purpose" (pickLang $.Lang .Purpose)}}
+            </p>
+            <p class="text-xs text-muted mb-1">
+              {{T $.Lang "operator.instruction.policy_label"}} <a href="{{.PrivacyPolicy.PolicyURI}}" class="url-wrap" target="_blank" rel="noopener">{{.PrivacyPolicy.PolicyURI}}</a>
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              {{range .Credentials}}
+              <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#e2e8f0; border-radius:4px;">{{TN $.Lang "operator.instruction.credential_claims" (len .Claims) .Format .Type}}</span>
+              {{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+
+      <!-- Domain name control check (WRPAC SAN) -->
+      <div class="card p-3 mb-3" style="background:#ffffff; border:1.5px solid #00057B;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="font-size:16px; margin:0; color:#00057B;">
+              {{T .Lang "operator.instruction.domains_title"}}
+            </h3>
+            <p class="text-xs text-muted mb-0">
+              {{T .Lang "operator.instruction.domains_hint"}}
+            </p>
+          </div>
+          {{if and (ne .Request.Status "ACCEPTED") (ne .Request.Status "REFUSED")}}
+          <form method="POST" action="/operator/requests/{{.Request.RequestID}}/domains/verify" style="margin:0;" data-single-submit>
+            <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+            <button type="submit" class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; gap:6px;">
+              {{T .Lang "operator.instruction.check_dns_button"}}
+            </button>
+          </form>
+          {{end}}
+        </div>
+
+        {{if eq (len .Request.DomainValidations) 0}}
+        <p class="text-xs text-muted mb-0" style="font-style:italic;">
+          {{T .Lang "operator.instruction.no_domains"}}
+        </p>
+        {{else}}
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+          {{range .Request.DomainValidations}}
+          <div class="card p-2" style="background:{{if or (eq .Status "verified") (eq .Status "manual_override")}}#f0fdf4{{else}}#fffbeb{{end}}; border:1px solid {{if or (eq .Status "verified") (eq .Status "manual_override")}}#86efac{{else}}#fde68a{{end}}; border-radius:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+              <div>
+                <strong style="font-size:13px; font-family:monospace; color:#00057B;">{{.Domain}}</strong>
+                {{if eq .Status "verified"}}
+                  <span class="badge" style="background:#dcfce7; color:#166534; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600; margin-left:6px;">
+                    ✓ DNS TXT
+                  </span>
+                {{else if eq .Status "manual_override"}}
+                  <span class="badge" style="background:#dcfce7; color:#166534; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600; margin-left:6px;">
+                    {{T $.Lang "operator.instruction.domain_exemption"}}
+                  </span>
+                {{else}}
+                  <span class="badge" style="background:#fef3c7; color:#92400e; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600; margin-left:6px;">
+                    {{T $.Lang "operator.instruction.domain_pending"}}
+                  </span>
+                {{end}}
+              </div>
+              {{if or (eq .Status "verified") (eq .Status "manual_override")}}
+                {{if .VerifiedBy}}
+                <span class="text-xs text-muted">
+                  {{if eq .VerifiedBy "previously_registered"}}{{T $.Lang "operator.instruction.verified_previously"}}{{else if .VerifiedAt}}{{T $.Lang "operator.instruction.verified_by_on" .VerifiedBy (datetime $.Lang .VerifiedAt)}}{{else}}{{T $.Lang "operator.instruction.verified_by" .VerifiedBy}}{{end}}
+                </span>
+                {{end}}
+              {{end}}
+            </div>
+
+            {{if or (eq .Status "verified") (eq .Status "manual_override")}}
+              {{if .Comment}}
+              <p class="text-xs mb-0 mt-1" style="color:#166534;">
+                <em>{{T $.Lang "operator.common.reason" .Comment}}</em>
+              </p>
+              {{end}}
+            {{else}}
+              <div class="mt-2 text-xs" style="color:#451a03; background:#fff; padding:6px 8px; border-radius:4px; border:1px dashed #f59e0b;">
+                <div>{{T $.Lang "operator.instruction.dns_record_required"}}</div>
+                <code style="word-break:break-all; font-weight:600; color:#b45309;">{{.TXTRecord}} IN TXT "{{.ExpectedTXT}}"</code>
+              </div>
+
+              {{if and (ne $.Request.Status "ACCEPTED") (ne $.Request.Status "REFUSED")}}
+              <details class="mt-2">
+                <summary style="font-size:11px; font-weight:600; color:#b45309; cursor:pointer;">
+                  {{T $.Lang "operator.instruction.grant_exemption"}}
+                </summary>
+                <form method="POST" action="/operator/requests/{{$.Request.RequestID}}/domains/override" class="mt-2" data-single-submit>
+                  <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                  <input type="hidden" name="domain" value="{{.Domain}}">
+                  <div style="display:flex; gap:6px;">
+                    <input type="text" name="comment" required placeholder="{{T $.Lang "operator.instruction.exemption_placeholder"}}" class="input input--sm" style="flex:1; font-size:11px;">
+                    <button type="submit" class="btn btn-secondary btn-sm" style="font-size:11px; padding:4px 8px;">
+                      {{T $.Lang "operator.instruction.validate"}}
+                    </button>
+                  </div>
+                </form>
+              </details>
+              {{end}}
+            {{end}}
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+
+        <!-- Domain changes by the operator during review -->
+        {{if and (ne .Request.Status "ACCEPTED") (ne .Request.Status "REFUSED")}}
+        <details class="mt-3" style="border-top:1px dashed #cbd5e1; padding-top:8px;">
+          <summary style="font-size:12px; font-weight:700; color:#00057B; cursor:pointer;">
+            {{T .Lang "operator.instruction.edit_domains_summary"}}
+          </summary>
+          {{range .Request.Proposed.Services}}
+          <form method="POST" action="/operator/requests/{{$.Request.RequestID}}/domains" class="card p-2 mt-2" style="background:#f8fafc; border:1px solid #e2e8f0;" data-single-submit>
+            <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+            <input type="hidden" name="service_id" value="{{.ServiceIdentifier}}">
+            <div class="text-xs text-bold mb-1" style="color:#00057B;">
+              {{T $.Lang "operator.instruction.service_label" .ServiceTradeName .ServiceIdentifier}}
+            </div>
+            <div class="mb-2">
+              <label class="text-xs text-muted mb-1" style="display:block;">
+                {{T $.Lang "operator.common.dns_names_label"}}
+              </label>
+              <input type="text" class="input input--sm" name="dns_names" style="font-family:monospace; font-size:12px;" placeholder="{{T $.Lang "operator.instruction.dns_placeholder"}}" value="{{range $i, $d := .DNSNames}}{{if gt $i 0}}, {{end}}{{$d}}{{end}}">
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" name="comment" placeholder="{{T $.Lang "operator.instruction.change_reason_placeholder"}}" class="input input--sm" style="flex:1; font-size:11px;">
+              <button type="submit" class="btn btn-secondary btn-sm" style="white-space:nowrap; font-size:11px;">
+                {{T $.Lang "operator.instruction.save_domains"}}
+              </button>
+            </div>
+          </form>
+          {{end}}
+        </details>
+        {{end}}
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: REVIEW, CHECKS AND DECISION -->
+    <div class="col-12 col-md-6 mb-3">
+
+      <!-- 1. Automatic check results -->
+      <div class="card p-3 mb-3">
+        <h3 style="font-size:16px; margin:0 0 12px;">{{T .Lang "operator.instruction.checks_title"}}</h3>
+        <div>
+          {{range .Checks}}
+          <div class="card p-2 mb-2" style="background:#f8fafc;">
+            <div class="grid-row grid-row--middle">
+              <div class="col-10" style="min-width:0; overflow-wrap:anywhere;">
+                <span class="text-bold text-sm">
+                  {{if eq .Result "PASS"}}✅{{else if eq .Result "WARN"}}⚠️{{else}}❌{{end}} {{TOr $.Lang (printf "operator.check.%s" .ID) .Title}}
+                </span>
+                {{if .Detail}}
+                <p class="text-xs text-muted mb-0 mt-1">{{.Detail}}</p>
+                {{end}}
+              </div>
+              <div class="col-2 text-right">
+                {{if .Blocking}}
+                {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "operator.instruction.blocking"))}}
+                {{end}}
+              </div>
+            </div>
+          </div>
+          {{end}}
+        </div>
+      </div>
+
+      <!-- 2. Mandate / supporting documents viewer -->
+      <div class="card p-3 mb-3">
+        <div class="grid-row grid-row--middle mb-2">
+          <div class="col-8">
+            <h3 style="font-size:16px; margin:0;">{{T .Lang "operator.instruction.mandate_title"}}</h3>
+          </div>
+          <div class="col-4 text-right">
+            {{if eq .MandateView "download"}}
+            {{template "link-button" (dict "Href" (printf "/operator/requests/%s/mandate" .Request.RequestID) "Variant" "secondary" "Size" "sm" "Label" (T .Lang "operator.instruction.mandate_download"))}}
+            {{else if eq .MandateView "image"}}
+            {{template "link-button" (dict "Href" (printf "/operator/requests/%s/mandate" .Request.RequestID) "Variant" "secondary" "Size" "sm" "Target" "_blank" "Label" (T .Lang "operator.instruction.mandate_show"))}}
+            {{else}}
+            {{template "link-button" (dict "Href" (printf "/operator/requests/%s/mandate" .Request.RequestID) "Variant" "secondary" "Size" "sm" "Target" "_blank" "Label" (T .Lang "operator.instruction.full_screen"))}}
+            {{end}}
+          </div>
+        </div>
+        {{if eq .MandateView "download"}}
+        <p class="text-sm mb-0" style="border: 1px solid #e2e8f0; border-radius: 4px; padding: 12px;">{{T .Lang "operator.instruction.mandate_download_text"}}</p>
+        {{else if eq .MandateView "image"}}
+        <p class="text-sm mb-0" style="border: 1px solid #e2e8f0; border-radius: 4px; padding: 12px;">{{T .Lang "operator.instruction.mandate_image_text"}}</p>
+        {{else}}
+        <div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+          <iframe src="/operator/requests/{{.Request.RequestID}}/mandate" sandbox="" referrerpolicy="no-referrer" style="width: 100%; height: 260px; border: none; background: #fff;" title="{{T .Lang "operator.instruction.mandate_iframe_title"}}"></iframe>
+        </div>
+        {{end}}
+        <p class="text-xs text-muted mt-2 mb-0">
+          {{T .Lang "operator.instruction.mandate_hint"}}
+        </p>
+      </div>
+
+      <!-- 3. Regulatory verification grid (decision form) -->
+      <div class="card p-3 mb-3">
+        <h3 style="font-size:16px; margin:0 0 4px;">{{T .Lang "operator.instruction.grid_title"}}</h3>
+        <p class="text-xs text-muted mb-3">
+          {{if or (eq .Request.Type "UPDATE_TRANSPARENCY") (and .ExistingWRP (not .HasIdentityDiff))}}{{T .Lang "operator.instruction.grid_intro_change"}}{{else}}{{T .Lang "operator.instruction.grid_intro" (cond .HasAnnex3Entitlement 8 7)}}{{end}}
+        </p>
+
+        <form id="decisionForm" action="/operator/requests/{{.Request.RequestID}}/decision" method="POST" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+          <fieldset style="border:none; padding:0; margin:0 0 16px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              {{$isTransparencyOnly := or (eq .Request.Type "UPDATE_TRANSPARENCY") (and .ExistingWRP (not .HasIdentityDiff))}}
+              {{$version := 1}}{{if .ExistingWRP}}{{$version = .ExistingWRP.Version}}{{end}}
+              {{if $isTransparencyOnly}}
+              <div class="card p-2 mb-2" style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:6px;">
+                <span class="text-xs text-bold" style="color:#166534; display:block; margin-bottom:4px;">
+                  {{T .Lang "operator.instruction.preexisting_title" $version}}
+                </span>
+                <span class="text-xs" style="color:#1e293b; display:block;">
+                  {{T .Lang "operator.instruction.preexisting_validated" .ExistingWRPValidatedDate .ExistingWRPOperator .OriginRequestID}}
+                </span>
+                <span class="text-xs text-muted" style="display:block; margin-top:2px;">
+                  {{T .Lang "operator.instruction.preexisting_note"}}
+                </span>
+              </div>
+              {{end}}
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_legal_name" id="chk-v1" class="verify-check" {{if or $isTransparencyOnly (eq .Request.Status "ACCEPTED")}}checked disabled{{end}} style="margin-top:3px;">
+                {{if $isTransparencyOnly}}<input type="hidden" name="check_legal_name" value="1">{{end}}
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_1"}} {{if $isTransparencyOnly}}<span class="text-xs" style="color:#16a34a; font-weight:600;">{{T $.Lang "operator.instruction.prevalidated" $.ExistingWRPValidatedDate $.ExistingWRPOperator $version}}</span>{{end}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_identifiers" id="chk-v2" class="verify-check" {{if or $isTransparencyOnly (eq .Request.Status "ACCEPTED")}}checked disabled{{end}} style="margin-top:3px;">
+                {{if $isTransparencyOnly}}<input type="hidden" name="check_identifiers" value="1">{{end}}
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_2" deployment.CountryCode}} {{if $isTransparencyOnly}}<span class="text-xs" style="color:#16a34a; font-weight:600;">{{T $.Lang "operator.instruction.prevalidated" $.ExistingWRPValidatedDate $.ExistingWRPOperator $version}}</span>{{end}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_url" id="chk-v3" class="verify-check" {{if or $isTransparencyOnly (eq .Request.Status "ACCEPTED")}}checked disabled{{end}} style="margin-top:3px;">
+                {{if $isTransparencyOnly}}<input type="hidden" name="check_url" value="1">{{end}}
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_3"}} {{if $isTransparencyOnly}}<span class="text-xs" style="color:#16a34a; font-weight:600;">{{T $.Lang "operator.instruction.prevalidated" $.ExistingWRPValidatedDate $.ExistingWRPOperator $version}}</span>{{end}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_mandate" id="chk-v4" class="verify-check" {{if or $isTransparencyOnly (eq .Request.Status "ACCEPTED")}}checked disabled{{end}} style="margin-top:3px;">
+                {{if $isTransparencyOnly}}<input type="hidden" name="check_mandate" value="1">{{end}}
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_4"}} {{if $isTransparencyOnly}}<span class="text-xs" style="color:#16a34a; font-weight:600;">{{T $.Lang "operator.instruction.prevalidated" $.ExistingWRPValidatedDate $.ExistingWRPOperator $version}}</span>{{end}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_entitlements" id="chk-v5" class="verify-check" {{if eq .Request.Status "ACCEPTED"}}checked disabled{{end}} style="margin-top:3px;">
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_5"}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_intermediary" id="chk-v6" class="verify-check" {{if eq .Request.Status "ACCEPTED"}}checked disabled{{end}} style="margin-top:3px;">
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_6"}}</span>
+              </label>
+
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_no_other_registration" id="chk-v7" class="verify-check" {{if or $isTransparencyOnly (eq .Request.Status "ACCEPTED")}}checked disabled{{end}} style="margin-top:3px;">
+                {{if $isTransparencyOnly}}<input type="hidden" name="check_no_other_registration" value="1">{{end}}
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_7"}} {{if $isTransparencyOnly}}<span class="text-xs" style="color:#16a34a; font-weight:600;">{{T $.Lang "operator.instruction.prevalidated" $.ExistingWRPValidatedDate $.ExistingWRPOperator $version}}</span>{{end}}</span>
+              </label>
+
+              {{if .HasAnnex3Entitlement}}
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+                <input type="checkbox" name="check_annex3_status" id="chk-v8" class="verify-check" {{if eq .Request.Status "ACCEPTED"}}checked disabled{{end}} style="margin-top:3px;">
+                <span class="text-sm">{{T .Lang "operator.instruction.criterion_8"}}</span>
+              </label>
+              {{end}}
+            </div>
+          </fieldset>
+
+          {{if .MeasuredUses}}
+          <fieldset class="card p-3 mb-3" style="border-left:4px solid #b45309; background:#fffbeb;">
+            <legend style="font-weight:700; font-size:15px; padding:0 6px;">{{T .Lang "operator.instruction.measure_title"}}</legend>
+            <p class="text-sm mb-2">{{if eq .MeasureCase "withheld"}}{{T .Lang "operator.instruction.measure_intro_withheld"}}{{else if eq .MeasureCase "mixed"}}{{T .Lang "operator.instruction.measure_intro_mixed"}}{{else}}{{T .Lang "operator.instruction.measure_intro"}}{{end}}</p>
+            {{range .MeasuredUses}}
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; margin-bottom:8px;">
+              <input type="checkbox" name="confirm_measure" value="{{.ID}}" class="verify-check" style="margin-top:3px;">
+              <span class="text-sm">
+                {{if .Withheld}}{{if .Use}}{{if .Intermediary}}{{T $.Lang "operator.instruction.measure_accept_withheld_intermediary" .Use .Service .Intermediary}}{{else}}{{T $.Lang "operator.instruction.measure_accept_withheld" .Use .Service}}{{end}}{{else}}{{if .Intermediary}}{{T $.Lang "operator.instruction.measure_accept_withheld_provider_intermediary" .Service .Intermediary}}{{else}}{{T $.Lang "operator.instruction.measure_accept_withheld_provider" .Service}}{{end}}{{end}}{{else if .Use}}{{if .Intermediary}}{{T $.Lang "operator.instruction.measure_confirm_intermediary" .Use .Service .Intermediary}}{{else}}{{T $.Lang "operator.instruction.measure_confirm" .Use .Service}}{{end}}{{else}}{{if .Intermediary}}{{T $.Lang "operator.instruction.measure_confirm_provider_intermediary" .Service .Intermediary}}{{else}}{{T $.Lang "operator.instruction.measure_confirm_provider" .Service}}{{end}}{{end}}<br>
+                {{if .Changed}}<span class="text-xs" style="display:block; font-weight:600;">{{T $.Lang "operator.instruction.measure_changed_note"}}</span>{{end}}
+                <span class="text-xs text-muted">{{if .WithdrawnUse}}{{T $.Lang "operator.instruction.measure_detail" .WithdrawnUse .WithdrawnService .WithdrawnAt .WithdrawnBy .Reason}}{{else}}{{T $.Lang "operator.instruction.measure_detail_provider" .WithdrawnService .WithdrawnAt .WithdrawnBy .Reason}}{{end}}</span>
+              </span>
+            </label>
+            {{if .Fields}}
+            <div class="table-container mb-2">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{T $.Lang "operator.wrp.lift_col_field"}}</th>
+                    <th scope="col">{{T $.Lang "operator.wrp.lift_col_to_sign"}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{range .Fields}}
+                  <tr>
+                    <th scope="row">{{T $.Lang (printf "operator.wrp.lift_field.%s" .Key)}}</th>
+                    <td class="text-sm" style="word-break:break-word;">{{.ToSign}}</td>
+                  </tr>
+                  {{end}}
+                </tbody>
+              </table>
+            </div>
+            {{end}}
+            {{end}}
+          </fieldset>
+          {{end}}
+
+          <!-- Preview of the effect of acceptance -->
+          <div class="card p-3 mb-3" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+            <h4 style="font-size:15px; margin:0 0 4px;">{{T .Lang "operator.instruction.preview_title"}}</h4>
+            {{if .MeasuredUses}}
+            <p class="text-xs mb-0">{{if eq .MeasureCase "withheld"}}{{T .Lang "operator.instruction.preview_measure_withheld"}}{{else if eq .MeasureCase "mixed"}}{{T .Lang "operator.instruction.preview_measure_mixed"}}{{else}}{{T .Lang "operator.instruction.preview_measure"}}{{end}}</p>
+            {{else}}
+            <p class="text-xs mb-0">
+              {{T .Lang "operator.instruction.preview_wrpac" .Trust.WRPACCACN}}<br>
+              {{TN .Lang "operator.instruction.preview_wrprc" (len .Request.Proposed.Services) .Trust.WRPRCSignerCN}}
+            </p>
+            {{end}}
+          </div>
+
+          <!-- Decision: three submit buttons, each carrying its own action. The reason and the request for
+               documents have their own text area, opened with the button that sends it. -->
+          {{if and (ne .Request.Status "ACCEPTED") (ne .Request.Status "REFUSED") (not .HasVersionConflict)}}
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start;">
+            <!-- Implicit submission (Enter in a field) presses the first submit button of the form. This one
+                 carries no action, so the server answers that no decision was made. -->
+            <button type="submit" tabindex="-1" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none;"></button>
+            <button type="submit" id="btnAccept" name="action" value="ACCEPT" class="btn" data-confirm="{{if .MeasuredUses}}{{if eq .MeasureCase "withheld"}}{{T .Lang "operator.instruction.accept_confirm_measure_withheld" .Request.Proposed.LegalName}}{{else if eq .MeasureCase "mixed"}}{{T .Lang "operator.instruction.accept_confirm_measure_mixed" .Request.Proposed.LegalName}}{{else}}{{T .Lang "operator.instruction.accept_confirm_measure" .Request.Proposed.LegalName}}{{end}}{{else if not .ExistingWRP}}{{T .Lang "operator.instruction.accept_confirm" .Request.Proposed.LegalName}}{{else if $isTransparencyOnly}}{{T .Lang "operator.instruction.accept_confirm_uses" .Request.Proposed.LegalName}}{{else}}{{T .Lang "operator.instruction.accept_confirm_update" .Request.Proposed.LegalName}}{{end}}" style="padding:8px 16px; background:#15803d; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer;">
+              {{T .Lang "operator.js.accept_ready"}}
+            </button>
+            <details id="supplementBox" class="decision-box" style="flex:1 1 320px;"{{if eq .RetainedBox "supplement"}} open{{end}}>
+              <summary class="btn" style="padding:8px 16px; background:#f1f5f9; color:#00057B; border:1px solid #ccc; border-radius:4px; font-weight:600; cursor:pointer; display:inline-block;">{{T .Lang "operator.instruction.request_documents"}}</summary>
+              <div class="input-group mb-3 mt-2">
+                <label class="label" for="txt-supplement">{{T .Lang "operator.instruction.supplement_label"}}</label>
+                <textarea class="textarea" name="supplement_message" id="txt-supplement" form="supplementForm" required rows="3" placeholder="{{T .Lang "operator.instruction.supplement_placeholder"}}">{{if eq .RetainedBox "supplement"}}{{.RetainedText}}{{end}}</textarea>
+              </div>
+              <button type="submit" id="btnSupplement" name="action" value="SUPPLEMENT" form="supplementForm" class="btn" data-confirm="{{T .Lang "operator.instruction.supplement_confirm" .Request.Proposed.LegalName}}" style="padding:8px 16px; background:#00057B; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer;">{{T .Lang "operator.js.send_supplement"}}</button>
+            </details>
+            <details id="refusalBox" class="decision-box" style="flex:1 1 320px;"{{if eq .RetainedBox "refusal"}} open{{end}}>
+              <summary class="btn decision-refuse" style="padding:8px 16px; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:4px; font-weight:600; cursor:pointer; display:inline-block;">{{T .Lang "operator.instruction.refuse"}}</summary>
+              <div class="input-group mb-3 mt-2">
+                <label class="label" for="txt-refusal">{{T .Lang "operator.instruction.refusal_label"}}</label>
+                <textarea class="textarea" name="refusal_reason" id="txt-refusal" form="refusalForm" required rows="3" placeholder="{{T .Lang "operator.instruction.refusal_placeholder"}}">{{if eq .RetainedBox "refusal"}}{{.RetainedText}}{{end}}</textarea>
+                <p class="text-xs text-muted mt-1 mb-0">
+                  {{T .Lang "operator.instruction.appeal_added" .AppealText}}
+                </p>
+              </div>
+              <button type="submit" id="btnRefuse" name="action" value="REFUSE" form="refusalForm" class="btn decision-refuse" data-confirm="{{T .Lang "operator.instruction.refuse_confirm" .Request.Proposed.LegalName}}" style="padding:8px 16px; background:#991b1b; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer;">{{T .Lang "operator.js.confirm_refusal"}}</button>
+            </details>
+          </div>
+          {{else if .HasVersionConflict}}
+          <p class="text-bold" style="color: #b91c1c;">
+            {{T .Lang "operator.instruction.decision_disabled"}}
+          </p>
+          {{else}}
+          <p class="text-bold" style="color: #15803d;">
+            {{if .Request.Decision}}{{T .Lang "operator.instruction.decision_made_on" (statusLabel .Lang .Request.Status) (datetime .Lang .Request.Decision.DecidedAt)}}{{else}}{{T .Lang "operator.instruction.decision_made" (statusLabel .Lang .Request.Status)}}{{end}}
+          </p>
+          {{end}}
+
+        </form>
+        {{if and (ne .Request.Status "ACCEPTED") (ne .Request.Status "REFUSED") (not .HasVersionConflict)}}
+        <!-- The request for documents and the refusal are sent by forms of their own: their text is required,
+             and an acceptance is not held back by a text area that is closed. -->
+        <form id="supplementForm" action="/operator/requests/{{.Request.RequestID}}/decision" method="POST" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        </form>
+        <form id="refusalForm" action="/operator/requests/{{.Request.RequestID}}/decision" method="POST" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        </form>
+        {{end}}
+      </div>
+
+      <!-- 5. Comment thread and exchange log -->
+      <div class="card p-3">
+        <h3 style="font-size:16px; margin:0 0 12px;">{{T .Lang "operator.instruction.thread_title"}}</h3>
+
+        <div class="mb-3" style="max-height: 240px; overflow-y: auto;">
+          {{range .Request.Comments}}
+          <div class="card p-2 mb-2" style="background:#f8fafc;">
+            <div class="grid-row grid-row--middle mb-1">
+              <span class="text-bold text-xs">
+                {{.Author}} ({{.Role}})
+                {{if .IsInternal}}<span style="display:inline-block; padding:1px 6px; background:#fef3c7; color:#92400e; border-radius:4px; font-size:10px; margin-left:4px;">{{T $.Lang "operator.instruction.internal_note_badge"}}</span>{{end}}
+              </span>
+              <span class="text-xs text-muted" style="margin-left:auto;">{{dayMonth $.Lang .At}}</span>
+            </div>
+            <p class="text-sm mb-0">{{.Message}}</p>
+          </div>
+          {{else}}
+          <p class="text-sm text-muted" style="font-style:italic;">{{T .Lang "operator.instruction.no_comments"}}</p>
+          {{end}}
+        </div>
+
+        <form action="/operator/requests/{{.Request.RequestID}}/comment" method="POST" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+          <div class="input-group mb-2">
+            <input class="input" type="text" name="comment_message" required placeholder="{{T .Lang "operator.instruction.comment_placeholder"}}">
+          </div>
+          <div class="grid-row grid-row--middle">
+            <div class="col-8">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="hidden" name="is_internal" value="false">
+                <input type="checkbox" name="is_internal" id="chk-int" value="true" checked>
+                <span class="text-xs">{{T .Lang "operator.instruction.internal_checkbox"}}</span>
+              </label>
+            </div>
+            <div class="col-4 text-right">
+              {{template "button" (dict "Type" "submit" "Variant" "secondary" "Size" "sm" "Label" (T .Lang "operator.instruction.publish"))}}
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+  {{if eq .Request.Status "DRAFT" "SUBMITTED" "AUTO_CHECKS" "AUTO_REJECTED" "UNDER_REVIEW" "INFO_REQUIRED"}}
+  <div class="card p-3 mt-4" style="background:#fef2f2; border:1px solid #fee2e2; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <h4 style="font-size:14px; margin:0 0 2px; color:#991b1b;">{{T .Lang "operator.instruction.close_title"}}</h4>
+      <p class="text-xs text-muted mb-0">{{T .Lang "operator.instruction.close_text"}}</p>
+    </div>
+    <div>
+      <form action="/operator/requests/{{.Request.RequestID}}/delete" method="POST" data-confirm="{{T .Lang "operator.instruction.confirm_request_target" .Request.RequestID (or .Request.Proposed.LegalName .Request.WRPIdentifier)}}&#10;{{T .Lang "operator.instruction.abandon_confirm"}}" style="margin:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <input class="input" type="text" name="reason" required maxlength="1000" aria-label="{{T .Lang "operator.instruction.abandon_reason_label"}}" placeholder="{{T .Lang "operator.instruction.abandon_reason_label"}}" style="min-width:min(260px,100%);">
+        <button type="submit" class="btn btn-sm" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:4px; font-weight:600; cursor:pointer;">
+          {{T .Lang "operator.instruction.abandon_button"}}
+        </button>
+      </form>
+    </div>
+  </div>
+  {{end}}
+
+</div>
+
+{{template "i18n-js" (dict "Lang" .Lang "Prefix" "operator.js.")}}
+<script src="/static/js/operator-review.js" defer></script>
+{{end}}

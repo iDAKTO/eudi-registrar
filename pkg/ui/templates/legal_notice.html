@@ -1,0 +1,47 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "legal.notice.title"}}</li>
+    </ol>
+  </nav>
+
+  <h1>{{T .Lang "legal.notice.title"}}</h1>
+  <p class="lead">
+    {{T .Lang "legal.notice.lead"}}
+  </p>
+
+  {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "legal.notice.nature_title") "Message" (T .Lang "legal.notice.nature_message"))}}
+
+  <h2>{{T .Lang "legal.notice.publisher_heading"}}</h2>
+  {{- $d := deployment}}
+  <p>
+    <strong>{{T .Lang "legal.notice.project_name"}}</strong><br>
+    {{T .Lang "legal.notice.operated_by" $d.AuthorityName}}<br>
+    {{T .Lang "legal.notice.registration" $d.AuthorityRegistration}}<br>
+    {{T .Lang "legal.notice.registered_office" $d.AuthorityAddress}}<br>
+    {{T .Lang "legal.notice.contact" $d.AuthorityContact}}
+  </p>
+
+  <h2>{{T .Lang "legal.notice.director_heading"}}</h2>
+  <p>{{T .Lang "legal.notice.director_text"}}</p>
+
+  <h2>{{T .Lang "legal.notice.hosting_heading"}}</h2>
+  <p>
+    {{T .Lang "legal.notice.hosting_text" (countryName .Lang)}}
+  </p>
+
+  <h2>{{T .Lang "legal.notice.ip_heading"}}</h2>
+  <p>
+    {{T .Lang "legal.notice.ip_text"}}
+  </p>
+  <p>{{T .Lang "legal.notice.ip_licence"}}</p>
+  <p>{{T .Lang "legal.notice.ip_third_party"}}</p>
+</div>
+{{end}}

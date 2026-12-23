@@ -1,0 +1,57 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "common.nav_policy"}}</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-2">{{T .Lang "common.nav_policy"}}</h1>
+  <p class="lead mb-4">
+    {{T .Lang "legal.policy.lead"}}
+  </p>
+
+  <div class="card p-4 mb-4">
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.policy.identification_heading"}}</h2>
+    <p class="mb-2">
+      {{T .Lang "legal.policy.identification_intro"}}
+    </p>
+    <ul class="mb-4">
+      <li>{{T .Lang "legal.policy.doc_legal_persons"}}</li>
+      <li>{{T .Lang "legal.policy.doc_representative"}}</li>
+      <li>{{T .Lang "legal.policy.doc_domain"}}</li>
+      <li>{{T .Lang "legal.policy.doc_no_double_registration"}}</li>
+    </ul>
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.policy.review_heading"}}</h2>
+    {{template "alert" (dict "Type" "info" "Class" "mb-3" "Title" (T .Lang "legal.policy.checked_title") "Message" (T .Lang "legal.policy.checked_message"))}}
+
+    {{template "alert" (dict "Type" "warning" "Class" "mb-4" "Title" (T .Lang "legal.policy.not_preauthorised_title") "Message" (T .Lang "legal.policy.not_preauthorised_message"))}}
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.policy.times_heading"}}</h2>
+    <p class="mb-4">
+      {{if .ResponseDays}}{{TN .Lang "legal.policy.times_text" .ResponseDays}}{{else}}{{TN .Lang "legal.policy.times_text" 10}}{{end}}
+    </p>
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.policy.appeal_heading"}}</h2>
+    <div class="card p-3 mb-4" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+      <h3 style="font-size:16px; margin:0 0 8px;">{{T .Lang "legal.policy.appeal_title"}}</h3>
+      <p class="mb-0">
+        {{/* Configured appeal text (policy.appealText) is shown as it is; the default text, which the
+             handler sets in English when nothing is configured, is translated. */}}
+        {{if and .AppealText (ne .AppealText (T "en" "legal.policy.appeal_default"))}}{{.AppealText}}{{else}}{{T .Lang "legal.policy.appeal_default"}}{{end}}
+      </p>
+    </div>
+
+    <p class="text-xs text-muted mb-0">
+      {{T .Lang "legal.policy.legal_reference"}}
+    </p>
+  </div>
+</div>
+{{end}}

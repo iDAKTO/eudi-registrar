@@ -1,0 +1,30 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "form-field"}}
+<div class="idk-form-group{{if .Error}} idk-form-group--error{{end}}{{if .Class}} {{.Class}}{{end}}">
+  {{if .Label}}
+    <label class="idk-label" for="{{.ID}}">
+      {{.Label}}{{if .Required}} <span style="color:var(--idk-danger)">*</span>{{end}}
+    </label>
+  {{end}}
+  {{if .Hint}}<div class="idk-hint" id="{{.ID}}-hint">{{.Hint}}</div>{{end}}
+  
+  {{if eq .Type "textarea"}}
+    <textarea class="idk-textarea" id="{{.ID}}" name="{{.Name}}"{{if .Rows}} rows="{{.Rows}}"{{end}}{{if .Placeholder}} placeholder="{{.Placeholder}}"{{end}}{{if .Required}} required{{end}}{{if or .Hint .Error}} aria-describedby="{{if .Error}}{{.ID}}-desc-error {{end}}{{if .Hint}}{{.ID}}-hint{{end}}"{{end}}>{{.Value}}</textarea>
+  {{else if eq .Type "select"}}
+    <select class="idk-select" id="{{.ID}}" name="{{.Name}}"{{if .Required}} required{{end}}{{if or .Hint .Error}} aria-describedby="{{if .Error}}{{.ID}}-desc-error {{end}}{{if .Hint}}{{.ID}}-hint{{end}}"{{end}}>
+      {{range .Options}}
+        <option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>
+      {{end}}
+    </select>
+  {{else}}
+    <input class="idk-input" type="{{if .Type}}{{.Type}}{{else}}text{{end}}" id="{{.ID}}" name="{{.Name}}" value="{{.Value}}"{{if .Placeholder}} placeholder="{{.Placeholder}}"{{end}}{{if .Required}} required{{end}}{{if or .Hint .Error}} aria-describedby="{{if .Error}}{{.ID}}-desc-error {{end}}{{if .Hint}}{{.ID}}-hint{{end}}"{{end}}>
+  {{end}}
+  
+  {{if .Error}}
+    <div class="idk-error-message" id="{{.ID}}-desc-error" role="alert">{{.Error}}</div>
+  {{end}}
+</div>
+{{end}}

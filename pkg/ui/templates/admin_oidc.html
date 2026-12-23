@@ -1,0 +1,87 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6" style="max-width: 1200px;">
+  <div class="grid-row grid-row--gutters">
+    <div class="col-12">
+      <nav aria-label="{{T .Lang "admin.common.breadcrumb_aria"}}" class="breadcrumb">
+        <ol>
+          <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+          <li>/</li>
+          <li aria-current="page">{{T .Lang "admin.oidc.breadcrumb"}}</li>
+        </ol>
+      </nav>
+
+      <div class="mb-4">
+        <h1 style="font-size:24px; font-weight:700; margin:0 0 4px; color:var(--text-primary, #0f172a);">{{T .Lang "admin.oidc.page_title"}}</h1>
+        <p class="text-sm text-muted mb-0">{{T .Lang "admin.oidc.lead"}}</p>
+      </div>
+
+      <div class="grid-row grid-row--gutters">
+        <!-- Entra ID -->
+        {{$entra := index .Providers "entraid"}}
+        <div class="col-12 col-md-4">
+          <div class="card p-4">
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin:0 0 8px;">Microsoft Entra ID</h2>
+              <p class="text-sm text-muted">{{T .Lang "admin.oidc.entra.desc"}}</p>
+              <ul class="text-sm">
+                <li><strong>{{T .Lang "admin.oidc.label_status"}}</strong> {{if $entra.Enabled}}<span class="idk-badge idk-badge--success">{{T $.Lang "admin.oidc.status_enabled"}}</span>{{else}}<span class="idk-badge">{{T $.Lang "admin.oidc.status_disabled"}}</span>{{end}}</li>
+                {{if $entra.TenantID}}<li><strong>{{T .Lang "admin.oidc.label_tenant_id"}}</strong> <code>{{$entra.TenantID}}</code></li>{{end}}
+                {{if $entra.ClientID}}<li><strong>{{T .Lang "admin.oidc.label_client_id"}}</strong> <code>{{$entra.ClientID}}</code></li>{{end}}
+                {{if $entra.AllowedDomains}}<li><strong>{{T .Lang "admin.oidc.label_allowed_domains"}}</strong> {{range $i, $d := $entra.AllowedDomains}}{{if $i}}, {{end}}<code>{{$d}}</code>{{end}}</li>{{end}}
+                <li><strong>{{T .Lang "admin.oidc.label_pkce"}}</strong> {{T .Lang "admin.oidc.pkce_required"}}</li>
+                <li><strong>{{T .Lang "admin.oidc.label_anti_mixup"}}</strong> {{T .Lang "admin.oidc.rfc9207_enabled"}}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keycloak -->
+        <div class="col-12 col-md-4">
+          <div class="card p-4">
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin:0 0 8px;">Keycloak</h2>
+              <p class="text-sm text-muted">{{T .Lang "admin.oidc.keycloak.desc"}}</p>
+              <ul class="text-sm">
+                <li><strong>{{T .Lang "admin.oidc.label_status"}}</strong> {{if (index .Providers "keycloak").Enabled}}<span class="idk-badge idk-badge--success">{{T $.Lang "admin.oidc.status_enabled"}}</span>{{else}}<span class="idk-badge">{{T $.Lang "admin.oidc.status_disabled"}}</span>{{end}}</li>
+                <li><strong>{{T .Lang "admin.oidc.label_check"}}</strong> <code>email_verified = true</code></li>
+                <li><strong>{{T .Lang "admin.oidc.label_pkce"}}</strong> S256</li>
+                <li><strong>{{T .Lang "admin.oidc.label_secret"}}</strong> <code>{{T .Lang "admin.oidc.secret_in_k8s"}}</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google -->
+        <div class="col-12 col-md-4">
+          <div class="card p-4">
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin:0 0 8px;">Google Workspace</h2>
+              <p class="text-sm text-muted">{{T .Lang "admin.oidc.google.desc"}}</p>
+              <ul class="text-sm">
+                <li><strong>{{T .Lang "admin.oidc.label_status"}}</strong> {{if (index .Providers "google").Enabled}}<span class="idk-badge idk-badge--success">{{T $.Lang "admin.oidc.status_enabled"}}</span>{{else}}<span class="idk-badge">{{T $.Lang "admin.oidc.status_disabled"}}</span>{{end}}</li>
+                <li><strong>{{T .Lang "admin.oidc.label_checks"}}</strong> {{T .Lang "admin.oidc.google.checks_value"}}</li>
+                <li><strong>{{T .Lang "admin.oidc.label_pkce"}}</strong> S256</li>
+                <li><strong>{{T .Lang "admin.oidc.label_secret"}}</strong> <code>{{T .Lang "admin.oidc.secret_in_k8s"}}</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3" style="margin-top:24px; background:#f0f9ff; border:1px solid #bae6fd;">
+        <div>
+          <div>
+            <p style="font-weight:700; margin:0 0 4px;">{{T .Lang "admin.oidc.rules_title"}}</p>
+            <p class="text-sm mb-0">{{T .Lang "admin.oidc.rules_text"}}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,228 @@
+{
+  "theme.sidebar.aria": {
+    "text": "Portal navigation",
+    "context": "Sidebar of the signed-in portal (idakto theme): accessible name of the sidebar."
+  },
+  "theme.menu.label": {
+    "text": "Menu",
+    "context": "Top bar of the signed-in portal on a small screen: button that opens the navigation menu, and its accessible name.",
+    "max": 16
+  },
+  "theme.skip_to_content": {
+    "text": "Skip to the content",
+    "context": "Top of every page: link, visible when it has the keyboard focus, that jumps over the navigation to the main content.",
+    "max": 28
+  },
+  "theme.sidebar.dashboard": {
+    "text": "Dashboard",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the declarant dashboard.",
+    "max": 28
+  },
+  "theme.sidebar.accounts": {
+    "text": "Accounts & users",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to account administration (administrator).",
+    "max": 28
+  },
+  "theme.sidebar.queue": {
+    "text": "Request queue",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the operator request queue.",
+    "max": 28
+  },
+  "theme.sidebar.surveillance": {
+    "text": "Surveillance a posteriori",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the ex-post monitoring of declared intended uses.",
+    "max": 28
+  },
+  "theme.sidebar.audit": {
+    "text": "Audit trail",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the audit trail.",
+    "max": 28
+  },
+  "theme.sidebar.oidc": {
+    "text": "OIDC providers",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the OpenID Connect identity providers page.",
+    "max": 28
+  },
+  "theme.sidebar.certificates": {
+    "text": "My certificates",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the certificates of the declarant's organisations.",
+    "max": 28
+  },
+  "theme.sidebar.new_registration": {
+    "text": "New registration",
+    "context": "Sidebar of the signed-in portal (idakto theme): link to the registration request form.",
+    "max": 28
+  },
+  "theme.sidebar.signed_in": {
+    "text": "Signed in: <strong>{1}</strong>",
+    "context": "Sidebar of the signed-in portal (idakto theme): signed-in user; {1} = display name of the account.",
+    "html": true
+  },
+  "theme.debug": {
+    "text": "Debug (demo)",
+    "context": "Link to the demo debugging tools (administrator, never in production).",
+    "max": 28
+  },
+  "theme.sign_out": {
+    "text": "Sign out",
+    "context": "Sign-out button.",
+    "max": 20
+  },
+  "theme.sign_in": {
+    "text": "Sign in",
+    "context": "Sign-in button of the public header.",
+    "max": 20
+  },
+  "theme.topbar.default_title": {
+    "text": "Registrar Portal",
+    "context": "Title bar of the signed-in portal when the page has no title.",
+    "max": 40
+  },
+  "theme.topbar.invite": {
+    "text": "+ Invite a user",
+    "context": "Title bar button of the administrator.",
+    "max": 28
+  },
+  "theme.topbar.new_request": {
+    "text": "New request",
+    "context": "Title bar button of the declarant.",
+    "max": 24
+  },
+  "theme.service_name": {
+    "text": "EUDI Registrar",
+    "context": "Product name next to the logo in the public header (idakto theme). Usually kept as is.",
+    "max": 24
+  },
+  "theme.header.home_title": {
+    "text": "Home - {1}",
+    "context": "Tooltip of the logo link to the home page; {1} = site title."
+  },
+  "theme.header.nav_aria": {
+    "text": "Main navigation",
+    "context": "Accessible name of the public header navigation."
+  },
+  "theme.nav.directory": {
+    "text": "WRP directory",
+    "context": "Navigation link (public header, sidebar or footer): public directory of relying parties.",
+    "max": 28
+  },
+  "theme.nav.trust": {
+    "text": "Chain of trust",
+    "context": "Navigation link (public header, sidebar or footer): chain of trust page.",
+    "max": 28
+  },
+  "theme.nav.policy": {
+    "text": "Policy",
+    "context": "Navigation link (public header, sidebar or footer): registration policy page.",
+    "max": 20
+  },
+  "theme.nav.general_access": {
+    "text": "General Access",
+    "context": "Navigation link (public header, sidebar or footer): general access policy page.",
+    "max": 24
+  },
+  "theme.nav.operator_queue": {
+    "text": "Operator queue",
+    "context": "Navigation link (public header, sidebar or footer): operator request queue (signed-in operator).",
+    "max": 28
+  },
+  "theme.nav.my_portal": {
+    "text": "My Portal",
+    "context": "Navigation link (public header, sidebar or footer): declarant portal (signed-in declarant).",
+    "max": 24
+  },
+  "theme.footer.tagline": {
+    "text": "Register of Relying Parties (WRP) accessing the European Digital Identity Wallet.",
+    "context": "Footer: description of the service."
+  },
+  "theme.footer.demonstrator": {
+    "text": "Technical demonstrator built for the EUDI Wallet / {1} pilot architecture. Built to follow Regulations (EU) 2024/1183, (EU) 2025/848 and (EU) 2026/1730 and the ETSI TS 119 475 and ETSI TS 119 411-8 standards; it is not a certified product.",
+    "context": "Footer: nature of the demonstrator; {1} = name of the pilot programme (deployment setting)."
+  },
+  "theme.footer.endpoints": {
+    "text": "Technical endpoints",
+    "context": "Footer: heading of the list of technical endpoints.",
+    "max": 40
+  },
+  "theme.footer.crl": {
+    "text": "Certificate Revocation List CRL (WRPAC)",
+    "context": "Footer: link to the CRL."
+  },
+  "theme.footer.status_list": {
+    "text": "Status List (WRPRC)",
+    "context": "Footer: link to the token status list."
+  },
+  "theme.footer.jwks": {
+    "text": "JWKS public keys",
+    "context": "Footer: link to the JWKS."
+  },
+  "theme.footer.api_doc": {
+    "text": "TS5 API documentation",
+    "context": "Footer: link to the API documentation."
+  },
+  "theme.footer.accessibility": {
+    "text": "Accessibility: not audited",
+    "context": "Footer: link to the accessibility statement.",
+    "max": 48
+  },
+  "theme.footer.legal_notice": {
+    "text": "Legal notice",
+    "context": "Footer: link to the legal notice.",
+    "max": 32
+  },
+  "theme.footer.personal_data": {
+    "text": "Personal data",
+    "context": "Footer: link to the personal data page.",
+    "max": 32
+  },
+  "theme.footer.cookies": {
+    "text": "Cookie management",
+    "context": "Footer: link to the cookies page.",
+    "max": 32
+  },
+  "theme.footer.policy_appeals": {
+    "text": "Policy & appeals",
+    "context": "Footer: link to the registration policy and appeals.",
+    "max": 32
+  },
+  "theme.notice.tag": {
+    "text": "Demonstrator",
+    "context": "Tag of the banner at the top of every page (idakto theme).",
+    "max": 20
+  },
+  "theme.notice.text": {
+    "text": "Unofficial service — EUDI Wallet / {1} pilot architecture",
+    "context": "Banner at the top of every page (idakto theme); {1} = name of the pilot programme (deployment setting)."
+  },
+  "theme.pagination.aria": {
+    "text": "Pagination",
+    "context": "Accessible name of the pagination.",
+    "max": 24
+  },
+  "theme.modal.close_aria": {
+    "text": "Close the window",
+    "context": "Accessible name of the close button of a dialog (idakto theme)."
+  },
+  "theme.steps.aria": {
+    "text": "Progress",
+    "context": "Accessible name of the stepper (idakto theme)."
+  },
+  "theme.steps.heading": {
+    "text": "Step {1} of {2}: {3}",
+    "context": "Stepper of a multi-step form (idakto theme), heading: {1} = current step, {2} = number of steps, {3} = title of the current step."
+  },
+  "theme.steps.next": {
+    "text": "Next step:",
+    "context": "Stepper, before the title of the next step.",
+    "max": 24
+  },
+  "theme.table.aria": {
+    "text": "Data table",
+    "context": "Default accessible name of a data table."
+  },
+  "theme.card.more_arrow": {
+    "text": "Learn more ›",
+    "context": "Default action link of a card (idakto theme).",
+    "max": 24
+  }
+}

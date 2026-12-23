@@ -1,0 +1,138 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "operator.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a href="/operator?lang={{.Lang}}">{{T .Lang "operator.common.breadcrumb_portal"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "operator.surveillance.breadcrumb_current"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-3">
+    <div class="col-12 col-md-9">
+      <div class="mb-1">
+        {{template "badge" (dict "Variant" "warning" "Label" (T .Lang "operator.surveillance.badge"))}}
+      </div>
+      <h1 style="font-size:26px; margin:0 0 8px;">{{T .Lang "operator.surveillance.title"}}</h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "operator.surveillance.lead"}}
+      </p>
+    </div>
+    <div class="col-12 col-md-3 text-right">
+      {{template "link-button" (dict "Href" (printf "/operator?lang=%s" .Lang) "Variant" "secondary" "Size" "sm" "Label" (T .Lang "operator.surveillance.queue_button"))}}
+    </div>
+  </div>
+
+  <!-- Key metrics -->
+  <div class="grid-row grid-row--gutters mb-4">
+    <div class="col-12 col-md-4 mb-2">
+      <div class="card p-3" style="background:#f8fafc;">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "operator.surveillance.metric_total"}}</p>
+        <p style="font-size:24px; font-weight:700; margin:0;">{{num .Lang .TotalUses}}</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4 mb-2">
+      <div class="card p-3" style="background:#f8fafc;">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "operator.surveillance.metric_sensitive"}}</p>
+        <p style="font-size:24px; font-weight:700; margin:0; color: #b45309;">{{num .Lang .SensitiveCount}}</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4 mb-2">
+      <div class="card p-3" style="background:#f8fafc;">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "operator.surveillance.metric_rule"}}</p>
+        <p class="text-sm mb-0">
+          {{T .Lang "operator.surveillance.rule_text"}}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monitoring table -->
+  <div class="table-container mb-0" tabindex="0" role="region" aria-label="{{T .Lang "operator.surveillance.title"}}">
+    <table class="table table--sticky-action" aria-label="{{T .Lang "operator.surveillance.title"}}">
+      <thead>
+        <tr>
+          <th scope="col">{{T .Lang "operator.surveillance.col_org"}}</th>
+          <th scope="col">{{T .Lang "operator.surveillance.col_service"}}</th>
+          <th scope="col">{{T .Lang "operator.surveillance.col_attestation"}}</th>
+          <th scope="col">{{T .Lang "operator.surveillance.col_attributes"}}</th>
+          <th scope="col">{{T .Lang "operator.surveillance.col_risk"}}</th>
+          <th scope="col" style="text-align: right;">{{T .Lang "operator.common.col_action"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Items}}
+        <tr>
+          <td>
+            <div class="text-bold text-sm">{{.WRPLegalName}}</div>
+            <code class="text-xs">{{.WRPIdentifier}}</code>
+            <div class="mt-1">
+              {{if eq (wrpStatus .WRPStatus) "REGISTERED"}}
+              {{template "badge" (dict "Variant" "success" "Label" (wrpStatusLabel $.Lang .WRPStatus))}}
+              {{else}}
+              {{template "badge" (dict "Variant" "warning" "Label" (wrpStatusLabel $.Lang .WRPStatus))}}
+              {{end}}
+            </div>
+          </td>
+          <td>
+            <div class="text-bold text-sm">{{.ServiceTradeName}}</div>
+            <p class="text-xs text-muted mb-0" style="max-width: 300px;">
+              {{.Purpose}}
+            </p>
+          </td>
+          <td>
+            {{template "badge" (dict "Variant" "info" "Label" .CredentialFormat)}}
+            <div class="text-xs mt-1"><code>{{.CredentialType}}</code></div>
+          </td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              {{range .Claims}}
+              <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#f1f5f9; border-radius:4px;">{{.DisplayPath}}</span>
+              {{end}}
+              {{if .HasSensitive}}
+              {{range .SensitiveClaims}}
+              <span class="text-xs text-bold" style="display:inline-block; padding:2px 6px; background:#fef2f2; color:#ef4444; border-radius:4px;">
+                ⚠️ {{.}}
+              </span>
+              {{end}}
+              {{end}}
+            </div>
+          </td>
+          <td>
+            {{if .HasSensitive}}
+            {{template "badge" (dict "Variant" "warning" "Label" (T $.Lang "operator.surveillance.sensitive_badge"))}}
+            {{else}}
+            {{template "badge" (dict "Variant" "success" "Label" (T $.Lang "operator.surveillance.standard_badge"))}}
+            {{end}}
+          </td>
+          <td style="text-align: right; white-space: nowrap;">
+            <div style="display:flex; gap:6px; justify-content:flex-end;">
+              {{template "link-button" (dict "Href" (printf "/operator/wrp/%s?lang=%s" .WRPIdentifier $.Lang) "Variant" "tertiary" "Size" "sm" "Label" (T $.Lang "operator.surveillance.wrp_record"))}}
+              {{template "link-button" (dict "Href" (printf "/operator/wrp/%s?action=SUSPEND&reason=Article+9(2)(c)+-+Utilisation+de+donnees+non+proportionnees+aux+finalites&origin=OPERATOR_INITIATIVE&lang=%s" .WRPIdentifier $.Lang) "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "operator.surveillance.suspend"))}}
+            </div>
+          </td>
+        </tr>
+        {{else}}
+        <tr>
+          <td colspan="6" class="text-muted" style="text-align:center; padding:24px;">
+            {{T .Lang "operator.surveillance.empty"}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{{end}}

@@ -1,0 +1,94 @@
+{
+  "identifier": "FR-SIREN-000000091",
+  "legalName": "National Identity Agency",
+  "tradeName": "National ID",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000091"
+    }
+  ],
+  "country": "FR",
+  "url": "https://identity-agency.example",
+  "isPSB": true,
+  "legalRepresentative": {
+    "name": "H\u00e9l\u00e8ne Marchand",
+    "email": "direction@identity-agency.example",
+    "phone": "+33 1 99 00 07 07",
+    "role": "Directrice G\u00e9n\u00e9rale"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "2 Rue de l'Exemple",
+    "postalCode": "75001",
+    "locality": "Paris",
+    "stateOrProvince": "\u00cele-de-France",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@identity-agency.example",
+    "phone": "+33 1 99 00 07 07",
+    "uri": "https://identity-agency.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000091",
+  "services": [
+    {
+      "serviceIdentifier": "srv-national-pid",
+      "serviceTradeName": "National PID Provider",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "\u00c9mission et cycle de vie du Person Identification Data (PID) pour le portefeuille EUDI"
+        },
+        {
+          "lang": "en",
+          "value": "Issuance and lifecycle management of PID for EUDI Wallet"
+        }
+      ],
+      "supportURI": "https://identity-agency.example/aide",
+      "contact": {
+        "email": "support-pid@identity-agency.example"
+      },
+      "entitlements": [
+        "PID_Provider"
+      ],
+      "dnsNames": [
+        "pid.identity-agency.example"
+      ],
+      "providesAttestations": [
+        {
+          "format": "dc+sd-jwt",
+          "type": "urn:eudi:pid:1"
+        },
+        {
+          "format": "mso_mdoc",
+          "type": "org.iso.18013.5.1.mDL"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-f9718d05cab1201926ba6f1916257fda",
+      "type": "WRPAC",
+      "serviceId": "srv-national-pid",
+      "serialHex": "f9718d05cab1201926ba6f1916257fda",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    }
+  ],
+  "version": 6,
+  "status": "REGISTERED",
+  "registeredAt": "2026-08-15T09:00:00Z",
+  "updatedAt": "2026-10-15T02:46:15.920156Z"
+}

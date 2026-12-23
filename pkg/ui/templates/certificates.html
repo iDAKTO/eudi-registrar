@@ -1,0 +1,402 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "declarant.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a href="/declarant?lang={{.Lang}}">{{T .Lang "declarant.breadcrumb.portal"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "declarant.certs.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-4">
+    <div class="col-12 col-md-8">
+      <h1 style="font-size:26px; margin:0 0 8px;">{{T .Lang "declarant.certs.heading"}}</h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "declarant.certs.lead"}}
+      </p>
+    </div>
+    {{if gt (len .WRPs) 1}}
+    <div class="col-12 col-md-4 text-right">
+      <form method="GET" action="/declarant/certificates" class="select-group">
+        <input type="hidden" name="lang" value="{{.Lang}}">
+        <label class="label" for="select-wrp">{{T .Lang "declarant.certs.select_label"}}</label>
+        <select class="select" id="select-wrp" name="wrp" data-auto-submit>
+          {{range .WRPs}}
+          <option value="{{.Identifier}}" {{if eq .Identifier $.SelectedWRP.Identifier}}selected{{end}}>{{.LegalName}} ({{.Identifier}})</option>
+          {{end}}
+        </select>
+      </form>
+    </div>
+    {{end}}
+  </div>
+
+  {{if .SuccessMsg}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Message" .SuccessMsg)}}
+  {{end}}
+
+  {{if .SelectedWRP}}
+  <!-- WRP status alert when suspended -->
+  {{if eq (wrpStatus .SelectedWRP.Status) "SUSPENDED"}}
+  {{template "alert" (dict "Type" "danger" "Class" "mb-4" "Title" (T .Lang "declarant.certs.suspended.title") "Message" (T .Lang "declarant.certs.suspended.text"))}}
+  {{end}}
+
+  <!-- Selected entity card -->
+  <div class="card p-4 mb-4" style="background:#ffffff; border:1.5px solid #CBD5E1;">
+    <div class="grid-row grid-row--middle">
+      <div class="col-12 col-md-8">
+        <h2 style="font-size:18px; margin:0 0 4px; color:#00057B;">
+          {{.SelectedWRP.LegalName}}
+        </h2>
+        <div class="mb-2">
+          {{if eq (wrpStatus .SelectedWRP.Status) "SUSPENDED"}}
+          {{template "badge" (dict "Variant" "danger" "Label" (wrpStatusLabel .Lang "SUSPENDED"))}}
+          {{else if eq (wrpStatus .SelectedWRP.Status) "CANCELLED"}}
+          {{template "badge" (dict "Variant" "danger" "Label" (wrpStatusLabel .Lang "CANCELLED"))}}
+          {{else if eq (wrpStatus .SelectedWRP.Status) "REGISTERED"}}
+          {{template "badge" (dict "Variant" "success" "Label" (statusLabel .Lang "ACTIVE"))}}
+          {{else}}
+          {{template "badge" (dict "Variant" "warning" "Label" (wrpStatusLabel .Lang .SelectedWRP.Status))}}
+          {{end}}
+        </div>
+        <p class="text-sm mb-0" style="color:#1E293B;">
+          {{T .Lang "declarant.certs.national_id_label"}} <code style="background:#EEF0FF; color:#00057B; padding:2px 8px; border-radius:4px; font-weight:600;">{{.SelectedWRP.Identifier}}</code> • {{T .Lang "declarant.label.country"}} <strong style="color:#00057B;">{{country .Lang .SelectedWRP.Country}}</strong>
+        </p>
+      </div>
+      <div class="col-12 col-md-4 text-right">
+        {{if .CanSelfSuspend}}
+        <form method="POST" action="/declarant/wrp/{{.SelectedWRP.Identifier}}/suspend" data-confirm="{{T .Lang "declarant.certs.confirm_target" .SelectedWRP.LegalName}}&#10;{{T .Lang "declarant.certs.suspend_confirm"}}" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+          {{template "button" (dict "Type" "submit" "Variant" "secondary" "Size" "sm" "Label" (T .Lang "declarant.certs.suspend_button"))}}
+        </form>
+        {{end}}
+        {{if .CanSelfCancel}}
+        <form method="POST" action="/declarant/wrp/{{.SelectedWRP.Identifier}}/cancel" data-confirm="{{T .Lang "declarant.certs.confirm_target" .SelectedWRP.LegalName}}&#10;{{T .Lang "declarant.certs.cancel_confirm"}}" style="margin-top:8px;" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+          {{template "button" (dict "Type" "submit" "Variant" "secondary" "Size" "sm" "Label" (T .Lang "declarant.certs.cancel_button"))}}
+        </form>
+        {{end}}
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WRPAC ACCESS CERTIFICATE -->
+  <section class="card p-4 mb-4" aria-labelledby="wrpac-heading" style="background:#ffffff; border:1.5px solid #CBD5E1;">
+    <div class="grid-row grid-row--middle mb-3">
+      <div class="col-12 col-md-9">
+        <h2 style="font-size:18px; margin:0 0 4px; color:#00057B;" id="wrpac-heading">
+          {{T .Lang "declarant.certs.wrpac.heading"}}
+        </h2>
+        <p class="text-sm text-muted mb-0">
+          {{T .Lang "declarant.certs.wrpac.lead" "https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"}}
+        </p>
+      </div>
+      <div class="col-12 col-md-3 text-right">
+        {{template "badge" (dict "Variant" "info" "Label" "ETSI TS 119 411-8")}}
+      </div>
+    </div>
+
+    {{if .WRPACCert}}
+    <!-- WRPAC metadata -->
+    <div class="grid-row grid-row--gutters mb-3">
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="text-xs text-bold mb-1" style="color:#00057B; text-transform:uppercase; letter-spacing:0.5px;">{{T .Lang "declarant.certs.wrpac.serial"}}</div>
+        <code class="text-sm" style="display:inline-block; max-width:100%; overflow-wrap:anywhere; word-break:break-all; background:#EEF0FF; color:#00057B; padding:3px 8px; border-radius:4px; font-weight:600;">{{.WRPACCert.SerialHex}}</code>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="text-xs text-bold mb-1" style="color:#00057B; text-transform:uppercase; letter-spacing:0.5px;">{{T .Lang "declarant.certs.wrpac.issued_on"}}</div>
+        <div class="text-bold text-sm" style="color:#1E293B;">{{date .Lang .WRPACCert.IssuedAt}}</div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="text-xs text-bold mb-1" style="color:#00057B; text-transform:uppercase; letter-spacing:0.5px;">{{T .Lang "declarant.certs.wrpac.expires_on"}}</div>
+        <div class="text-bold text-sm" style="color:#1E293B;">{{date .Lang .WRPACCert.ExpiresAt}}</div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="text-xs text-bold mb-1" style="color:#00057B; text-transform:uppercase; letter-spacing:0.5px;">{{T .Lang "declarant.certs.wrpac.crl_status"}}</div>
+        <div>
+          {{if eq .WRPACCert.Status "REVOKED"}}
+          {{template "badge" (dict "Variant" "danger" "Label" (T .Lang "common.cert_status_revoked"))}}
+          {{else}}
+          {{template "badge" (dict "Variant" "success" "Label" (T .Lang "declarant.certs.wrpac.valid_not_revoked"))}}
+          {{end}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Domain names in the certificate (SAN dNSName) -->
+    <div class="card p-3 mb-3" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="text-xs text-bold mb-1" style="color:#00057B; text-transform:uppercase; letter-spacing:0.5px;">{{T .Lang "declarant.certs.wrpac.san_heading"}}</div>
+          {{if gt (len .SANDNSNames) 0}}
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              {{range .SANDNSNames}}
+                <code style="background:#EEF0FF; color:#00057B; padding:3px 8px; border-radius:4px; font-weight:600; font-size:12px;">{{.}}</code>
+              {{end}}
+            </div>
+          {{else}}
+            <p class="text-xs text-muted mb-0">{{T .Lang "declarant.certs.wrpac.no_domain"}}</p>
+          {{end}}
+        </div>
+        {{if eq .User.Role "declarant"}}
+        <div>
+          <a href="/declarant/domains?wrp={{.SelectedWRP.Identifier}}&lang={{.Lang}}" class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; gap:6px;">
+            {{T .Lang "declarant.certs.wrpac.edit_domains"}}
+          </a>
+        </div>
+        {{end}}
+      </div>
+    </div>
+
+    {{if .WRPACDescription}}
+    <details class="mb-3" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px;">
+      <summary style="cursor:pointer; font-size:13px; font-weight:700; color:#00057B;">
+        {{T .Lang "declarant.certs.wrpac.openssl"}}
+      </summary>
+      <pre style="margin-top:10px; font-family:monospace; font-size:11px; max-height:300px; overflow-y:auto; background:#0f172a; color:#f8fafc; padding:12px; border-radius:4px; white-space:pre-wrap; word-break:break-all;">{{.WRPACDescription}}</pre>
+    </details>
+    {{end}}
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;" class="mb-3">
+      <a href="/declarant/certificates/download-wrpac/{{.WRPACCert.SerialHex}}?wrp={{.SelectedWRP.Identifier}}" class="btn btn-secondary btn-sm" download>
+        {{T .Lang "declarant.certs.wrpac.download_crt"}}
+      </a>
+      <a href="/declarant/certificates/download-wrpac-chain/{{.WRPACCert.SerialHex}}?wrp={{.SelectedWRP.Identifier}}" class="btn btn-secondary btn-sm" download>
+        {{T .Lang "declarant.certs.wrpac.download_chain"}}
+      </a>
+    </div>
+
+    <!-- ONE-TIME PRIVATE KEY DOWNLOAD -->
+    <div class="p-4 card" style="background:#ffffff; border:1.5px solid #CBD5E1;">
+      <h3 style="font-size:16px; margin:0 0 12px; color:#00057B;">{{T .Lang "declarant.certs.key.heading"}}</h3>
+
+      {{if .KeyAvailable}}
+      {{template "alert" (dict "Type" "warning" "Class" "mb-3" "Title" (T .Lang "declarant.certs.key.warning_title") "Message" (T .Lang "declarant.certs.key.warning_text"))}}
+
+      <form method="POST" action="/declarant/certificates/download-key" data-confirm="{{T .Lang "declarant.certs.key.confirm_target" .SelectedWRP.LegalName .WRPACCert.SerialHex}}&#10;{{T .Lang "declarant.certs.key.confirm"}}">
+        <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+        <input type="hidden" name="wrp_id" value="{{.SelectedWRP.Identifier}}">
+        <input type="hidden" name="serial_hex" value="{{.WRPACCert.SerialHex}}">
+
+        <fieldset style="border:none; padding:0; margin:0 0 16px;">
+          <legend style="font-size:14px; font-weight:700; color:#00057B; margin-bottom:8px;">{{T .Lang "declarant.certs.key.format_legend"}}</legend>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#1E293B;">
+              <input type="radio" id="format-p12" name="format" value="p12" checked>
+              <span>{{T .Lang "declarant.certs.key.format_p12"}}</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#1E293B;">
+              <input type="radio" id="format-pem" name="format" value="pem">
+              <span>{{T .Lang "declarant.certs.key.format_pem"}}</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#1E293B;">
+              <input type="radio" id="format-jwk" name="format" value="jwk">
+              <span>{{T .Lang "declarant.certs.key.format_jwk"}}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- PKCS#12 password with copy to clipboard and show/hide -->
+        <div id="p12-pwd-block" class="input-group mb-3" style="max-width: 520px;">
+          <label class="label" for="p12-password" style="font-size:14px; font-weight:700; color:#00057B;">
+            {{T .Lang "declarant.certs.key.password_label"}}
+          </label>
+          <p class="text-sm mb-2" style="color: #334155; font-weight: 500;">
+            {{T .Lang "declarant.certs.key.password_help"}}
+          </p>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <div style="position: relative; flex: 1;">
+              <input class="input" type="password" name="password" id="p12-password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="{{T .Lang "declarant.certs.key.password_placeholder"}}" style="width: 100%; padding-right: 95px; font-family: ui-monospace, monospace; font-size: 14px; font-weight: 600; color: #00057B;">
+              <button type="button" class="btn-pwd-toggle" data-toggle-password="p12-password" aria-label="{{T .Lang "declarant.certs.key.show_password_aria"}}" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 12px; font-weight: 700; color: #00057B; cursor: pointer; padding: 4px 6px;">
+                {{T .Lang "common.js.show"}}
+              </button>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy-target="p12-password" aria-label="{{T .Lang "declarant.certs.key.copy_aria"}}" title="{{T .Lang "declarant.certs.key.copy_title"}}">
+              {{T .Lang "declarant.certs.key.copy_button"}}
+            </button>
+          </div>
+          <div id="copy-feedback-p12-password" class="text-xs mt-1" style="color: #16774D; font-weight: 700; display: none;" role="status">
+            {{T .Lang "declarant.certs.key.copied"}}
+          </div>
+        </div>
+
+        <div>
+          {{template "button" (dict "Type" "submit" "Variant" "primary" "Label" (T .Lang "declarant.certs.key.download_button"))}}
+        </div>
+      </form>
+
+      {{else}}
+      <!-- Key already purged -->
+      {{template "alert" (dict "Type" "info" "Title" (T .Lang "declarant.certs.key.purged_title") "Message" (T .Lang "declarant.certs.key.purged_text"))}}
+      {{end}}
+    </div>
+
+    {{else}}
+    {{template "alert" (dict "Type" "info" "Message" (T .Lang "declarant.certs.wrpac.none"))}}
+    {{end}}
+
+  </section>
+
+  <!-- SECTION 2: WRPRC REGISTRATION CERTIFICATES -->
+  <section class="card p-4" aria-labelledby="wrprc-heading" style="background:#ffffff; border:1.5px solid #CBD5E1;">
+    <div class="grid-row grid-row--middle mb-3">
+      <div class="col-12 col-md-8">
+        <h2 style="font-size:18px; margin:0 0 4px; color:#00057B;" id="wrprc-heading">
+          {{T .Lang "declarant.certs.wrprc.heading"}}
+        </h2>
+        <p class="text-sm text-muted mb-0">
+          {{TN .Lang "declarant.certs.wrprc.lead" (len .WRPRCs)}}
+        </p>
+      </div>
+      <div class="col-12 col-md-4 text-right">
+        <div style="display:flex; gap:8px; justify-content:flex-end; align-items:center; flex-wrap:wrap;">
+          {{template "badge" (dict "Variant" "info" "Label" "ETSI TS 119 475")}}
+          {{if eq .User.Role "declarant"}}{{template "link-button" (dict "Href" (printf "/declarant/new-request?from_wrp=%s&lang=%s" .SelectedWRP.Identifier .Lang) "Variant" "primary" "Size" "sm" "Label" (T .Lang "declarant.certs.wrprc.new"))}}{{end}}
+        </div>
+      </div>
+    </div>
+
+    {{if eq (len .WRPRCs) 0}}
+    {{template "alert" (dict "Type" "info" "Message" (T .Lang "declarant.certs.wrprc.none"))}}
+    {{else}}
+    <div class="grid-row grid-row--gutters">
+      {{range .WRPRCs}}
+      <div class="col-12 mb-3">
+        <div class="card p-4" style="background:{{if eq .Status "REVOKED"}}#F8FAFC{{else}}#FFFFFF{{end}}; border:1.5px solid {{if eq .Status "REVOKED"}}#E2E8F0{{else}}#CBD5E1{{end}};">
+          <div class="grid-row grid-row--middle">
+            <div class="col-12 col-md-8">
+              <div style="display:flex; align-items:center; gap:8px;" class="mb-2">
+                <h3 style="font-size:16px; margin:0; color:#00057B;">{{T $.Lang "declarant.certs.wrprc.service" (or .ServiceName (T $.Lang "declarant.certs.wrprc.service_default"))}}</h3>
+                {{if .IsIssuer}}
+                <span class="badge" style="background:#e0e7ff; color:#3730a3; font-weight:600; padding:2px 8px; border-radius:4px; font-size:11px;">{{T $.Lang "declarant.certs.wrprc.issuer_badge"}}</span>
+                {{end}}
+                {{if and (eq .Status "REVOKED") .WithdrawnByOperator}}
+                {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "declarant.certs.wrprc.revoked_by_registrar"))}}
+                {{else if eq .Status "REVOKED"}}
+                {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "declarant.certs.wrprc.revoked_replaced"))}}
+                {{else}}
+                {{template "badge" (dict "Variant" "success" "Label" (T $.Lang "declarant.certs.wrprc.valid_active"))}}
+                {{end}}
+              </div>
+              {{if .IsIssuer}}
+                {{if gt (len .Entitlements) 0}}
+                <p class="text-xs mb-1" style="color:#334155;">
+                  {{T $.Lang "declarant.certs.wrprc.issuer_entitlements"}}
+                  {{range .Entitlements}}
+                  <code style="background:#f1f5f9; color:#0f172a; padding:1px 6px; border-radius:3px; font-size:11px; margin-right:4px;" title="{{TrEntitlement $.Lang .}}">{{.}}</code>
+                  {{end}}
+                </p>
+                {{end}}
+                {{if gt (len .ProvidesAttestations) 0}}
+                <p class="text-xs mb-1" style="color:#334155;">
+                  {{T $.Lang "declarant.certs.wrprc.provided"}}
+                  {{range .ProvidesAttestations}}
+                  <span style="display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:1px 6px; border-radius:3px; font-size:11px; margin-right:4px;">
+                    {{T $.Lang "declarant.certs.wrprc.provided_item" .Format .Type}}
+                  </span>
+                  {{end}}
+                </p>
+                {{end}}
+                <p class="text-xs mb-1" style="color:#334155;">
+                  {{T $.Lang "declarant.wrprc.id_label"}} <code style="background:#EEF0FF; color:#00057B; padding:2px 8px; border-radius:4px; font-weight:600;">{{.ID}}</code> • {{T $.Lang "declarant.certs.wrprc.status_index"}} <strong style="color:#00057B;">{{.StatusIndex}}</strong>
+                </p>
+              {{else}}
+                <p class="text-sm mb-2" style="color:#1E293B;">
+                  {{T $.Lang "declarant.certs.wrprc.purpose"}} <strong style="color:#00057B;">{{if .Purpose}}{{.Purpose}}{{else}}{{T $.Lang "declarant.certs.wrprc.purpose_default"}}{{end}}</strong>
+                </p>
+                <p class="text-xs mb-1" style="color:#334155;">
+                  {{T $.Lang "declarant.wrprc.id_label"}} <code style="background:#EEF0FF; color:#00057B; padding:2px 8px; border-radius:4px; font-weight:600;">{{.ID}}</code> • {{T $.Lang "declarant.certs.wrprc.intended_use_id"}} <code style="background:#EEF0FF; color:#00057B; padding:2px 8px; border-radius:4px; font-weight:600;">{{.IntendedUseID}}</code> • {{T $.Lang "declarant.certs.wrprc.status_index"}} <strong style="color:#00057B;">{{.StatusIndex}}</strong>
+                </p>
+              {{end}}
+              {{if gt (len .DNSNames) 0}}
+              <p class="text-xs mb-1" style="color:#334155;">
+                {{T $.Lang "declarant.certs.wrprc.san_domains"}}
+                {{range .DNSNames}}
+                <code style="background:#EEF0FF; color:#00057B; padding:1px 6px; border-radius:3px; font-size:11px; margin-right:4px;">{{.}}</code>
+                {{end}}
+              </p>
+              {{end}}
+              <p class="text-xs text-muted mb-0">
+                {{T $.Lang "declarant.certs.wrprc.validity" (datetime $.Lang .IssuedAt) (date $.Lang .ExpiresAt)}}
+                {{if .RevokedAt}}
+                &bull; <span style="color:#b91c1c; font-weight:600;">{{T $.Lang "declarant.certs.wrprc.revoked_on" (datetime $.Lang .RevokedAt)}}</span>
+                {{end}}
+              </p>
+            </div>
+            <div class="col-12 col-md-4 text-right">
+              <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
+                {{if and (eq .Status "VALID") (eq $.User.Role "declarant")}}
+                {{template "link-button" (dict "Href" (printf "/declarant/domains?wrp=%s&service_id=%s&lang=%s" $.SelectedWRP.Identifier .ServiceID $.Lang) "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "declarant.certs.wrprc.domains_button"))}}
+                {{template "link-button" (dict "Href" (printf "/declarant/new-request?from_wrp=%s&service_id=%s" $.SelectedWRP.Identifier .ServiceID) "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "declarant.certs.wrprc.edit_uses"))}}
+                {{end}}
+                {{template "link-button" (dict "Href" (printf "/declarant/certificates/download-wrprc/%s?wrp=%s" .ID $.SelectedWRP.Identifier) "Variant" "secondary" "Size" "sm" "Label" (T $.Lang "declarant.wrprc.download_jwt"))}}
+                <button type="button" class="btn btn-toggle-decoded" data-toggle-target="decoded-{{.ID}}" aria-expanded="false" aria-controls="decoded-{{.ID}}">
+                  {{T $.Lang "common.js.decoded_show"}}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decoded content drawer (hidden by default, toggled with data-toggle-target) -->
+          <div id="decoded-{{.ID}}" style="display: none; padding-top:16px; margin-top:16px; border-top:1.5px solid #CBD5E1;">
+            {{if .CredentialsJSON}}
+            <p class="text-bold text-sm mb-1" style="color:#00057B;">
+              {{T $.Lang "declarant.certs.wrprc.dcql"}}
+            </p>
+            <pre style="background: #0f172a; color: #4ade80; border-radius: 6px; padding:12px; font-size:12px; line-height:1.5; overflow-x: auto; max-height: 250px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; margin-bottom: 16px;">{{.CredentialsJSON}}</pre>
+            {{end}}
+            <p class="text-bold text-sm mb-1" style="color:#00057B;">
+              {{T $.Lang "declarant.certs.wrprc.payload"}}
+            </p>
+            <pre style="background: #0f172a; color: #38bdf8; border-radius: 6px; padding:16px; font-size:12px; line-height:1.5; overflow-x: auto; max-height: 400px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; margin-bottom: 16px;">{{.DecodedJSON}}</pre>
+
+            {{if .RawJWT}}
+            <div style="margin-top: 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <p class="text-bold text-sm mb-0" style="color:#00057B;">
+                  {{T $.Lang "declarant.certs.wrprc.jws"}}
+                </p>
+                <button type="button" class="btn btn-xs" style="background:#00057B; color:#fff; border:none; padding:4px 10px; border-radius:4px; font-weight:600; cursor:pointer;" data-action="copyAndNotify" data-copy-source="raw-jwt-{{.ID}}" data-copied-message="{{T $.Lang "declarant.certs.wrprc.jwt_copied"}}">
+                  {{T $.Lang "declarant.certs.wrprc.copy_jwt"}}
+                </button>
+              </div>
+              <pre id="raw-jwt-{{.ID}}" style="background: #0f172a; color: #facc15; border-radius: 6px; padding:12px; font-size:11px; line-height:1.4; overflow-x: auto; max-height: 120px; word-break: break-all; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">{{.RawJWT}}</pre>
+            </div>
+            {{end}}
+
+            {{if .IssuerInfoJSON}}
+            <div style="margin-top: 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <p class="text-bold text-sm mb-0" style="color:#00057B;">
+                  {{T $.Lang "declarant.certs.wrprc.issuer_info"}}
+                </p>
+                <button type="button" class="btn btn-xs" style="background:#16a34a; color:#fff; border:none; padding:4px 10px; border-radius:4px; font-weight:600; cursor:pointer;" data-action="copyAndNotify" data-copy-source="issuer-info-{{.ID}}" data-copied-message="{{T $.Lang "declarant.certs.wrprc.issuer_info_copied"}}">
+                  {{T $.Lang "declarant.certs.wrprc.copy_issuer_info"}}
+                </button>
+              </div>
+              <pre id="issuer-info-{{.ID}}" style="background: #0f172a; color: #a78bfa; border-radius: 6px; padding:12px; font-size:12px; line-height:1.4; overflow-x: auto; max-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">{{.IssuerInfoJSON}}</pre>
+            </div>
+            {{end}}
+          </div>
+        </div>
+      </div>
+      {{end}}
+    </div>
+    {{end}}
+  </section>
+
+  {{end}}
+
+</div>
+<script src="/static/js/certificates.js" defer></script>
+{{end}}

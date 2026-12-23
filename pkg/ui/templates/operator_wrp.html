@@ -1,0 +1,572 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+
+  <nav aria-label="{{T .Lang "operator.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li>
+        <a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a href="/operator?lang={{.Lang}}">{{T .Lang "operator.common.breadcrumb_queue"}}</a>
+      </li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "operator.wrp.breadcrumb_current" .WRP.LegalName}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-3">
+    <div class="col-12 col-md-9">
+      <div class="mb-1">
+        {{template "badge" (dict "Label" (T .Lang "operator.wrp.badge_record"))}}
+        {{if eq (wrpStatus .WRP.Status) "REGISTERED"}}
+        {{template "badge" (dict "Variant" "success" "Label" (wrpStatusLabel .Lang .WRP.Status))}}
+        {{else if eq (wrpStatus .WRP.Status) "SUSPENDED"}}
+        {{template "badge" (dict "Variant" "warning" "Label" (wrpStatusLabel .Lang .WRP.Status))}}
+        {{else if eq (wrpStatus .WRP.Status) "CANCELLED"}}
+        {{template "badge" (dict "Variant" "danger" "Label" (wrpStatusLabel .Lang .WRP.Status))}}
+        {{else}}
+        {{template "badge" (dict "Variant" "warning" "Label" (wrpStatusLabel .Lang .WRP.Status))}}
+        {{end}}
+      </div>
+      <h1 style="font-size:26px; margin:0 0 8px;">
+        {{.WRP.LegalName}}
+      </h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "operator.wrp.lead" .WRP.Identifier .WRP.Version (date .Lang .WRP.RegisteredAt)}}
+      </p>
+    </div>
+
+    <div class="col-12 col-md-3 text-right">
+      {{template "link-button" (dict "Href" (printf "/wrp/%s" .WRP.Identifier) "Variant" "secondary" "Size" "sm" "Target" "_blank" "Rel" "noopener" "Label" (T .Lang "operator.wrp.public_record"))}}
+    </div>
+  </div>
+
+  {{if .SuccessMsg}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-3" "Message" .SuccessMsg)}}
+  {{end}}
+
+  {{if .ErrorMsg}}
+  {{template "alert" (dict "Type" "danger" "Class" "mb-3" "Message" .ErrorMsg)}}
+  {{end}}
+
+  <!-- Two-column grid: WRP information & lifecycle actions -->
+  <div class="grid-row grid-row--gutters mb-4">
+
+    <!-- Left column: full WRP data -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <h2 style="font-size:18px; margin:0 0 12px;">{{T .Lang "operator.wrp.admin_title"}}</h2>
+
+        <div class="table-container mb-0">
+          <table class="table">
+            <tbody>
+              <tr>
+                <td class="text-bold" style="width: 35%;">{{T .Lang "operator.common.company_name"}}</td>
+                <td>
+                  <div class="text-bold">{{.WRP.LegalName}}</div>
+                  {{if .WRP.TradeName}}<div class="text-xs text-muted">{{T .Lang "operator.common.trade_name" .WRP.TradeName}}</div>{{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.identifiers"}}</td>
+                <td>
+                  {{range .WRP.Identifiers}}
+                  <code>{{.Type}}: {{.Value}}</code><br>
+                  {{else}}
+                  <code>{{.WRP.Identifier}}</code>
+                  {{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.legal_representative"}}</td>
+                <td>
+                  {{if .WRP.LegalRepresentative}}
+                  <strong>{{.WRP.LegalRepresentative.Name}}</strong> ({{.WRP.LegalRepresentative.Role}})<br>
+                  <span class="text-xs text-muted">{{.WRP.LegalRepresentative.Email}} • {{.WRP.LegalRepresentative.Phone}}</span>
+                  {{else}}
+                  <span class="text-muted" style="font-style:italic;">{{T .Lang "operator.wrp.not_provided"}}</span>
+                  {{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.wrp.postal_address"}}</td>
+                <td>
+                  {{if .WRP.PostalAddress}}
+                  <span class="text-xs" style="display:inline-block; padding:1px 6px; background:#fef3c7; color:#92400e; border-radius:4px; margin-bottom:4px;">{{T .Lang "operator.wrp.not_public"}}</span><br>
+                  {{.WRP.PostalAddress.StreetAddress}}<br>
+                  {{.WRP.PostalAddress.PostalCode}} {{.WRP.PostalAddress.Locality}}, {{.WRP.PostalAddress.Country}}
+                  {{else}}
+                  <span class="text-muted" style="font-style:italic;">{{T .Lang "operator.wrp.not_provided"}}</span>
+                  {{end}}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.common.electronic_contact"}}</td>
+                <td>
+                  {{if .WRP.Contact}}
+                  {{.WRP.Contact.Email}}{{with asciiForm .WRP.Contact.Email}} <code>{{.}}</code>{{end}} • {{.WRP.Contact.Phone}}
+                  {{else}}
+                  <span class="text-muted">{{T .Lang "operator.wrp.not_provided"}}</span>
+                  {{end}}
+                </td>
+              </tr>
+              {{with certAddresses .WRP}}
+              <tr>
+                <td class="text-bold">{{T $.Lang "operator.common.cert_addresses_title"}}<br><span class="text-xs text-muted" style="font-weight:400;">{{T $.Lang "operator.common.cert_addresses_hint"}}</span></td>
+                <td>
+                  {{range .}}<div class="text-xs"><span class="text-muted">{{if .Service}}{{T $.Lang .Key .Service}}{{else}}{{T $.Lang .Key}}{{end}} :</span> {{.Value}}{{if .Signed}} <code>{{.Signed}}</code>{{end}}{{if .LeftOut}} <em>({{T $.Lang "operator.common.cert_addr_left_out"}})</em>{{end}}</div>{{end}}
+                </td>
+              </tr>
+              {{end}}
+              <tr>
+                <td class="text-bold">{{T .Lang "operator.wrp.dpa"}}</td>
+                <td>
+                  {{.WRP.SupervisoryAuthority.Name}} ({{.WRP.SupervisoryAuthority.Country}})
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: lifecycle management form (art. 9) -->
+    <div class="col-12 col-md-6 mb-3">
+      <div class="card p-3">
+        <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.lifecycle_title"}}</h2>
+        <p class="text-xs text-muted mb-3">
+          {{T .Lang "operator.wrp.lifecycle_intro"}}
+        </p>
+
+        {{if or (eq (wrpStatus .WRP.Status) "REGISTERED") (eq (wrpStatus .WRP.Status) "SUSPENDED")}}
+        <form id="lifecycleForm" action="/operator/wrp/{{.WRP.Identifier}}/lifecycle" method="POST" data-confirm="{{T .Lang "operator.wrp.confirm_target" .WRP.LegalName}}&#10;{{if eq (wrpStatus .WRP.Status) "REGISTERED"}}{{T .Lang "operator.wrp.confirm_suspend" .ActiveWRPACs .ActiveWRPRCs}}{{else}}{{T .Lang "operator.wrp.confirm_resume"}}{{end}}" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+          <!-- 1. Action selection -->
+          <div class="select-group mb-2">
+            <label class="label" for="lifecycleAction">{{T .Lang "operator.wrp.action_label"}}</label>
+            <select class="select" name="action" id="lifecycleAction" data-active-wrpacs="{{.ActiveWRPACs}}" data-active-wrprcs="{{.ActiveWRPRCs}}" required>
+              <option value="">{{T .Lang "operator.wrp.action_choose"}}</option>
+              {{if eq (wrpStatus .WRP.Status) "REGISTERED"}}
+              <option value="SUSPEND" data-confirm="{{T .Lang "operator.wrp.confirm_target" .WRP.LegalName}}&#10;{{T .Lang "operator.wrp.confirm_suspend" .ActiveWRPACs .ActiveWRPRCs}}">{{T .Lang "operator.wrp.opt_suspend"}}</option>
+              <option value="CANCEL" data-confirm="{{T .Lang "operator.wrp.confirm_target" .WRP.LegalName}}&#10;{{T .Lang "operator.wrp.confirm_cancel"}}">{{T .Lang "operator.wrp.opt_cancel"}}</option>
+              {{else if eq (wrpStatus .WRP.Status) "SUSPENDED"}}
+              <option value="RESUME" data-confirm="{{T .Lang "operator.wrp.confirm_target" .WRP.LegalName}}&#10;{{T .Lang "operator.wrp.confirm_resume"}}">{{T .Lang "operator.wrp.opt_lift"}}</option>
+              <option value="CANCEL" data-confirm="{{T .Lang "operator.wrp.confirm_target" .WRP.LegalName}}&#10;{{T .Lang "operator.wrp.confirm_cancel"}}">{{T .Lang "operator.wrp.opt_cancel"}}</option>
+              {{end}}
+            </select>
+          </div>
+
+          <!-- 2. Origin of the decision -->
+          <div class="select-group mb-2">
+            <label class="label" for="lifecycleOrigin">{{T .Lang "operator.wrp.origin_label"}}</label>
+            <select class="select" name="origin" id="lifecycleOrigin" required>
+              <option value="">{{T .Lang "operator.wrp.origin_choose"}}</option>
+              <option value="CONTROL_BODY">{{T .Lang "operator.wrp.origin_control_body"}}</option>
+              <option value="WRP_SELF">{{T .Lang "operator.wrp.origin_wrp_self"}}</option>
+              <option value="OPERATOR_INITIATIVE">{{T .Lang "operator.wrp.origin_operator"}}</option>
+            </select>
+          </div>
+
+          <!-- Supervisory body reference -->
+          <div id="controlBodyBox" class="input-group mb-2">
+            <label class="label" for="inp-control-ref">{{T .Lang "operator.wrp.control_ref_label"}}</label>
+            <input class="input" type="text" name="control_ref" id="inp-control-ref" maxlength="256" placeholder="{{T .Lang "operator.wrp.control_ref_placeholder"}}">
+          </div>
+
+          <!-- Reference of the organisation's own request, mandatory when it asked for the change -->
+          <div id="requestRefBox" class="input-group mb-2">
+            <label class="label" for="inp-request-ref">{{T .Lang "operator.wrp.request_ref_label"}}</label>
+            <input class="input" type="text" name="organisation_request_ref" id="inp-request-ref" maxlength="256">
+          </div>
+
+          <!-- Mandatory proportionality assessment (art. 9(4)) -->
+          <div id="propBox" style="display: none;" class="card p-2 mb-2" style="background:#f8fafc;">
+            <h3 style="font-size:14px; margin:0 0 8px; color: #b45309;">
+              {{T .Lang "operator.wrp.prop_title"}}
+            </h3>
+
+            <div class="input-group mb-1">
+              <label class="label text-xs" for="inp-prop-impact">{{T .Lang "operator.wrp.prop_impact_label"}}</label>
+              <textarea class="textarea" style="font-size:12px; padding:6px 10px;" name="prop_impact" id="inp-prop-impact" maxlength="4000" rows="2" placeholder="{{T .Lang "operator.wrp.prop_impact_placeholder"}}"></textarea>
+            </div>
+
+            <div class="input-group mb-1">
+              <label class="label text-xs" for="inp-prop-sev">{{T .Lang "operator.wrp.prop_severity_label"}}</label>
+              <textarea class="textarea" style="font-size:12px; padding:6px 10px;" name="prop_severity" id="inp-prop-sev" maxlength="4000" rows="2" placeholder="{{T .Lang "operator.wrp.prop_severity_placeholder"}}"></textarea>
+            </div>
+
+            <div class="input-group mb-1">
+              <label class="label text-xs" for="inp-prop-costs">{{T .Lang "operator.wrp.prop_costs_label"}}</label>
+              <textarea class="textarea" style="font-size:12px; padding:6px 10px;" name="prop_costs" id="inp-prop-costs" maxlength="4000" rows="2" placeholder="{{T .Lang "operator.wrp.prop_costs_placeholder"}}"></textarea>
+            </div>
+
+            <div>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" name="prop_prior_notice" id="chk-prior-notice" value="true">
+                <span class="text-xs">{{T .Lang "operator.wrp.prop_prior_notice"}}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Reason for the decision -->
+          <div class="input-group mb-2">
+            <label class="label" for="txt-lifecycle-reason">{{T .Lang "operator.wrp.reason_label"}}</label>
+            <textarea class="textarea" name="lifecycle_reason" id="txt-lifecycle-reason" required maxlength="4000" rows="2" placeholder="{{T .Lang "operator.wrp.reason_placeholder"}}"></textarea>
+          </div>
+
+          <!-- Cryptographic impact summary -->
+          <div class="card p-3 mb-3" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+            <h4 style="font-size:15px; margin:0 0 4px;">{{T .Lang "operator.wrp.impact_title"}}</h4>
+            <p class="text-xs mb-0" id="impactText" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%; padding:10px 16px; background:#00057B; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer;">
+            {{T .Lang "operator.wrp.submit"}}
+          </button>
+        </form>
+        {{else}}
+        <p class="text-sm mb-0">{{T .Lang "operator.wrp.cancelled_final"}}</p>
+        {{end}}
+      </div>
+    </div>
+
+  </div>
+
+  {{if .HeldRequests}}
+  <!-- Changes held for an operator (daily limit of changes applied without review) -->
+  <div class="card p-3 mb-4" style="border-left:4px solid #f59e0b;">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.held_title"}}</h2>
+    <p class="text-xs text-muted mb-2">{{T .Lang "operator.wrp.held_intro"}}</p>
+    <ul style="list-style:none; padding:0; margin:0;">
+      {{range .HeldRequests}}
+      <li class="mb-2">
+        <a href="/operator/requests/{{.RequestID}}?lang={{$.Lang}}" style="font-weight:700;"><code>{{.RequestID}}</code></a>
+        <span class="text-xs text-muted">• {{requestType $.Lang .Type}} • {{T $.Lang "operator.wrp.held_filed" .SubmittedBy (datetime $.Lang .Since)}}</span>
+        <div class="text-sm">{{.Reason}}</div>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+  {{end}}
+
+  {{if .RenewalsHeld}}
+  <!-- Renewals that the periodic job left as they are -->
+  <div class="card p-3 mb-4" style="border-left:4px solid #f59e0b;">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.renewal_held_title"}}</h2>
+    <p class="text-xs text-muted mb-2">{{T .Lang "operator.wrp.renewal_held_intro"}}</p>
+    <ul style="list-style:none; padding:0; margin:0;">
+      {{range .RenewalsHeld}}
+      <li class="mb-1 text-sm">{{if .Use}}{{T $.Lang "operator.wrp.renewal_held_use" .Use .Service .ExpiresAt}}{{else}}{{T $.Lang "operator.wrp.renewal_held_provider" .Service .ExpiresAt}}{{end}}</li>
+      {{end}}
+    </ul>
+  </div>
+  {{end}}
+
+  {{if .AccessCertificateBeyondRecord}}
+  <!-- The access certificate carries more than the record -->
+  <div class="card p-3 mb-4" style="border-left:4px solid #f59e0b;" data-notice="access-certificate-beyond-record">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.access_beyond_title"}}</h2>
+    <p class="text-xs text-muted mb-0">{{T .Lang "operator.wrp.access_beyond_intro"}}</p>
+  </div>
+  {{end}}
+
+  {{if .RenewalBlockedReason}}
+  <!-- The renewal of the registration certificates is blocked by the access certificate -->
+  <div class="card p-3 mb-4" style="border-left:4px solid #f59e0b;" data-notice="renewal-blocked">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.renewal_blocked_title"}}</h2>
+    <p class="text-xs text-muted mb-0">{{T .Lang "operator.wrp.renewal_blocked_intro" .RenewalBlockedReason}}</p>
+  </div>
+  {{end}}
+
+  <!-- Domain names in the certificate (WRPAC SAN) & operator-initiated changes -->
+  <div class="card p-3 mb-4">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.domains_title"}}</h2>
+        <p class="text-xs text-muted mb-0">
+          {{T .Lang "operator.wrp.domains_intro"}}
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-row grid-row--gutters">
+      {{range .WRP.Services}}
+      <div class="col-12 col-md-6 mb-3">
+        <div class="card p-3" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; height:100%;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div>
+              <strong style="color:#00057B; font-size:14px;">{{.ServiceTradeName}}</strong>
+              <code class="text-xs" style="display:block; color:#64748b;">ID: {{.ServiceIdentifier}}</code>
+            </div>
+            <span class="badge" style="background:#e0f2fe; color:#0369a1; font-size:11px; padding:2px 6px; border-radius:4px;">
+              {{TN $.Lang "operator.wrp.domain_count" (len .DNSNames)}}
+            </span>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-xs text-bold" style="color:#334155; display:block; margin-bottom:4px;">{{T $.Lang "operator.wrp.active_domains"}}</span>
+            {{if gt (len .DNSNames) 0}}
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                {{range .DNSNames}}
+                <code style="background:#EEF0FF; color:#00057B; padding:2px 6px; border-radius:4px; font-size:12px;">{{.}}</code>
+                {{end}}
+              </div>
+            {{else}}
+              <span class="text-xs text-muted" style="font-style:italic;">{{T $.Lang "operator.wrp.no_domains"}}</span>
+            {{end}}
+          </div>
+
+          {{if $.EditableDomains}}
+          <details>
+            <summary style="font-size:12px; font-weight:700; color:#00057B; cursor:pointer;">
+              {{T $.Lang "operator.wrp.edit_domains_summary"}}
+            </summary>
+            <form method="POST" action="/operator/wrp/{{$.WRP.Identifier}}/domains" class="mt-2 pt-2" style="border-top:1px dashed #cbd5e1;" data-single-submit>
+              <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+              <input type="hidden" name="service_id" value="{{.ServiceIdentifier}}">
+              <div class="mb-2">
+                <label class="text-xs text-muted mb-1" style="display:block;">
+                  {{T $.Lang "operator.common.dns_names_label"}}
+                </label>
+                <input type="text" class="input input--sm" name="dns_names" style="font-family:monospace; font-size:12px;" placeholder="{{T $.Lang "operator.wrp.dns_placeholder"}}" value="{{range $i, $d := .DNSNames}}{{if gt $i 0}}, {{end}}{{$d}}{{end}}">
+              </div>
+              <div class="mb-2">
+                <label class="text-xs text-muted mb-1" style="display:block;">
+                  {{T $.Lang "operator.wrp.change_reason_label"}}
+                </label>
+                <input type="text" class="input input--sm" name="comment" required placeholder="{{T $.Lang "operator.wrp.change_reason_placeholder"}}" style="font-size:12px;">
+              </div>
+              <button type="submit" class="btn btn-secondary btn-sm" style="font-size:11px;">
+                {{T $.Lang "operator.wrp.submit_update"}}
+              </button>
+            </form>
+          </details>
+          {{end}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+
+  <!-- Certificate table and single-certificate revocation -->
+  <div class="card p-3 mb-4">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.certs_title"}}</h2>
+    <p class="text-xs text-muted mb-3">
+      {{T .Lang "operator.wrp.certs_intro"}}
+    </p>
+
+    <div class="table-container mb-0">
+      <table class="table table--sticky-action">
+        <thead>
+          <tr>
+            <th scope="col">{{T .Lang "operator.wrp.col_serial"}}</th>
+            <th scope="col">{{T .Lang "operator.common.col_type"}}</th>
+            <th scope="col">{{T .Lang "operator.wrp.col_service"}}</th>
+            <th scope="col">{{T .Lang "operator.wrp.col_issued"}}</th>
+            <th scope="col">{{T .Lang "operator.wrp.col_expires"}}</th>
+            <th scope="col">{{T .Lang "operator.common.col_status"}}</th>
+            <th scope="col" style="text-align: right;">{{T .Lang "operator.common.col_action"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .WRP.Certificates}}
+          <tr>
+            <td>
+              <code>{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}</code>
+            </td>
+            <td>
+              {{if eq .Type "WRPAC"}}
+              {{template "badge" (dict "Variant" "info" "Label" "WRPAC")}}
+              {{else}}
+              {{template "badge" (dict "Label" "WRPRC")}}
+              {{end}}
+            </td>
+            <td>
+              {{if .ServiceID}}{{.ServiceID}}{{else}}<span class="text-muted">—</span>{{end}}
+            </td>
+            <td class="text-sm">{{date $.Lang .IssuedAt}}</td>
+            <td class="text-sm">{{date $.Lang .ExpiresAt}}</td>
+            <td>
+              {{if eq .Status "VALID"}}
+              {{template "badge" (dict "Variant" "success" "Label" (T $.Lang "common.cert_status_valid"))}}
+              {{else if .RevokedAt}}
+              {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "operator.wrp.cert_revoked_on" (date $.Lang .RevokedAt)))}}
+              {{else if eq .Status "EXPIRED"}}
+              {{template "badge" (dict "Variant" "warning" "Label" (T $.Lang "common.cert_status_expired"))}}
+              {{else}}
+              {{template "badge" (dict "Variant" "danger" "Label" (T $.Lang "common.cert_status_revoked"))}}
+              {{end}}
+            </td>
+            <td style="text-align: right;">
+              {{if eq .Status "VALID"}}
+              <form action="/operator/wrp/{{$.WRP.Identifier}}/revoke-cert" method="POST" style="display: inline-flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;" data-confirm="{{T $.Lang "operator.wrp.confirm_cert_target" $.WRP.LegalName .Type (or .IUseID .ServiceID "—")}}&#10;{{T $.Lang "operator.wrp.revoke_confirm"}}" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <input type="hidden" name="cert_id" value="{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}">
+                <select class="input" name="reason_code" required aria-label="{{T $.Lang "operator.wrp.revoke_reason_code"}}" style="min-width:min(160px,100%);">
+                  <option value="">{{T $.Lang "operator.wrp.revoke_reason_choose"}}</option>
+                  <option value="keyCompromise">{{T $.Lang "operator.wrp.revoke_reason.keyCompromise"}}</option>
+                  <option value="cessationOfOperation">{{T $.Lang "operator.wrp.revoke_reason.cessationOfOperation"}}</option>
+                  <option value="privilegeWithdrawn">{{T $.Lang "operator.wrp.revoke_reason.privilegeWithdrawn"}}</option>
+                  <option value="affiliationChanged">{{T $.Lang "operator.wrp.revoke_reason.affiliationChanged"}}</option>
+                  <option value="superseded">{{T $.Lang "operator.wrp.revoke_reason.superseded"}}</option>
+                </select>
+                <input class="input" type="text" name="reason_text" required maxlength="1000" aria-label="{{T $.Lang "operator.wrp.revoke_reason_text"}}" placeholder="{{T $.Lang "operator.wrp.revoke_reason_text"}}" style="min-width:min(200px,100%);">
+                <button type="submit" class="btn" style="padding:4px 8px; font-size:12px; background:#fff; color:#b91c1c; border:1px solid #b91c1c; border-radius:4px; cursor:pointer;">
+                  {{T $.Lang "operator.wrp.revoke"}}
+                </button>
+              </form>
+              {{else if .OperatorHold}}
+              <a href="#lift-{{.ID}}" class="btn" style="padding:4px 8px; font-size:12px; background:#fff; color:#0369a1; border:1px solid #0369a1; border-radius:4px; text-decoration:none;">{{T $.Lang "operator.wrp.lift_hold"}}</a>
+              {{else}}
+              <span class="text-xs text-muted">{{T $.Lang "operator.wrp.inactive"}}</span>
+              {{end}}
+            </td>
+          </tr>
+          {{else}}
+          <tr>
+            <td colspan="7" class="text-muted" style="text-align:center; padding:16px;">
+              {{T .Lang "operator.wrp.no_certs"}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {{range .WRP.Certificates}}{{if and .OperatorHold (ne .Status "VALID")}}
+  <!-- Lifting a measure: what will be signed, and the form that is bound to it -->
+  <div class="card p-3 mb-4" id="lift-{{.ID}}" style="border-left:4px solid #0369a1;">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T $.Lang "operator.wrp.lift_title"}} <code>{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}</code></h2>
+    {{if .RevokedBy}}<p class="text-xs text-muted mb-2">{{T $.Lang "operator.wrp.lift_withdrawn_by" .RevokedBy}}{{if .RevocationReasonCode}} {{T $.Lang (printf "operator.wrp.revoke_reason.%s" .RevocationReasonCode)}}{{end}}{{if .RevocationReason}}: {{.RevocationReason}}{{end}}</p>{{end}}
+    {{$view := index $.LiftViews .ID}}
+    {{if eq .Type "WRPRC"}}
+      {{if $view.Digest}}
+      <p class="text-sm mb-2"><strong>{{T $.Lang "operator.wrp.lift_content_title"}}</strong></p>
+      {{if eq $view.Blocked "no_access_certificate"}}<p class="text-sm mb-2" role="alert" style="color:#b91c1c; font-weight:600;">{{T $.Lang "operator.wrp.lift_blocked_no_access_certificate"}}</p>{{end}}
+      {{if eq $view.Blocked "not_registered"}}<p class="text-sm mb-2" role="alert" style="color:#b91c1c; font-weight:600;">{{T $.Lang "operator.wrp.lift_blocked_not_registered"}}</p>{{end}}
+      {{if $view.HeldThrough}}<p class="text-sm mb-2" style="font-weight:600;">{{T $.Lang "operator.wrp.lift_all_holds" $view.HeldThrough}}</p>{{end}}
+      {{if $view.NothingToSign}}
+      <p class="text-sm mb-2">{{T $.Lang "operator.wrp.lift_nothing"}}</p>
+      {{else if $view.SameAsWithdrawn}}
+      <p class="text-sm mb-2" style="color:#166534;">{{T $.Lang "operator.wrp.lift_same"}}</p>
+      {{else if $view.WithdrawnShown}}
+      <p class="text-sm mb-2" style="color:#b91c1c; font-weight:600;">{{T $.Lang "operator.wrp.lift_differs"}}</p>
+      {{else}}
+      <p class="text-sm mb-2" style="color:#b45309;">{{T $.Lang "operator.wrp.lift_unknown"}}</p>
+      {{end}}
+      {{range $view.Targets}}
+      {{if .Intermediary}}<p class="text-xs text-muted mb-1">{{T $.Lang "operator.wrp.lift_through_intermediary" .Intermediary}}</p>{{end}}
+      <div class="table-container mb-2">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{{T $.Lang "operator.wrp.lift_col_field"}}</th>
+              {{if $view.WithdrawnShown}}<th scope="col">{{T $.Lang "operator.wrp.lift_col_withdrawn"}}</th>{{end}}
+              <th scope="col">{{T $.Lang "operator.wrp.lift_col_to_sign"}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Fields}}
+            <tr{{if .Changed}} style="background:#fef2f2;"{{end}}>
+              <th scope="row">{{T $.Lang (printf "operator.wrp.lift_field.%s" .Key)}}{{if .Changed}} <span class="text-xs" style="color:#b91c1c;">({{T $.Lang "operator.wrp.lift_changed"}})</span>{{end}}</th>
+              {{if $view.WithdrawnShown}}<td class="text-sm" style="word-break:break-word;">{{.Withdrawn}}</td>{{end}}
+              <td class="text-sm" style="word-break:break-word;">{{.ToSign}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{end}}
+      {{if not $view.Blocked}}
+      <form action="/operator/wrp/{{$.WRP.Identifier}}/lift-hold" method="POST" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" data-confirm="{{T $.Lang "operator.wrp.confirm_cert_target" $.WRP.LegalName .Type (or .IUseID .ServiceID "—")}}&#10;{{if $view.NothingToSign}}{{T $.Lang "operator.wrp.lift_hold_confirm_nothing"}}{{else if gt (len $view.Targets) 1}}{{T $.Lang "operator.wrp.lift_hold_confirm_several" (len $view.Targets)}}{{else}}{{T $.Lang "operator.wrp.lift_hold_confirm"}}{{end}}" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+        <input type="hidden" name="cert_id" value="{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}">
+        <input type="hidden" name="content_digest" value="{{$view.Digest}}">
+        <input class="input" type="text" name="reason" required maxlength="1000" aria-label="{{T $.Lang "operator.wrp.lift_hold_reason"}}" placeholder="{{T $.Lang "operator.wrp.lift_hold_reason"}}" style="min-width:min(240px,100%);">
+        <button type="submit" class="btn" style="padding:4px 8px; font-size:12px; background:#fff; color:#0369a1; border:1px solid #0369a1; border-radius:4px; cursor:pointer;">{{T $.Lang "operator.wrp.lift_hold"}}</button>
+      </form>
+      {{end}}
+      {{else}}
+      <p class="text-sm mb-0">{{T $.Lang "operator.wrp.lift_unavailable"}}</p>
+      {{end}}
+    {{else}}
+      <form action="/operator/wrp/{{$.WRP.Identifier}}/lift-hold" method="POST" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" data-confirm="{{T $.Lang "operator.wrp.confirm_cert_target" $.WRP.LegalName .Type (or .IUseID .ServiceID "—")}}&#10;{{if eq (wrpStatus $.WRP.Status) "REGISTERED"}}{{T $.Lang "operator.wrp.lift_hold_confirm"}}{{else}}{{T $.Lang "operator.wrp.lift_hold_confirm_nothing"}}{{end}}" data-single-submit>
+        <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+        <input type="hidden" name="cert_id" value="{{if .SerialHex}}{{.SerialHex}}{{else}}{{.ID}}{{end}}">
+        <input class="input" type="text" name="reason" required maxlength="1000" aria-label="{{T $.Lang "operator.wrp.lift_hold_reason"}}" placeholder="{{T $.Lang "operator.wrp.lift_hold_reason"}}" style="min-width:min(240px,100%);">
+        <button type="submit" class="btn" style="padding:4px 8px; font-size:12px; background:#fff; color:#0369a1; border:1px solid #0369a1; border-radius:4px; cursor:pointer;">{{T $.Lang "operator.wrp.lift_hold"}}</button>
+      </form>
+    {{end}}
+  </div>
+  {{end}}{{end}}
+
+  <!-- Event log and timestamped notifications (art. 9(5)) -->
+  <div class="card p-3">
+    <h2 style="font-size:18px; margin:0 0 4px;">{{T .Lang "operator.wrp.history_title"}}</h2>
+    <p class="text-xs text-muted mb-3">
+      {{T .Lang "operator.wrp.history_intro"}}
+    </p>
+
+    <div class="grid-row grid-row--gutters">
+      {{range .WRP.StatusHistory}}
+      <div class="col-12 mb-2">
+        <div class="card p-2" style="background:#f8fafc; border-left:4px solid #00057B;">
+          <div class="grid-row grid-row--middle mb-1">
+            <span class="text-bold text-sm">
+              {{wrpStatusLabel $.Lang .FromStatus}} → {{wrpStatusLabel $.Lang .ToStatus}}
+            </span>
+            <span class="text-xs" style="display:inline-block; padding:1px 6px; background:#e0f2fe; color:#0369a1; border-radius:4px; margin-left:8px;">{{T $.Lang "operator.wrp.origin_badge" .Origin}}</span>
+            <span class="text-xs text-muted" style="margin-left:auto;">{{datetimeSec $.Lang .Timestamp}} UTC</span>
+          </div>
+
+          <p class="text-sm mb-1">
+            {{T $.Lang "operator.wrp.history_reason" .Reason}}
+          </p>
+          {{if .ControlRef}}
+          <p class="text-xs mb-1">{{T $.Lang "operator.wrp.history_control_ref" .ControlRef}}</p>
+          {{end}}
+          {{if .RequestRef}}
+          <p class="text-xs mb-1">{{T $.Lang "operator.wrp.history_request_ref" .RequestRef}}</p>
+          {{end}}
+          {{if .Actor}}
+          <p class="text-xs mb-1">{{T $.Lang "operator.wrp.history_actor" .Actor}}</p>
+          {{end}}
+
+          {{if .ProportionalityAssessment}}
+          <div class="p-1 mb-1" style="background:#fef3c7; border-radius:4px;">
+            <p class="text-xs mb-0">
+              {{T $.Lang "operator.wrp.history_proportionality" .ProportionalityAssessment.FundamentalRightsImpact .ProportionalityAssessment.DisruptionSeverity .ProportionalityAssessment.Costs}}
+            </p>
+          </div>
+          {{end}}
+
+          <div class="text-xs" style="color: #15803d;">
+            {{if .NotifiedWRPAt}}
+            <span>{{T $.Lang "operator.wrp.notified_wrp" (datetime $.Lang .NotifiedWRPAt)}}</span><br>
+            {{end}}
+            {{if .NotifiedProvidersAt}}
+            <span>{{T $.Lang "operator.wrp.notified_providers" (datetime $.Lang .NotifiedProvidersAt)}}</span>
+            {{end}}
+          </div>
+        </div>
+      </div>
+      {{else}}
+      <div class="col-12">
+        <p class="text-sm text-muted" style="font-style:italic;">{{T .Lang "operator.wrp.no_history"}}</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+
+</div>
+
+{{template "i18n-js" (dict "Lang" .Lang "Prefix" "operator.js.")}}
+<script src="/static/js/operator-wrp.js" defer></script>
+{{end}}

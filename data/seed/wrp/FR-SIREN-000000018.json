@@ -1,0 +1,224 @@
+{
+  "identifier": "FR-SIREN-000000018",
+  "legalName": "Acme Bank & Trust S.A.",
+  "tradeName": "Acme Bank",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000018"
+    },
+    {
+      "type": "VAT",
+      "value": "FR000000018"
+    },
+    {
+      "type": "EORI",
+      "value": "FR000000018"
+    },
+    {
+      "type": "LEI",
+      "value": "969500ACMEBANK000001"
+    }
+  ],
+  "country": "FR",
+  "url": "https://www.acme-bank.example",
+  "isPSB": false,
+  "legalRepresentative": {
+    "name": "Jean Dupont",
+    "email": "j.dupont@acme-bank.example",
+    "phone": "+33 1 99 00 68 10",
+    "role": "Directeur G\u00e9n\u00e9ral"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example",
+      "uri": "https://www.cnil.fr/fr/plaintes"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "5 Rue de l'Exemple",
+    "postalCode": "75002",
+    "locality": "Paris",
+    "stateOrProvince": "\u00cele-de-France",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@acme-bank.example",
+    "phone": "+33 1 99 00 68 00",
+    "uri": "https://www.acme-bank.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000018",
+  "usesIntermediaries": [
+    "FR-SIREN-000000042"
+  ],
+  "services": [
+    {
+      "serviceIdentifier": "srv-acme-onboarding",
+      "serviceTradeName": "Acme Bank Onboarding Digital",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "Ouverture de compte bancaire en ligne par pr\u00e9sentation de portefeuille EUDI"
+        },
+        {
+          "lang": "en",
+          "value": "Online bank account opening via EUDI Wallet presentation"
+        }
+      ],
+      "supportURI": "https://support.acme-bank.example",
+      "contact": {
+        "email": "support-eudi@acme-bank.example",
+        "phone": "+33 1 99 00 68 01"
+      },
+      "entitlements": [
+        "Service_Provider"
+      ],
+      "dnsNames": [
+        "auth.acme-bank.example",
+        "wallet.acme-bank.example"
+      ],
+      "intendedUses": [
+        {
+          "intendedUseIdentifier": "ouverture-compte",
+          "purpose": [
+            {
+              "lang": "fr",
+              "value": "V\u00e9rification d'identit\u00e9 KYC pour souscription de compte bancaire conforme LCB-FT"
+            },
+            {
+              "lang": "en",
+              "value": "KYC identity verification for bank account opening compliance"
+            }
+          ],
+          "privacyPolicy": {
+            "policyURI": "https://www.acme-bank.example/privacy"
+          },
+          "credentials": [
+            {
+              "format": "dc+sd-jwt",
+              "type": "urn:eudi:pid:1",
+              "claims": [
+                {
+                  "path": [
+                    "family_name"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Nom"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "given_name"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Pr\u00e9nom"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "birthdate"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Date de naissance"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "place_of_birth",
+                    "country"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Pays de naissance"
+                    }
+                  ]
+                },
+                {
+                  "path": [
+                    "nationalities",
+                    null
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Nationalit\u00e9s"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "format": "mso_mdoc",
+              "type": "eu.europa.ec.eudi.pid.1",
+              "claims": [
+                {
+                  "path": [
+                    "eu.europa.ec.eudi.pid.1",
+                    "age_over_18"
+                  ],
+                  "displayName": [
+                    {
+                      "lang": "fr",
+                      "value": "Majeur"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-09-01T10:00:00Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-f2b4a7a4876052e0ae43724df5aa2cea",
+      "type": "WRPAC",
+      "serviceId": "srv-acme-onboarding",
+      "serialHex": "f2b4a7a4876052e0ae43724df5aa2cea",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    },
+    {
+      "id": "wrpac-edef2340c62051d187d5bb3ee393e497",
+      "type": "WRPAC",
+      "serviceId": "srv-acme-onboarding",
+      "serialHex": "edef2340c62051d187d5bb3ee393e497",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:16Z",
+      "revokedAt": "2026-10-16T14:05:00Z",
+      "status": "REVOKED"
+    },
+    {
+      "id": "b31fccb5-5641-439a-96cc-0ffe40ffac01",
+      "type": "WRPRC",
+      "serviceId": "srv-acme-onboarding",
+      "intendedUseId": "ouverture-compte",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-15T02:46:15.920156Z",
+      "status": "VALID"
+    }
+  ],
+  "version": 12,
+  "status": "REGISTERED",
+  "registeredAt": "2026-09-01T10:00:00Z",
+  "updatedAt": "2026-10-15T02:46:15.920156Z"
+}

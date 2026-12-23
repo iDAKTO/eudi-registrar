@@ -1,0 +1,255 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "declarant.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/declarant?lang={{.Lang}}">{{T .Lang "declarant.breadcrumb.portal"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "declarant.request.breadcrumb" .Request.RequestID}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-4">
+    <div class="col-12 col-md-8">
+      <h1 style="font-size:26px; margin:0 0 8px;">
+        {{T .Lang "declarant.request.heading" .Request.RequestID}}
+      </h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "declarant.request.linked_wrp" .Request.WRPIdentifier}}
+      </p>
+    </div>
+    <div class="col-12 col-md-4 text-right" style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+      <div>
+      {{if or (eq .Request.Status "APPLIED") (eq .Request.Status "ACCEPTED")}}
+        {{template "badge" (dict "Variant" "success" "Label" (T .Lang "declarant.request.badge_applied"))}}
+      {{else if eq .Request.Status "UNDER_REVIEW"}}
+        {{template "badge" (dict "Variant" "info" "Label" (T .Lang "declarant.request.badge_under_review"))}}
+      {{else if eq .Request.Status "REFUSED"}}
+        {{template "badge" (dict "Variant" "danger" "Label" (T .Lang "declarant.request.badge_refused"))}}
+      {{else if eq .Request.Status "SUBMITTED"}}
+        {{template "badge" (dict "Variant" "warning" "Label" (T .Lang "declarant.request.badge_submitted"))}}
+      {{else if eq .Request.Status "ABANDONED"}}
+        {{template "badge" (dict "Label" (statusLabel .Lang "ABANDONED"))}}
+      {{else}}
+        {{template "badge" (dict "Label" (statusLabel .Lang .Request.Status))}}
+      {{end}}
+      </div>
+      {{if .CanAbandon}}
+      <div>
+        <form method="POST" action="/declarant/requests/{{.Request.RequestID}}/delete" data-confirm="{{T .Lang "declarant.request.abandon_confirm"}}" style="display:inline;" data-single-submit>
+          <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+          <button type="submit" class="btn" style="background:#fff; border:1px solid #fca5a5; color:#b91c1c; font-size:12px; padding:3px 8px; border-radius:4px; cursor:pointer;">
+            {{T .Lang "declarant.request.abandon_button"}}
+          </button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+  </div>
+
+  {{if and .User (isStaff .User)}}
+  <div class="card p-3 mb-4" style="background:#f0f9ff; border:1px solid #bae6fd; border-left:5px solid #00057B; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div style="max-width:700px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:22px;">⚖️</span>
+          <h2 style="font-size:16px; margin:0; color:#00057B; font-weight:700;">
+            {{T .Lang "declarant.request.staff.heading"}}
+          </h2>
+        </div>
+        <p class="text-xs mb-0 mt-1" style="color:#0369a1; line-height:1.5;">
+          {{T .Lang "declarant.request.staff.signed_in" .User.DisplayName .User.Role}}<br>
+          {{T .Lang "declarant.request.staff.read_only"}}
+        </p>
+      </div>
+      <div>
+        <a href="/operator/requests/{{.Request.RequestID}}?lang={{.Lang}}" class="btn" style="padding:10px 22px; background:#00057B; color:#fff; border-radius:9999px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 2px 4px rgba(0,5,123,0.15);">
+          {{T .Lang "declarant.request.staff.review_link"}}
+        </a>
+      </div>
+    </div>
+  </div>
+  {{end}}
+
+  {{if or (eq .Request.Status "APPLIED") (eq .Request.Status "ACCEPTED")}}
+  {{if eq .AppliedOutcome "wrprc"}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "declarant.request.applied.title") "Message" (T .Lang "declarant.request.applied.text_wrprc"))}}
+  {{else if eq .AppliedOutcome "wrpac"}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "declarant.request.applied.title") "Message" (T .Lang "declarant.request.applied.text_wrpac"))}}
+  {{else if eq .AppliedOutcome "none"}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "declarant.request.applied.title") "Message" (T .Lang "declarant.request.applied.text_none"))}}
+  {{else if eq .AppliedOutcome "both"}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "declarant.request.accepted.title") "Message" (T .Lang "declarant.request.accepted.text"))}}
+  {{else}}
+  {{template "alert" (dict "Type" "success" "Class" "mb-4" "Title" (T .Lang "declarant.request.applied.title") "Message" (T .Lang "declarant.request.applied.text_unknown"))}}
+  {{end}}
+  <p class="mb-4">
+    {{template "link-button" (dict "Href" (printf "/declarant/certificates?wrp=%s&lang=%s" .Request.WRPIdentifier .Lang) "Variant" "primary" "Size" "sm" "Label" (T .Lang "declarant.request.accepted.link"))}}
+  </p>
+  {{end}}
+
+  {{if .HeldReason}}
+  {{template "alert" (dict "Type" "warning" "Class" "mb-4" "Title" (T .Lang "declarant.request.held.title") "Message" (T .Lang "declarant.request.held.text" .HeldReason))}}
+  {{end}}
+
+  {{if .CanRespond}}
+  <div class="card p-3 mb-4" style="background:#fffbeb; border-left:4px solid #f59e0b;">
+    <h3 style="font-size:18px; margin:0 0 8px;">{{T .Lang "declarant.request.respond.heading"}}</h3>
+    <p class="text-sm mb-2">{{T .Lang "declarant.request.respond.help"}}</p>
+    <form method="POST" action="/declarant/requests/{{.Request.RequestID}}/respond" data-single-submit>
+      <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+      <input type="hidden" name="lang" value="{{.Lang}}">
+      <label class="label" for="response_message">{{T .Lang "declarant.request.respond.label"}}</label>
+      <textarea class="textarea" name="response_message" id="response_message" rows="5" maxlength="4000" required></textarea>
+      <div class="mt-2">
+        <button type="submit" class="btn btn--primary">{{T .Lang "declarant.request.respond.submit"}}</button>
+      </div>
+    </form>
+  </div>
+  {{end}}
+
+  {{if or (eq .Request.Status "REJECTED") (eq .Request.Status "REFUSED")}}
+  <div class="card p-3 mb-4" style="background:#fef2f2; border-left:4px solid #ef4444;">
+    <h3 style="font-size:18px; margin:0 0 8px; color:#b91c1c;">{{T .Lang "declarant.request.refusal.heading"}}</h3>
+    <p class="text-bold mb-1">{{T .Lang "declarant.request.refusal.reason_label"}}</p>
+    <p class="mb-2">
+      {{if .Request.Decision}}{{.Request.Decision.Reason}}{{else}}{{T .Lang "declarant.request.refusal.default_reason"}}{{end}}
+    </p>
+    <div style="border-top:1px solid #fecaca; padding-top:8px;">
+      <p class="text-xs mb-0">
+        <strong>{{T .Lang "declarant.request.refusal.appeal_label"}}</strong><br>
+        {{if .AppealText}}{{.AppealText}}{{else}}{{T .Lang "declarant.request.appeal_default"}}{{end}}
+      </p>
+    </div>
+  </div>
+  {{end}}
+
+  <div class="grid-row grid-row--gutters">
+    <!-- Left column: timeline & deadline -->
+    <div class="col-12 col-md-4 mb-3">
+      <div class="card p-3 mb-3">
+        <h3 style="font-size:16px; margin:0 0 12px;">{{T .Lang "declarant.request.deadline.heading"}}</h3>
+        {{if .Request.ResponseDueAt}}
+        <div class="p-2 mb-2" style="background:#f0f9ff; border-radius:4px;">
+          <p class="text-xs mb-1">{{T .Lang "declarant.request.deadline.label"}}</p>
+          <p style="font-size:20px; font-weight:700; margin:0 0 4px;">{{date .Lang .Request.ResponseDueAt}}</p>
+          <p class="text-xs mb-0">{{TN .Lang "declarant.request.deadline.standard" (cond (gt .ResponseDays 0) .ResponseDays 10)}}</p>
+        </div>
+        {{else}}
+        <p class="text-sm text-muted mb-2">{{T .Lang "declarant.request.deadline.automatic"}}</p>
+        {{end}}
+
+        <div style="border-top:1px solid #e2e8f0; padding-top:8px;">
+          <p class="text-xs text-muted mb-0">
+            <strong>{{T .Lang "declarant.request.deadline.appeal_label"}}</strong><br>
+            {{if .AppealText}}{{.AppealText}}{{else}}{{T .Lang "declarant.request.appeal_default"}}{{end}}
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <h3 style="font-size:16px; margin:0 0 12px;">{{T .Lang "declarant.request.history.heading"}}</h3>
+        <ul style="list-style: none; padding-left: 0; margin:0;">
+          {{range .Request.History}}
+          <li class="mb-2" style="border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+            <div class="text-bold text-sm">
+              {{statusLabel $.Lang .From}} → {{statusLabel $.Lang .To}}
+            </div>
+            <div class="text-xs text-muted">
+              {{T $.Lang "declarant.request.history.meta" (datetime $.Lang .At) (or (index $.ActorLabels .By) .By)}}
+            </div>
+            {{if .Comment}}
+            <p class="text-xs mt-1 mb-0" style="font-style:italic;">
+              {{T $.Lang "declarant.request.history.comment" (historyComment $.Lang .Comment)}}
+            </p>
+            {{end}}
+          </li>
+          {{end}}
+        </ul>
+      </div>
+
+      {{if .PublishedComments}}
+      <div class="card p-3 mt-3">
+        <h3 style="font-size:16px; margin:0 0 12px;">{{T .Lang "declarant.request.comments.heading"}}</h3>
+        <ul style="list-style: none; padding-left: 0; margin:0;">
+          {{range .PublishedComments}}
+          <li class="mb-2" style="border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+            <div class="text-xs text-muted">{{T $.Lang "declarant.request.comments.meta" (datetime $.Lang .At)}}</div>
+            <p class="text-sm mt-1 mb-0" style="white-space:pre-wrap;">{{.Message}}</p>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+    </div>
+
+    <!-- Right column: request content -->
+    <div class="col-12 col-md-8">
+      <div class="card p-3">
+        <h2 style="font-size:20px; margin:0 0 16px;">{{T .Lang "declarant.request.content.heading"}}</h2>
+
+        <div class="mb-4">
+          <h3 style="font-size:16px; margin:0 0 8px;">{{T .Lang "declarant.request.content.org_heading"}}</h3>
+          <div class="table-container">
+            <table class="table">
+              <tbody>
+                <tr><td class="text-bold" style="width: 35%;">{{T .Lang "declarant.request.content.legal_name"}}</td><td>{{.Request.Proposed.LegalName}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.trade_name"}}</td><td>{{.Request.Proposed.TradeName}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.identifier"}}</td><td><code>{{.Request.Proposed.Identifier}}</code></td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.country"}}</td><td>{{country .Lang .Request.Proposed.Country}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.website"}}</td><td>{{if .Request.Proposed.URL}}<a href="{{.Request.Proposed.URL}}" target="_blank" rel="noopener">{{.Request.Proposed.URL}}</a>{{else}}<span class="text-muted">—</span>{{end}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.public_entity"}}</td><td>{{if .Request.Proposed.IsPSB}}{{T .Lang "declarant.request.content.psb_yes"}}{{else}}{{T .Lang "declarant.request.content.psb_no"}}{{end}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {{if .Request.Proposed.LegalRepresentative}}
+        <div class="mb-4">
+          <h3 style="font-size:16px; margin:0 0 8px;">{{T .Lang "declarant.request.content.rep_heading"}}</h3>
+          <div class="table-container">
+            <table class="table">
+              <tbody>
+                <tr><td class="text-bold" style="width: 35%;">{{T .Lang "declarant.request.content.rep_name"}}</td><td>{{.Request.Proposed.LegalRepresentative.Name}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.rep_role"}}</td><td>{{.Request.Proposed.LegalRepresentative.Role}}</td></tr>
+                <tr><td class="text-bold">{{T .Lang "declarant.request.content.rep_email"}}</td><td><code>{{.Request.Proposed.LegalRepresentative.Email}}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {{end}}
+
+        <div>
+          <h3 style="font-size:16px; margin:0 0 8px;">{{T .Lang "declarant.request.content.services_heading" (len .Request.Proposed.Services)}}</h3>
+          {{range .Request.Proposed.Services}}
+          <div class="card p-2 mb-2" style="background:#f8fafc;">
+            <h4 style="font-size:15px; margin:0 0 4px;">{{.ServiceTradeName}}</h4>
+            <p class="text-xs text-muted mb-2">
+              {{T $.Lang "declarant.request.content.service_identifier" .ServiceIdentifier}}
+            </p>
+            <div class="mb-2">
+              <span class="text-bold text-xs">{{T $.Lang "declarant.request.content.entitlements"}}</span>
+              {{range .Entitlements}}<span class="text-xs" style="display:inline-block; padding:2px 6px; background:#e2e8f0; border-radius:4px; margin-right:4px;" title="{{.}}">{{TrEntitlement $.Lang .}}</span>{{end}}
+            </div>
+            <div>
+              <span class="text-bold text-xs">{{T $.Lang "declarant.request.content.usages" (len .IntendedUses)}}</span>
+              <ul class="text-sm mt-1 mb-0">
+                {{range .IntendedUses}}
+                <li>{{pickLang $.Lang .Purpose}}</li>
+                {{end}}
+              </ul>
+            </div>
+          </div>
+          {{end}}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,1167 @@
+{
+  "declarant.breadcrumb.aria": {
+    "text": "you are here:",
+    "context": "Declarant portal pages, accessible name of the breadcrumb navigation (read by screen readers)."
+  },
+  "declarant.breadcrumb.portal": {
+    "text": "Declarant Portal",
+    "context": "Declarant portal pages, breadcrumb link to the declarant dashboard.",
+    "max": 26
+  },
+  "declarant.label.country": {
+    "text": "Country:",
+    "context": "Declarant portal (dashboard, certificates page), label before the country of an organisation.",
+    "max": 16
+  },
+  "declarant.shared.cancel": {
+    "text": "Cancel",
+    "context": "Declarant portal, Cancel button (invitation window, domain names form).",
+    "max": 16
+  },
+  "declarant.wrprc.download_jwt": {
+    "text": "Download .jwt ↓",
+    "context": "Declarant portal (dashboard and certificates page), small button downloading a WRPRC registration certificate as a .jwt file.",
+    "max": 24
+  },
+  "declarant.wrprc.id_label": {
+    "text": "WRPRC ID:",
+    "context": "Declarant portal (dashboard, certificates page), label before the identifier of a WRPRC registration certificate.",
+    "max": 24
+  },
+  "declarant.home.title_admin": {
+    "text": "Administration & Management Portal",
+    "context": "Declarant dashboard shown to an administrator, main heading (h1)."
+  },
+  "declarant.home.title_declarant": {
+    "text": "Declarant & Relying Party Portal",
+    "context": "Declarant dashboard, main heading (h1)."
+  },
+  "declarant.home.lead_admin": {
+    "text": "Management of the EUDI Register, user authorisations (Operators, Administrators, Declarants), audit and certificates.",
+    "context": "Declarant dashboard shown to an administrator, lead paragraph under the heading."
+  },
+  "declarant.home.lead_declarant": {
+    "text": "Manage your registrations, track your requests under review, your access certificates (WRPAC) and your registration certificates (WRPRC).",
+    "context": "Declarant dashboard, lead paragraph under the heading."
+  },
+  "declarant.home.invite_user": {
+    "text": "+ Invite a user",
+    "context": "Declarant dashboard shown to an administrator, button opening the user invitation window.",
+    "max": 24
+  },
+  "declarant.home.manage_accounts": {
+    "text": "Manage accounts",
+    "context": "Declarant dashboard shown to an administrator, button leading to the account management page.",
+    "max": 24
+  },
+  "declarant.home.new_request": {
+    "text": "New request",
+    "context": "Declarant dashboard, button leading to the new registration request form.",
+    "max": 18
+  },
+  "declarant.home.my_certs": {
+    "text": "My certificates & keys",
+    "context": "Declarant dashboard, button leading to the certificates and private keys page.",
+    "max": 36
+  },
+  "declarant.home.admin.badge": {
+    "text": "Administrator privileges",
+    "context": "Declarant dashboard shown to an administrator, badge of the administration block.",
+    "max": 39
+  },
+  "declarant.home.admin.subtitle": {
+    "text": "Access control & authorisations",
+    "context": "Declarant dashboard shown to an administrator, short text next to the badge of the administration block."
+  },
+  "declarant.home.admin.heading": {
+    "text": "Account and role management",
+    "context": "Declarant dashboard shown to an administrator, heading (h2) of the administration block."
+  },
+  "declarant.home.admin.text": {
+    "text": "As a registrar administrator, you can add and invite new accounts by choosing their role (<strong>Operator</strong> to review WRP applications, <strong>Administrator</strong> for technical management and audit, or <strong>Declarant</strong>), with a restriction on the allowed authentication providers (Google, Entra ID, Keycloak).",
+    "context": "Declarant dashboard shown to an administrator, paragraph of the administration block; the role names are in bold.",
+    "html": true
+  },
+  "declarant.home.admin.invite_account": {
+    "text": "+ Invite an account (Operator, Admin, Declarant)",
+    "context": "Declarant dashboard shown to an administrator, button opening the user invitation window.",
+    "max": 77
+  },
+  "declarant.home.admin.view_accounts": {
+    "text": "View the account list",
+    "context": "Declarant dashboard shown to an administrator, button leading to the account list.",
+    "max": 34
+  },
+  "declarant.home.admin.queue": {
+    "text": "Request review queue",
+    "context": "Declarant dashboard shown to an administrator, button leading to the operator review queue.",
+    "max": 32
+  },
+  "declarant.home.admin.audit": {
+    "text": "Sealed audit log",
+    "context": "Declarant dashboard shown to an administrator, button leading to the audit log.",
+    "max": 26
+  },
+  "declarant.home.kpi.wrps": {
+    "text": "Managed organisations",
+    "context": "Declarant dashboard, label of a key figure (number of organisations managed by the user).",
+    "max": 40
+  },
+  "declarant.home.kpi.pending": {
+    "text": "Requests under review",
+    "context": "Declarant dashboard, label of a key figure (number of requests under review).",
+    "max": 40
+  },
+  "declarant.home.kpi.certs": {
+    "text": "Active certificates ({1} WRPAC • {2} WRPRC)",
+    "context": "Declarant dashboard, label of a key figure (number of active certificates); {1} = number of active WRPAC access certificates, {2} = number of active WRPRC registration certificates.",
+    "max": 64
+  },
+  "declarant.home.wrps.heading": {
+    "text": "My Registered Entities",
+    "context": "Declarant dashboard, heading (h2) of the list of the user's organisations."
+  },
+  "declarant.home.wrps.empty_title": {
+    "text": "No organisation registered",
+    "context": "Declarant dashboard, title of the information box when the user has no organisation."
+  },
+  "declarant.home.wrps.empty_text": {
+    "text": "No Relying Party is linked to your declarant account yet.",
+    "context": "Declarant dashboard, text of the information box when the user has no organisation."
+  },
+  "declarant.home.wrps.first_request": {
+    "text": "File a first registration request",
+    "context": "Declarant dashboard, button leading to the registration form when the user has no organisation.",
+    "max": 53
+  },
+  "declarant.home.wrps.psb_badge": {
+    "text": "Public (PSB)",
+    "context": "Declarant dashboard, badge of an organisation that is a public sector body (PSB).",
+    "max": 24
+  },
+  "declarant.home.wrps.services_label": {
+    "text": "Services:",
+    "context": "Declarant dashboard, organisation card, label before the number of services.",
+    "max": 16
+  },
+  "declarant.home.wrps.uri_label": {
+    "text": "URI:",
+    "context": "Declarant dashboard, organisation card, label before the identifier of the organisation (URI is a technical name).",
+    "max": 16
+  },
+  "declarant.home.wrps.wrpac_label": {
+    "text": "WRPAC:",
+    "context": "Declarant dashboard, organisation card, label before the number of active WRPAC access certificates (technical name).",
+    "max": 16
+  },
+  "declarant.home.wrps.wrprc_label": {
+    "text": "WRPRC:",
+    "context": "Declarant dashboard, organisation card, label before the number of active WRPRC registration certificates (technical name).",
+    "max": 16
+  },
+  "declarant.home.wrps.wrpac_active": {
+    "one": "{1} active",
+    "other": "{1} active",
+    "context": "Declarant dashboard, organisation card, number of active WRPAC access certificates (after « WRPAC: »); {1} = number. French: certificat (masculine).",
+    "max": 20
+  },
+  "declarant.home.wrps.wrprc_active": {
+    "one": "{1} active",
+    "other": "{1} active",
+    "context": "Declarant dashboard, organisation card, number of active WRPRC registration certificates (after « WRPRC: »); {1} = number. French: certificat (masculine).",
+    "max": 20
+  },
+  "declarant.home.wrps.new_wrprc": {
+    "text": "+ New WRPRC / Edit intended uses",
+    "context": "Declarant dashboard, organisation card, small button leading to the form for a new WRPRC or a change of intended uses.",
+    "max": 52
+  },
+  "declarant.home.wrps.certificates": {
+    "text": "Certificates",
+    "context": "Declarant dashboard, organisation card, small button leading to the certificates of the organisation.",
+    "max": 20
+  },
+  "declarant.home.wrps.public_record": {
+    "text": "Public record",
+    "context": "Declarant dashboard, organisation card, small button leading to the public page of the organisation in the register.",
+    "max": 21
+  },
+  "declarant.home.wrps.wrprc_heading": {
+    "text": "📜 WRPRC registration certificates ({1}):",
+    "context": "Declarant dashboard, organisation card, title of the list of WRPRC registration certificates; {1} = number of certificates."
+  },
+  "declarant.home.wrps.manage_all": {
+    "text": "Manage all certificates & keys →",
+    "context": "Declarant dashboard, organisation card, link to the certificates page.",
+    "max": 52
+  },
+  "declarant.home.wrprc.meta": {
+    "text": "(WRPRC ID: <code>{1}</code> • Issued on {2})",
+    "context": "Declarant dashboard, line of a WRPRC registration certificate; {1} = identifier of the certificate, {2} = issue date.",
+    "html": true
+  },
+  "declarant.home.wrprc.meta_revoked": {
+    "text": "(WRPRC ID: <code>{1}</code> • Issued on {2} • Revoked on {3})",
+    "context": "Declarant dashboard, line of a revoked WRPRC registration certificate; {1} = identifier of the certificate, {2} = issue date, {3} = revocation date.",
+    "html": true
+  },
+  "declarant.home.wrprc.details": {
+    "text": "Details 🔍",
+    "context": "Declarant dashboard, small button leading to the details of a WRPRC registration certificate (certificates page).",
+    "max": 16
+  },
+  "declarant.home.requests.heading": {
+    "text": "Review request history",
+    "context": "Declarant dashboard, heading (h2) of the table of the user's registration requests."
+  },
+  "declarant.home.requests.empty": {
+    "text": "No registration request filed yet.",
+    "context": "Declarant dashboard, message when the user has filed no request."
+  },
+  "declarant.home.requests.aria": {
+    "text": "Request history",
+    "context": "Declarant dashboard, accessible name of the table of requests (read by screen readers)."
+  },
+  "declarant.home.requests.caption": {
+    "text": "List of registration requests and review status",
+    "context": "Declarant dashboard, caption of the table of requests."
+  },
+  "declarant.home.requests.col_number": {
+    "text": "Number",
+    "context": "Declarant dashboard, table of requests, column header (request number).",
+    "max": 16
+  },
+  "declarant.home.requests.col_type": {
+    "text": "Type",
+    "context": "Declarant dashboard, table of requests, column header (request type).",
+    "max": 16
+  },
+  "declarant.home.requests.col_org": {
+    "text": "Organisation",
+    "context": "Declarant dashboard, table of requests, column header (organisation).",
+    "max": 20
+  },
+  "declarant.home.requests.col_date": {
+    "text": "Filing date",
+    "context": "Declarant dashboard, table of requests, column header (date the request was filed).",
+    "max": 18
+  },
+  "declarant.home.requests.col_status": {
+    "text": "Status",
+    "context": "Declarant dashboard, table of requests, column header (status).",
+    "max": 16
+  },
+  "declarant.home.requests.col_actions": {
+    "text": "Actions",
+    "context": "Declarant dashboard, table of requests, column header (links).",
+    "max": 16
+  },
+  "declarant.home.requests.details": {
+    "text": "Details & tracking →",
+    "context": "Declarant dashboard, table of requests, link to the page of a request.",
+    "max": 32
+  },
+  "declarant.home.requests.held": {
+    "text": "Waiting for an operator",
+    "context": "Declarant dashboard, request table, status column: mark under the status of a change held for an operator."
+  },
+  "declarant.home.requests.review": {
+    "text": "Review ⚖️",
+    "context": "Declarant dashboard seen by an operator or administrator, table of requests, link to the review page of a request.",
+    "max": 16
+  },
+  "declarant.home.invite.title": {
+    "text": "Invite a user",
+    "context": "Declarant dashboard shown to an administrator, title of the user invitation window (h3)."
+  },
+  "declarant.home.invite.intro": {
+    "text": "An invitation will be created. On the first sign-in through one of the selected OIDC providers, the account will be activated automatically with the defined authorisations.",
+    "context": "User invitation window, explanatory paragraph."
+  },
+  "declarant.home.invite.email_label": {
+    "text": "E-mail address",
+    "context": "User invitation window, label of the e-mail field (required)."
+  },
+  "declarant.home.invite.email_placeholder": {
+    "text": "e.g. jean.dupont@example.org",
+    "context": "User invitation window, placeholder of the e-mail field (example addresses, may be adapted to the language)."
+  },
+  "declarant.home.invite.role_label": {
+    "text": "Assigned role",
+    "context": "User invitation window, label of the role list (required)."
+  },
+  "declarant.home.invite.role_operator": {
+    "text": "Operator (reviews EUDI register applications)",
+    "context": "User invitation window, role list option (operator)."
+  },
+  "declarant.home.invite.role_admin": {
+    "text": "Administrator (global account management, OIDC, audit)",
+    "context": "User invitation window, role list option (administrator)."
+  },
+  "declarant.home.invite.role_declarant": {
+    "text": "Declarant (WRP representative, manages its certificates)",
+    "context": "User invitation window, role list option (declarant)."
+  },
+  "declarant.home.invite.wrp_label": {
+    "text": "Linked WRP identifiers (optional)",
+    "context": "User invitation window, label of the field listing the identifiers of the organisations linked to the account."
+  },
+  "declarant.home.invite.wrp_placeholder": {
+    "text": "e.g. FR-SIREN-000000018, FR-SIREN-000000034",
+    "context": "User invitation window, placeholder of the organisation identifiers field (example identifiers: keep them unchanged)."
+  },
+  "declarant.home.invite.wrp_help": {
+    "text": "Comma-separated. Leave empty for an Operator or Administrator.",
+    "context": "User invitation window, help text under the organisation identifiers field."
+  },
+  "declarant.home.invite.providers_label": {
+    "text": "Allowed OIDC authentication providers",
+    "context": "User invitation window, title of the list of allowed sign-in providers (check boxes)."
+  },
+  "declarant.home.invite.google_hint": {
+    "text": "(Google Workspace or personal account)",
+    "context": "User invitation window, hint after the provider name Google."
+  },
+  "declarant.home.invite.submit": {
+    "text": "Send the invitation",
+    "context": "User invitation window, submit button.",
+    "max": 31
+  },
+  "declarant.request.breadcrumb": {
+    "text": "Application {1}",
+    "context": "Request page, breadcrumb, current page; {1} = request number."
+  },
+  "declarant.request.heading": {
+    "text": "Application file <code>{1}</code>",
+    "context": "Request page, main heading (h1); {1} = request number.",
+    "html": true
+  },
+  "declarant.request.linked_wrp": {
+    "text": "Linked WRP: <strong>{1}</strong>",
+    "context": "Request page, line under the heading; {1} = identifier of the organisation (WRP) concerned by the request.",
+    "html": true
+  },
+  "declarant.request.badge_applied": {
+    "text": "✓ Validated & applied",
+    "context": "Request page, status badge of an accepted and applied request.",
+    "max": 34
+  },
+  "declarant.request.badge_under_review": {
+    "text": "⏳ Under review",
+    "context": "Request page, status badge of a request under review.",
+    "max": 23
+  },
+  "declarant.request.badge_refused": {
+    "text": "✕ Refused",
+    "context": "Request page, status badge of a refused request.",
+    "max": 16
+  },
+  "declarant.request.badge_submitted": {
+    "text": "📥 Submitted",
+    "context": "Request page, status badge of a submitted request.",
+    "max": 18
+  },
+  "declarant.request.abandon_confirm": {
+    "text": "Do you confirm that you abandon this application? It is kept by the registrar with the status Abandoned and cannot be resumed.",
+    "context": "Request page, confirmation dialog (browser confirm) before abandoning the request."
+  },
+  "declarant.request.abandon_button": {
+    "text": "Abandon this request",
+    "context": "Request page, small button abandoning the request.",
+    "max": 32
+  },
+  "declarant.request.staff.heading": {
+    "text": "Operator Portal — Review of this application",
+    "context": "Request page seen by an operator or administrator, heading (h2) of the box leading to the review page."
+  },
+  "declarant.request.staff.signed_in": {
+    "text": "You are signed in with the account <strong>{1}</strong> (role: <code>{2}</code>).",
+    "context": "Request page seen by an operator or administrator; {1} = display name of the user, {2} = technical role code.",
+    "html": true
+  },
+  "declarant.request.staff.read_only": {
+    "text": "This page shows the <strong>declarant view</strong> in read-only mode. To check the 7 regulatory criteria (identity, power of attorney, identifiers, legal basis), review the attached documents and <strong>decide (Accept, Request additional information, Refuse)</strong>, go directly to the review grid:",
+    "context": "Request page seen by an operator or administrator, explanation before the button leading to the review grid.",
+    "html": true
+  },
+  "declarant.request.staff.review_link": {
+    "text": "📋 Review and validate this application →",
+    "context": "Request page seen by an operator or administrator, button leading to the review page.",
+    "max": 64
+  },
+  "declarant.request.accepted.title": {
+    "text": "Congratulations! Your Relying Party is registered",
+    "context": "Request page, title of the success box when the request is accepted."
+  },
+  "declarant.request.accepted.text": {
+    "text": "The access certificate (WRPAC) and your registration certificates (WRPRC) have been issued. You can now download your single-use private key.",
+    "context": "Request page, text of the success box when the request is accepted."
+  },
+  "declarant.request.applied.title": {
+    "text": "Your change has been applied",
+    "context": "Request page, title of the success box when a change was applied and did not register the organisation for the first time."
+  },
+  "declarant.request.applied.text_wrprc": {
+    "text": "The registration certificates (WRPRC) have been issued. Your access certificate (WRPAC) is unchanged.",
+    "context": "Request page, text of the success box when an applied change issued registration certificates only."
+  },
+  "declarant.request.applied.text_wrpac": {
+    "text": "A new access certificate (WRPAC) has been issued. You can now download its single-use private key.",
+    "context": "Request page, text of the success box when an applied change issued an access certificate only."
+  },
+  "declarant.request.applied.text_none": {
+    "text": "The change is recorded in the register. No new certificate was issued.",
+    "context": "Request page, text of the success box when an applied change issued no certificate."
+  },
+  "declarant.request.applied.text_unknown": {
+    "text": "The request was accepted. The register does not record which certificates it issued: see your certificates for the current ones.",
+    "context": "Request page, text of the success box when an accepted request has no record of what its application issued (a request applied before this was recorded)."
+  },
+  "declarant.request.accepted.link": {
+    "text": "Go to my certificates & private keys →",
+    "context": "Request page, button leading to the certificates page after acceptance.",
+    "max": 61
+  },
+  "declarant.request.refusal.heading": {
+    "text": "Registration refusal decision",
+    "context": "Request page, heading (h3) of the refusal box."
+  },
+  "declarant.request.refusal.reason_label": {
+    "text": "Reason notified by the authority:",
+    "context": "Request page, refusal box, label before the reason of the refusal."
+  },
+  "declarant.request.refusal.default_reason": {
+    "text": "Application not compliant with the requirements of Implementing Regulation (EU) 2025/848.",
+    "context": "Request page, refusal box, reason shown when the decision has none."
+  },
+  "declarant.request.refusal.appeal_label": {
+    "text": "Means and deadlines for appeal (art. 4(3)(f)):",
+    "context": "Request page, refusal box, label before the means of redress."
+  },
+  "declarant.request.appeal_default": {
+    "text": "Under Article 4(3)(f) of Implementing Regulation (EU) 2025/848, any decision to refuse, suspend or cancel may be challenged through an administrative or judicial appeal before the competent authority (demo text).",
+    "context": "Request page, means of redress shown when the deployment defines none (refusal box and deadline box)."
+  },
+  "declarant.request.deadline.heading": {
+    "text": "Legal deadline",
+    "context": "Request page, heading (h3) of the deadline box."
+  },
+  "declarant.request.deadline.label": {
+    "text": "Regulatory response deadline:",
+    "context": "Request page, deadline box, label before the date by which the registrar must answer."
+  },
+  "declarant.request.deadline.standard": {
+    "one": "Standard deadline: {1} working day (art. 6(2))",
+    "other": "Standard deadline: {1} working days (art. 6(2))",
+    "context": "Request page, deadline box; {1} = number of working days of the response deadline."
+  },
+  "declarant.request.deadline.automatic": {
+    "text": "Automatic processing with no review delay.",
+    "context": "Request page, deadline box, text when the request needs no review."
+  },
+  "declarant.request.deadline.appeal_label": {
+    "text": "Means and deadlines for appeal:",
+    "context": "Request page, deadline box, label before the means of redress."
+  },
+  "declarant.request.history.heading": {
+    "text": "Application history",
+    "context": "Request page, heading (h3) of the history of status changes."
+  },
+  "declarant.request.history.meta": {
+    "text": "{1} • By <code>{2}</code>",
+    "context": "Request page, history entry; {1} = date and time, {2} = user name (or « system »).",
+    "html": true
+  },
+  "declarant.request.history.comment": {
+    "text": "\"{1}\"",
+    "context": "Request page, history entry, quotation marks around the comment; {1} = comment."
+  },
+  "declarant.request.comments.heading": {
+    "text": "Messages from the registrar",
+    "context": "Request page, heading (h3) of the comments that an operator published to the declarant."
+  },
+  "declarant.request.comments.meta": {
+    "text": "{1} • The registrar",
+    "context": "Request page, published comment; {1} = date and time. The name of the operator is not shown."
+  },
+  "declarant.request.history.line.submitted": {
+    "text": "Request submitted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.submitted_registration": {
+    "text": "Initial registration request submitted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.submitted_transparency": {
+    "text": "Transparency request submitted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.submitted_identity": {
+    "text": "Identity change request submitted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.submitted_mixed": {
+    "text": "Mixed request submitted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks_running_completeness": {
+    "text": "Running automatic completeness and format checks",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks_running": {
+    "text": "Running automatic checks",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks": {
+    "text": "Automatic checks",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks_form": {
+    "text": "Automatic form checks (Annex I §7-10)",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks_passed_review": {
+    "text": "Automatic checks passed — application sent for operator review",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.checks_passed_accepted": {
+    "text": "Checks passed — request accepted",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.operator_check_identity": {
+    "text": "Operator check of the identity block and entitlements",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.split_transparency": {
+    "text": "Transparency part split and validated",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.split_identity": {
+    "text": "Identity part split: operator review required",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.applied_automatically": {
+    "text": "Immediate automatic application to the register",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.application_failed": {
+    "text": "Immediate application of the request failed",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.accepted_by_operator": {
+    "text": "Request accepted by the operator",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page. It must not say that certificates were issued: the page tells separately what the acceptance issued."
+  },
+  "declarant.request.history.line.taken_into_review": {
+    "text": "Request taken into review (it was filed without being sent to the operators)",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.transparency_waits": {
+    "text": "The transparency part waits for an operator: this request carries the identity part only",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.info_requested": {
+    "text": "Additional information requested: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.info_provided": {
+    "text": "Additional information provided by the declarant: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.refused": {
+    "text": "Request refused: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.accepted": {
+    "text": "Request accepted: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.held": {
+    "text": "Held for operator review: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.blocking_failed": {
+    "text": "Blocking checks failed: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the text that follows)."
+  },
+  "declarant.request.history.line.abandoned_declarant": {
+    "text": "Request abandoned by the declarant",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.abandoned_operator": {
+    "text": "Request closed as abandoned by the operator: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the reason that follows)."
+  },
+  "declarant.request.history.line.could_not_be_kept": {
+    "text": "The change could not be kept for review",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.accepted_by_test_api": {
+    "text": "Request accepted automatically by the test API",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page."
+  },
+  "declarant.request.history.line.domains_changed": {
+    "text": "The registrar changed the domain names of the service: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the list of names)."
+  },
+  "declarant.request.history.line.domains_changed_reason": {
+    "text": "The registrar changed the domain names of the service: {1} (reason: {2})",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the list of names, {2} = the reason given)."
+  },
+  "declarant.request.history.line.rebased_identity": {
+    "text": "Request rebased from version {1} to version {2} of the register; identity changes carried over: {3}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} and {2} = versions, {3} = the fields carried over)."
+  },
+  "declarant.request.history.line.rebased": {
+    "text": "Request rebased from version {1} to version {2} of the register; changes carried over: {3}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} and {2} = versions, {3} = the fields carried over)."
+  },
+  "declarant.request.history.line.measure_accepted": {
+    "text": "Operator accepted a change to uses under a measure: {1}",
+    "context": "Request page, history entry written by the registrar, shown in the language of the page ({1} = the uses). It must not say that certificates were issued: the page tells separately what the acceptance issued."
+  },
+  "declarant.request.history.measured.service": {
+    "text": "service {1}",
+    "context": "Request page, history entry of an acceptance under a measure: one item of the list of uses ({1} = the identifier of the service). Lower case: it follows a colon or a comma."
+  },
+  "declarant.request.history.measured.use": {
+    "text": "intended use {1}",
+    "context": "Same list: the intended use of the service named just before ({1} = its identifier). Lower case."
+  },
+  "declarant.request.history.measured.intermediary": {
+    "text": "intermediary {1}",
+    "context": "Same list: the intermediary through which the certificate is issued ({1} = the identifier of its organisation). Lower case."
+  },
+  "declarant.request.content.heading": {
+    "text": "Submitted content (read-only)",
+    "context": "Request page, heading (h2) of the content of the request."
+  },
+  "declarant.request.content.org_heading": {
+    "text": "Organisation",
+    "context": "Request page, heading (h3) of the organisation table."
+  },
+  "declarant.request.content.legal_name": {
+    "text": "Official name",
+    "context": "Request page, organisation table, row header (official name of the WRP (Annex I, point 1)).",
+    "max": 32
+  },
+  "declarant.request.content.trade_name": {
+    "text": "User-friendly name",
+    "context": "Request page, organisation table, row header (user-friendly name of the WRP (Annex I, point 2: a trade name or a service name)); short form.",
+    "max": 32
+  },
+  "declarant.request.content.identifier": {
+    "text": "Identifier",
+    "context": "Request page, organisation table, row header.",
+    "max": 32
+  },
+  "declarant.request.content.country": {
+    "text": "Country",
+    "context": "Request page, organisation table, row header.",
+    "max": 32
+  },
+  "declarant.request.content.website": {
+    "text": "Website",
+    "context": "Request page, organisation table, row header.",
+    "max": 32
+  },
+  "declarant.request.content.public_entity": {
+    "text": "Public entity",
+    "context": "Request page, organisation table, row header (public sector body or not).",
+    "max": 32
+  },
+  "declarant.request.content.psb_yes": {
+    "text": "Yes (PSB)",
+    "context": "Request page, organisation table, answer: the organisation is a public sector body.",
+    "max": 16
+  },
+  "declarant.request.content.psb_no": {
+    "text": "No",
+    "context": "Request page, organisation table, answer: the organisation is not a public sector body.",
+    "max": 16
+  },
+  "declarant.request.content.rep_heading": {
+    "text": "Legal representative & power of attorney",
+    "context": "Request page, heading (h3) of the legal representative table."
+  },
+  "declarant.request.content.rep_name": {
+    "text": "Full name",
+    "context": "Request page, legal representative table, row header.",
+    "max": 32
+  },
+  "declarant.request.content.rep_role": {
+    "text": "Function",
+    "context": "Request page, legal representative table, row header (job title).",
+    "max": 32
+  },
+  "declarant.request.content.rep_email": {
+    "text": "Email",
+    "context": "Request page, legal representative table, row header (e-mail address).",
+    "max": 32
+  },
+  "declarant.request.content.services_heading": {
+    "text": "Declared services & intended uses ({1})",
+    "context": "Request page, heading (h3) of the declared services; {1} = number of services."
+  },
+  "declarant.request.content.service_identifier": {
+    "text": "Identifier: <code>{1}</code>",
+    "context": "Request page, declared service; {1} = identifier of the service.",
+    "html": true
+  },
+  "declarant.request.content.entitlements": {
+    "text": "Entitlements:",
+    "context": "Request page, declared service, label before the list of entitlements.",
+    "max": 21
+  },
+  "declarant.request.content.usages": {
+    "text": "Attribute usages ({1}):",
+    "context": "Request page, declared service, label before the list of intended uses; {1} = number of intended uses."
+  },
+  "declarant.certs.breadcrumb": {
+    "text": "My Certificates",
+    "context": "Certificates and domain names pages, breadcrumb (link to the certificates page).",
+    "max": 24
+  },
+  "declarant.certs.heading": {
+    "text": "My Certificates & Cryptographic Keys",
+    "context": "Certificates page, main heading (h1)."
+  },
+  "declarant.certs.lead": {
+    "text": "Access to the WRPAC access certificates (JAR signature) and WRPRC registration certificates (JWS) issued through this registrar.",
+    "context": "Certificates page, lead paragraph under the heading."
+  },
+  "declarant.certs.select_label": {
+    "text": "Select an entity",
+    "context": "Certificates page, label of the list choosing the organisation (when the user manages several).",
+    "max": 32
+  },
+  "declarant.certs.suspended.title": {
+    "text": "Registration SUSPENDED (art. 9(3))",
+    "context": "Certificates page, title of the alert shown when the registration of the organisation is suspended."
+  },
+  "declarant.certs.suspended.text": {
+    "text": "All WRPAC certificates have been revoked on the CRL and all WRPRC registration certificates are marked revoked on the Token Status List. EUDI wallets reject any access.",
+    "context": "Certificates page, text of the alert shown when the registration of the organisation is suspended."
+  },
+  "declarant.certs.national_id_label": {
+    "text": "National identifier:",
+    "context": "Certificates page, label before the identifier of the organisation.",
+    "max": 32
+  },
+  "declarant.certs.suspend_confirm": {
+    "text": "Warning: suspension will immediately revoke all WRPAC access certificates on the CRL and all WRPRC registration certificates on the Status List. Only the registrar can lift it, with new certificates. Confirm the suspension?",
+    "context": "Certificates page, confirmation dialog (browser confirm) before the organisation suspends its own registration."
+  },
+  "declarant.certs.suspend_button": {
+    "text": "Suspend the registration (art. 9(3))",
+    "context": "Certificates page, small button suspending the registration of the organisation.",
+    "max": 58
+  },
+  "declarant.certs.cancel_confirm": {
+    "text": "Warning: cancellation is final. It immediately revokes all WRPAC access certificates on the CRL and all WRPRC registration certificates on the Status List, and the registration cannot be resumed (it stays visible in the register with the status cancelled). Confirm the cancellation?",
+    "context": "Certificates page, confirmation dialog (browser confirm) before the organisation cancels its own registration."
+  },
+  "declarant.certs.confirm_target": {
+    "text": "Organisation: {1}",
+    "context": "Certificates page, first line of the confirmation dialogs of a suspension and of a cancellation; {1} = legal name of the organisation."
+  },
+  "declarant.certs.cancel_button": {
+    "text": "Cancel the registration (art. 9(3))",
+    "context": "Certificates page, small button cancelling the registration of the organisation.",
+    "max": 56
+  },
+  "declarant.certs.wrpac.heading": {
+    "text": "WRPAC Access Certificate (OpenID4VP JAR signature)",
+    "context": "Certificates page, heading (h2) of the access certificate section."
+  },
+  "declarant.certs.wrpac.lead": {
+    "text": "Built to follow ETSI TS 119 411-8 & RFC 5280. Lets your service's server sign the authorisation request (JAR, x5c) validated by the user's wallet (<a href=\"{1}\" target=\"_blank\" rel=\"noopener\">OpenID4VP 1.0 specification ↗</a>).",
+    "context": "Certificates page, access certificate section, paragraph under the heading; {1} = URL of the OpenID4VP specification (opens in a new tab).",
+    "html": true
+  },
+  "declarant.certs.wrpac.serial": {
+    "text": "SERIAL NUMBER (HEX)",
+    "context": "Certificates page, access certificate, label of the serial number (displayed in capitals by the style sheet).",
+    "max": 40
+  },
+  "declarant.certs.wrpac.issued_on": {
+    "text": "ISSUED ON",
+    "context": "Certificates page, access certificate, label of the issue date (displayed in capitals by the style sheet).",
+    "max": 24
+  },
+  "declarant.certs.wrpac.expires_on": {
+    "text": "EXPIRES ON",
+    "context": "Certificates page, access certificate, label of the expiry date (displayed in capitals by the style sheet).",
+    "max": 24
+  },
+  "declarant.certs.wrpac.crl_status": {
+    "text": "CRL STATUS",
+    "context": "Certificates page, access certificate, label of the revocation status (displayed in capitals by the style sheet).",
+    "max": 24
+  },
+  "declarant.certs.wrpac.valid_not_revoked": {
+    "text": "Valid (not revoked)",
+    "context": "Certificates page, access certificate, status badge when the certificate is not on the CRL.",
+    "max": 31
+  },
+  "declarant.certs.wrpac.san_heading": {
+    "text": "DOMAIN NAMES IN THE CERTIFICATE (SAN dNSName)",
+    "context": "Certificates page, access certificate, label of the domain names in the certificate (displayed in capitals by the style sheet)."
+  },
+  "declarant.certs.wrpac.no_domain": {
+    "text": "No dNSName domain declared for this entity.",
+    "context": "Certificates page, access certificate, text when no domain name is declared."
+  },
+  "declarant.certs.wrpac.edit_domains": {
+    "text": "🌐 Edit domains",
+    "context": "Certificates page, access certificate, button leading to the domain names page.",
+    "max": 23
+  },
+  "declarant.certs.wrpac.openssl": {
+    "text": "🔍 OpenSSL description of the WRPAC certificate (x509 -text -noout)",
+    "context": "Certificates page, access certificate, title of the expandable block showing the OpenSSL dump of the certificate."
+  },
+  "declarant.certs.wrpac.download_crt": {
+    "text": "Download WRPAC (.crt) ↓",
+    "context": "Certificates page, access certificate, button downloading the certificate.",
+    "max": 37
+  },
+  "declarant.certs.wrpac.download_chain": {
+    "text": "Download X.509 chain (.pem) ↓",
+    "context": "Certificates page, access certificate, button downloading the certificate chain.",
+    "max": 47
+  },
+  "declarant.certs.wrpac.none": {
+    "text": "No active access certificate issued for this entity.",
+    "context": "Certificates page, access certificate section, message when the organisation has no active access certificate."
+  },
+  "declarant.certs.key.heading": {
+    "text": "Access Certificate Private Key",
+    "context": "Certificates page, heading (h3) of the private key block."
+  },
+  "declarant.certs.key.warning_title": {
+    "text": "SINGLE DOWNLOAD — WARNING",
+    "context": "Certificates page, private key block, title of the warning: the private key can be downloaded only once (written in capitals)."
+  },
+  "declarant.certs.key.warning_text": {
+    "text": "For strict cryptographic security reasons, your private key is stored under temporary encryption. It can be downloaded only once. As soon as the retrieval is confirmed, the private key will be permanently erased and purged from our servers. Make sure to store it immediately in an infrastructure vault or a secure HSM.",
+    "context": "Certificates page, private key block, text of the warning about the single download."
+  },
+  "declarant.certs.key.confirm": {
+    "text": "Do you confirm the immediate download? The private key will be permanently erased by the registrar at the end of this operation.",
+    "context": "Certificates page, confirmation dialog (browser confirm) before downloading the private key."
+  },
+  "declarant.certs.key.confirm_target": {
+    "text": "Organisation: {1} — Access certificate: {2}",
+    "context": "Certificates page, first line of the confirmation dialog before downloading the private key; {1} = legal name of the organisation, {2} = serial number of the access certificate (hexadecimal)."
+  },
+  "declarant.certs.key.format_legend": {
+    "text": "1. Choose the private key format:",
+    "context": "Certificates page, private key block, title of the format choice (radio buttons)."
+  },
+  "declarant.certs.key.format_p12": {
+    "text": "<strong>PKCS#12 (<code>.p12</code>)</strong> — Full key + certificate bundle (recommended)",
+    "context": "Certificates page, private key block, format option PKCS#12 (keep the format name and file extension).",
+    "html": true
+  },
+  "declarant.certs.key.format_pem": {
+    "text": "<strong>PEM (<code>.key</code>)</strong> — EC PKCS#8 private key",
+    "context": "Certificates page, private key block, format option PEM (keep the format name and file extension).",
+    "html": true
+  },
+  "declarant.certs.key.format_jwk": {
+    "text": "<strong>JWK (<code>.json</code>)</strong> — JSON Web Key",
+    "context": "Certificates page, private key block, format option JWK (JSON Web Key is the name of the standard; keep it).",
+    "html": true
+  },
+  "declarant.certs.key.password_label": {
+    "text": "2. Encryption password for the .p12 file:",
+    "context": "Certificates page, private key block, label of the password field of the PKCS#12 file."
+  },
+  "declarant.certs.key.password_help": {
+    "text": "Needed to import the certificate and private key into your web server or TLS reverse proxy.",
+    "context": "Certificates page, private key block, help text under the password label."
+  },
+  "declarant.certs.key.password_placeholder": {
+    "text": "Enter a strong password",
+    "context": "Certificates page, private key block, placeholder of the password field."
+  },
+  "declarant.certs.key.show_password_aria": {
+    "text": "Show password",
+    "context": "Certificates page, private key block, accessible name of the button showing the password (the script then uses common.js.hide_password / common.js.show_password)."
+  },
+  "declarant.certs.key.copy_aria": {
+    "text": "Copy the password",
+    "context": "Certificates page, private key block, accessible name of the button copying the password."
+  },
+  "declarant.certs.key.copy_title": {
+    "text": "Copy the password to the clipboard",
+    "context": "Certificates page, private key block, tooltip of the button copying the password."
+  },
+  "declarant.certs.key.copy_button": {
+    "text": "📋 Copy",
+    "context": "Certificates page, private key block, button copying the password to the clipboard.",
+    "max": 16
+  },
+  "declarant.certs.key.copied": {
+    "text": "✓ Password copied to the clipboard!",
+    "context": "Certificates page, private key block, confirmation shown for a few seconds after copying the password."
+  },
+  "declarant.certs.key.download_button": {
+    "text": "Download the private key (single use & immediate purge)",
+    "context": "Certificates page, private key block, submit button downloading the private key once.",
+    "max": 88
+  },
+  "declarant.certs.key.purged_title": {
+    "text": "Private key delivered and purged",
+    "context": "Certificates page, private key block, title of the information when the key was already downloaded."
+  },
+  "declarant.certs.key.purged_text": {
+    "text": "The private key has already been handed over to the declarant and deleted from the server in line with the security policy.",
+    "context": "Certificates page, private key block, text when the key was already downloaded."
+  },
+  "declarant.certs.wrprc.heading": {
+    "text": "WRPRC registration certificates (JWS TS 119 475)",
+    "context": "Certificates page, heading (h2) of the registration certificates section."
+  },
+  "declarant.certs.wrprc.lead": {
+    "one": "Signed registration certificates for each declared purpose and service ({1} certificate listed). These certificates are presented to the wallet when attributes are requested.",
+    "other": "Signed registration certificates for each declared purpose and service ({1} certificates listed). These certificates are presented to the wallet when attributes are requested.",
+    "context": "Certificates page, registration certificates section, paragraph under the heading; {1} = number of certificates listed."
+  },
+  "declarant.certs.wrprc.new": {
+    "text": "+ New WRPRC",
+    "context": "Certificates page, button leading to the form for a new WRPRC registration certificate.",
+    "max": 18
+  },
+  "declarant.certs.wrprc.none": {
+    "text": "No WRPRC registration certificate issued.",
+    "context": "Certificates page, registration certificates section, message when there is none."
+  },
+  "declarant.certs.wrprc.service": {
+    "text": "Service: {1}",
+    "context": "Certificates page, heading (h3) of a registration certificate; {1} = name of the service."
+  },
+  "declarant.certs.wrprc.service_default": {
+    "text": "Declared service",
+    "context": "Certificates page, name of the service of a registration certificate when it has none (inserted in « Service: {1} »)."
+  },
+  "declarant.certs.wrprc.issuer_badge": {
+    "text": "Issuer WRPRC",
+    "context": "Certificates page, badge of a registration certificate issued for an attestation issuer.",
+    "max": 20
+  },
+  "declarant.certs.wrprc.revoked_replaced": {
+    "text": "Revoked / Replaced",
+    "context": "Certificates page, status badge of a revoked or replaced registration certificate (French: certificat, masculine).",
+    "max": 29
+  },
+  "declarant.certs.wrprc.revoked_by_registrar": {
+    "text": "Revoked by the registrar",
+    "context": "Certificates page, status badge of a registration certificate that an operator revoked on its own (nothing replaced it).",
+    "max": 29
+  },
+  "declarant.certs.wrprc.valid_active": {
+    "text": "Valid & active",
+    "context": "Certificates page, status badge of a valid registration certificate (French: certificat, masculine).",
+    "max": 23
+  },
+  "declarant.certs.wrprc.issuer_entitlements": {
+    "text": "Issuer entitlements:",
+    "context": "Certificates page, registration certificate of an issuer, label before the list of entitlements."
+  },
+  "declarant.certs.wrprc.provided": {
+    "text": "Provided attestations:",
+    "context": "Certificates page, registration certificate of an issuer, label before the list of attestation types the issuer provides."
+  },
+  "declarant.certs.wrprc.provided_item": {
+    "text": "<strong>{1}</strong>: {2}",
+    "context": "Certificates page, registration certificate of an issuer, one provided attestation; {1} = format (code such as mso_mdoc or dc+sd-jwt), {2} = attestation type (technical identifier). Only the punctuation is translated.",
+    "html": true
+  },
+  "declarant.certs.wrprc.status_index": {
+    "text": "Status List index:",
+    "context": "Certificates page, registration certificate, label before its index in the Token Status List."
+  },
+  "declarant.certs.wrprc.purpose": {
+    "text": "Purpose:",
+    "context": "Certificates page, registration certificate, label before the declared purpose.",
+    "max": 16
+  },
+  "declarant.certs.wrprc.purpose_default": {
+    "text": "Identity verification and EUDI attribute presentation",
+    "context": "Certificates page, registration certificate, purpose shown when none is recorded."
+  },
+  "declarant.certs.wrprc.intended_use_id": {
+    "text": "Intended Use ID:",
+    "context": "Certificates page, registration certificate, label before the identifier of the intended use."
+  },
+  "declarant.certs.wrprc.san_domains": {
+    "text": "Associated SAN domains:",
+    "context": "Certificates page, registration certificate, label before the domain names."
+  },
+  "declarant.certs.wrprc.validity": {
+    "text": "Issued on: <strong>{1}</strong> • Expires on: <strong>{2}</strong>",
+    "context": "Certificates page, registration certificate; {1} = issue date and time, {2} = expiry date.",
+    "html": true
+  },
+  "declarant.certs.wrprc.revoked_on": {
+    "text": "Revoked on: {1}",
+    "context": "Certificates page, revoked registration certificate; {1} = revocation date and time."
+  },
+  "declarant.certs.wrprc.domains_button": {
+    "text": "Domains 🌐",
+    "context": "Certificates page, registration certificate, small button leading to the domain names of the service.",
+    "max": 16
+  },
+  "declarant.certs.wrprc.edit_uses": {
+    "text": "Edit intended uses ✏️",
+    "context": "Certificates page, registration certificate, small button leading to the form changing the intended uses.",
+    "max": 34
+  },
+  "declarant.certs.wrprc.dcql": {
+    "text": "DCQL block <code>credentials</code> as signed in the WRPRC (raw format):",
+    "context": "Certificates page, decoded registration certificate, title of the raw DCQL block (credentials is a technical name).",
+    "html": true
+  },
+  "declarant.certs.wrprc.payload": {
+    "text": "Full decoded payload of the WRPRC registration certificate (Table 7 ETSI TS 119 475):",
+    "context": "Certificates page, decoded registration certificate, title of the JSON payload."
+  },
+  "declarant.certs.wrprc.jws": {
+    "text": "Signed WRPRC JWS token (JAdES B-B, following ETSI TS 119 475):",
+    "context": "Certificates page, decoded registration certificate, title of the signed token."
+  },
+  "declarant.certs.wrprc.jwt_copied": {
+    "text": "JWT token copied to the clipboard!",
+    "context": "Certificates page, message (browser alert) after copying the signed token."
+  },
+  "declarant.certs.wrprc.copy_jwt": {
+    "text": "Copy the JWT 📋",
+    "context": "Certificates page, decoded registration certificate, button copying the signed token.",
+    "max": 23
+  },
+  "declarant.certs.wrprc.issuer_info": {
+    "text": "Extract <code>issuer_info</code> (OpenID4VCI — registration certificate of the issuer, ready to use):",
+    "context": "Certificates page, decoded registration certificate of an issuer, title of the issuer_info block (technical name).",
+    "html": true
+  },
+  "declarant.certs.wrprc.issuer_info_copied": {
+    "text": "issuer_info JSON copied to the clipboard!",
+    "context": "Certificates page, message (browser alert) after copying the issuer_info block."
+  },
+  "declarant.certs.wrprc.copy_issuer_info": {
+    "text": "Copy issuer_info 📋",
+    "context": "Certificates page, decoded registration certificate of an issuer, button copying the issuer_info block.",
+    "max": 29
+  },
+  "declarant.domains.breadcrumb": {
+    "text": "Service domains",
+    "context": "Domain names page, breadcrumb, current page.",
+    "max": 24
+  },
+  "declarant.domains.heading": {
+    "text": "Service domain names (SAN WRPAC)",
+    "context": "Domain names page, main heading (h1)."
+  },
+  "declarant.domains.lead": {
+    "text": "Service: <strong>{1}</strong> <code>({2})</code> • Entity: <strong>{3}</strong>",
+    "context": "Domain names page, line under the heading; {1} = name of the service, {2} = identifier of the service, {3} = name of the organisation.",
+    "html": true
+  },
+  "declarant.domains.back": {
+    "text": "← Back to certificates",
+    "context": "Domain names page, button back to the certificates page.",
+    "max": 36
+  },
+  "declarant.domains.info.heading": {
+    "text": "ℹ️ Domain name ownership check (RFC 8555 / TS 119 411-8)",
+    "context": "Domain names page, heading (h2) of the information box."
+  },
+  "declarant.domains.info.intro": {
+    "text": "The domain names (dNSName) included in the Subject Alternative Name (SAN) extension of your access certificate <strong>WRPAC</strong> must be strictly declared and verified.",
+    "context": "Domain names page, information box, paragraph.",
+    "html": true
+  },
+  "declarant.domains.info.fqdn": {
+    "text": "Only fully qualified domain names (FQDN, e.g. <code>auth.example.org</code>) are allowed.",
+    "context": "Domain names page, information box, rule (the example domain name may be adapted to the language).",
+    "html": true
+  },
+  "declarant.domains.info.wildcards": {
+    "text": "Wildcards (<code>*</code>) and IP addresses are <strong>not allowed</strong>.",
+    "context": "Domain names page, information box, rule.",
+    "html": true
+  },
+  "declarant.domains.info.max": {
+    "text": "Each service can declare at most <strong>10 domain names</strong>.",
+    "context": "Domain names page, information box, rule.",
+    "html": true
+  },
+  "declarant.domains.info.dns": {
+    "text": "To prove ownership of each name, a DNS TXT record of the form <code>_eudi-registrar.&lt;domain&gt; = \"&lt;token&gt;\"</code> will be checked by the operator before acceptance.",
+    "context": "Domain names page, information box, rule; the code shows the form of the DNS record (&lt;domain&gt; and &lt;token&gt; are placeholders and may be translated).",
+    "html": true
+  },
+  "declarant.domains.info.superseded": {
+    "text": "Any change triggers the issuance of a new WRPAC certificate and the revocation of the old one with reason <em>superseded</em>.",
+    "context": "Domain names page, information box, rule (superseded is the technical revocation reason; keep it).",
+    "html": true
+  },
+  "declarant.domains.form.heading": {
+    "text": "List of domain names for this service",
+    "context": "Domain names page, heading (h2) of the form."
+  },
+  "declarant.domains.form.help": {
+    "text": "Add or remove the FQDNs used by your authentication servers or reverse proxies.",
+    "context": "Domain names page, help text under the form heading."
+  },
+  "declarant.domains.form.add": {
+    "text": "+ Add a domain",
+    "context": "Domain names page, button adding a domain name field.",
+    "max": 23
+  },
+  "declarant.js.domain_placeholder": {
+    "text": "e.g. auth.example.org",
+    "context": "Domain names page, placeholder of a domain name field (also used by the script that adds fields); the example may be adapted to the language."
+  },
+  "declarant.js.domain_delete": {
+    "text": "Delete",
+    "context": "Domain names page, tooltip of the ✕ button removing a domain name field (also used by the script that adds fields).",
+    "max": 16
+  },
+  "declarant.domains.form.limit": {
+    "text": "Maximum of 10 domain names reached for this service.",
+    "context": "Domain names page, warning shown when 10 domain name fields are present."
+  },
+  "declarant.domains.form.submit": {
+    "text": "Save and submit the update",
+    "context": "Domain names page, submit button.",
+    "max": 71
+  },
+  "declarant.request.respond.heading": {
+    "text": "The registrar needs more information",
+    "context": "Request page: heading of the box where the declarant answers a request for more information."
+  },
+  "declarant.request.held.title": {
+    "text": "Waiting for an operator",
+    "context": "Declarant's request page: title of the notice shown when a change was held for an operator instead of being applied at once.",
+    "max": 48
+  },
+  "declarant.request.held.text": {
+    "text": "This change was not applied at once and has not been refused: it waits for an operator, who will accept or refuse it. {1} Until it is decided, your organisation cannot have another change held. You can withdraw this one with the button at the top of the page.",
+    "context": "Declarant's request page: text of the notice shown when a change was held for an operator; {1} = the reason of the hold, a full sentence."
+  },
+  "declarant.request.respond.help": {
+    "text": "Read the request in the history, then answer below. Your answer returns the request to review. You can also withdraw the request with the button at the top of the page and file a new one.",
+    "context": "Request page: help text of the box where the declarant answers a request for more information."
+  },
+  "declarant.request.respond.label": {
+    "text": "Your answer",
+    "context": "Request page: label of the answer field (up to 4,000 characters)."
+  },
+  "declarant.request.respond.submit": {
+    "text": "Send the answer",
+    "context": "Request page: button that sends the answer to a request for more information."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "identifier": "FR-SIREN-000000059",
+  "legalName": "Fintech Suspendue SAS",
+  "tradeName": "Quorvalis Pay",
+  "identifiers": [
+    {
+      "type": "SIREN",
+      "value": "000000059"
+    },
+    {
+      "type": "VAT",
+      "value": "FR000000059"
+    }
+  ],
+  "country": "FR",
+  "url": "https://www.quorvalis.example",
+  "isPSB": false,
+  "legalRepresentative": {
+    "name": "Alice Martin",
+    "email": "a.martin@quorvalis.example",
+    "role": "Directrice G\u00e9n\u00e9rale"
+  },
+  "noOtherNationalRegistration": true,
+  "supervisoryAuthority": {
+    "name": "Commission Nationale de l'Informatique et des Libert\u00e9s (CNIL)",
+    "country": "FR",
+    "contact": {
+      "email": "contact@dpa.example"
+    },
+    "uri": "https://www.cnil.fr"
+  },
+  "postalAddress": {
+    "streetAddress": "4 Rue de l'Exemple",
+    "postalCode": "75001",
+    "locality": "Paris",
+    "country": "FR"
+  },
+  "contact": {
+    "email": "contact@quorvalis.example"
+  },
+  "registryURI": "http://localhost:8080/wrp/FR-SIREN-000000059",
+  "services": [
+    {
+      "serviceIdentifier": "srv-quorvalis-checkout",
+      "serviceTradeName": "Quorvalis Pay Checkout",
+      "srvDescription": [
+        {
+          "lang": "fr",
+          "value": "Passerelle de paiement en ligne (service suspendu)"
+        }
+      ],
+      "supportURI": "https://support.quorvalis.example",
+      "entitlements": [
+        "Service_Provider"
+      ],
+      "intendedUses": [
+        {
+          "intendedUseIdentifier": "iuse-quorvalis-01",
+          "purpose": [
+            {
+              "lang": "fr",
+              "value": "Paiement en ligne"
+            }
+          ],
+          "privacyPolicy": {
+            "policyURI": "https://www.quorvalis.example/privacy"
+          },
+          "credentials": [
+            {
+              "format": "dc+sd-jwt",
+              "type": "urn:eudi:pid:1",
+              "claims": [
+                {
+                  "path": [
+                    "family_name"
+                  ]
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-08-01T10:00:00Z",
+          "status": "SUSPENDED"
+        }
+      ],
+      "status": "SUSPENDED"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "wrpac-60d26532708b5a27ae0123260eec7894",
+      "type": "WRPAC",
+      "serviceId": "srv-quorvalis-checkout",
+      "serialHex": "60d26532708b5a27ae0123260eec7894",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-14T06:38:18Z",
+      "revokedAt": "2026-10-16T14:05:00Z",
+      "status": "REVOKED"
+    },
+    {
+      "id": "c3b00ecc-1fa2-4739-b1ef-ba6223612ee0",
+      "type": "WRPRC",
+      "serviceId": "srv-quorvalis-checkout",
+      "intendedUseId": "iuse-quorvalis-01",
+      "issuedAt": "2026-10-16T14:00:00Z",
+      "expiresAt": "2027-10-14T06:38:18Z",
+      "revokedAt": "2026-10-16T14:05:00Z",
+      "status": "REVOKED"
+    }
+  ],
+  "statusHistory": [
+    {
+      "timestamp": "2026-09-20T14:00:00Z",
+      "fromStatus": "REGISTERED",
+      "toStatus": "SUSPENDED",
+      "origin": "CONTROL_BODY",
+      "reason": "Suspension conservatoire suite \u00e0 enqu\u00eate CNIL",
+      "appeals": "Recours gracieux sous 2 mois devant l'autorit\u00e9"
+    }
+  ],
+  "version": 9,
+  "status": "SUSPENDED",
+  "registeredAt": "2026-08-01T10:00:00Z",
+  "updatedAt": "2026-10-15T06:18:59.472656Z"
+}

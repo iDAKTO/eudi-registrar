@@ -1,0 +1,74 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6">
+  <div class="grid-row grid-row--middle mb-6">
+    <div class="col-12 col-md-8">
+      <p class="mb-2">
+        {{template "badge" (dict "Variant" "info" "Label" (T .Lang "public.home.compliance_badge"))}}
+      </p>
+      <h1 class="mb-2">{{siteTitle .Lang}}</h1>
+      <p class="lead mb-4">{{T .Lang "common.site_tagline"}}</p>
+
+      <form action="/services" method="GET" role="search" class="mb-4" id="search-services">
+        <input type="hidden" name="lang" value="{{.Lang}}">
+        <div style="display:flex; gap:8px; max-width:600px;">
+          <input class="input" type="search" id="search-input" name="q" placeholder="{{T .Lang "common.search_placeholder"}}" aria-label="{{T .Lang "common.search_placeholder"}}">
+          {{template "button" (dict "Type" "submit" "Variant" "primary" "Label" (T .Lang "common.search_btn"))}}
+        </div>
+      </form>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        {{template "link-button" (dict "Href" (printf "/services?lang=%s" .Lang) "Variant" "primary" "Label" (T .Lang "public.home.browse_button"))}}
+        {{template "link-button" (dict "Href" (printf "/login?lang=%s" .Lang) "Variant" "secondary" "Label" (T .Lang "common.nav_register_org"))}}
+        {{template "link-button" (dict "Href" "/api" "Variant" "tertiary" "Target" "_blank" "Rel" "noopener" "Label" (printf "%s ↗" (T .Lang "common.nav_api")))}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Key figures -->
+  <section class="mb-6" aria-labelledby="stats-heading">
+    <h2 id="stats-heading" style="font-size:22px;" class="mb-3">{{T .Lang "public.home.stats_heading"}}</h2>
+    <div class="grid-row grid-row--gutters">
+      <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="tile">
+          <h3 class="tile__title" style="color:#00057B;">{{num .Lang .Stats.WRPCount}}</h3>
+          <p class="tile__desc">{{T .Lang "common.stats_wrps"}}</p>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="tile">
+          <h3 class="tile__title" style="color:#00057B;">{{num .Lang .Stats.ServiceCount}}</h3>
+          <p class="tile__desc">{{T .Lang "common.stats_services"}}</p>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="tile">
+          <h3 class="tile__title" style="color:#00057B;">{{num .Lang .Stats.IntendedUseCount}}</h3>
+          <p class="tile__desc">{{T .Lang "common.stats_usages"}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles and journeys -->
+  <section aria-labelledby="roles-heading">
+    <h2 id="roles-heading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">{{T .Lang "public.home.roles_heading"}}</h2>
+    <div class="grid-row grid-row--gutters">
+      <div class="col-12 col-md-4 mb-3">
+        {{template "card" (dict "Title" (T .Lang "public.home.card_users_title") "Description" (T .Lang "public.home.card_users_desc") "Href" (printf "/services?lang=%s" .Lang) "ActionLabel" (T .Lang "public.home.browse_button"))}}
+      </div>
+
+      <div class="col-12 col-md-4 mb-3">
+        {{template "card" (dict "Title" (T .Lang "public.home.card_wrp_title") "Description" (T .Lang "public.home.card_wrp_desc") "Href" (printf "/login?lang=%s" .Lang) "ActionLabel" (T .Lang "public.home.card_wrp_action"))}}
+      </div>
+
+      <div class="col-12 col-md-4 mb-3">
+        {{template "card" (dict "Title" (T .Lang "public.home.card_dev_title") "Description" (T .Lang "public.home.card_dev_desc") "Href" (printf "/trust?lang=%s" .Lang) "ActionLabel" (T .Lang "public.home.card_dev_action"))}}
+      </div>
+    </div>
+  </section>
+</div>
+{{end}}

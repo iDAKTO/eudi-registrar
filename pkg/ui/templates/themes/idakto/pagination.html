@@ -1,0 +1,19 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "pagination"}}
+{{if gt .TotalPages 1}}
+<nav class="idk-pagination" role="navigation" aria-label="{{T .Lang "theme.pagination.aria"}}" style="display:flex; justify-content:center; gap:8px; margin:24px 0;">
+  {{range .Items}}
+    {{if .IsActive}}
+      <span class="idk-btn idk-btn--secondary idk-btn--sm" aria-current="page">{{.PageNumber}}</span>
+    {{else if .IsEllipsis}}
+      <span style="padding:8px 12px; color:var(--idk-grey-text);">…</span>
+    {{else}}
+      <a href="{{.URL}}" class="idk-btn idk-btn--tertiary idk-btn--sm">{{.PageNumber}}</a>
+    {{end}}
+  {{end}}
+</nav>
+{{end}}
+{{end}}

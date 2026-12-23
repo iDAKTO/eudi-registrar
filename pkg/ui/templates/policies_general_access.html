@@ -1,0 +1,51 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/registration-policy?lang={{.Lang}}">{{T .Lang "common.nav_policy"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "common.nav_general_access"}}</li>
+    </ol>
+  </nav>
+
+  <p class="mb-2">{{template "badge" (dict "Variant" "info" "Label" (T .Lang "legal.access_policy.legal_basis_badge"))}}</p>
+  <h1 class="mb-2">{{T .Lang "common.nav_general_access"}}</h1>
+  <p class="lead mb-4">
+    {{T .Lang "legal.access_policy.lead"}}
+  </p>
+
+  <div class="card p-4 mb-4">
+    <div class="card p-3 mb-4" style="background:#f0f9ff; border-left:4px solid #0284c7;">
+      <h2 style="font-size:18px; margin:0 0 8px;">{{T .Lang "legal.access_policy.commitment_heading"}}</h2>
+      <p class="mb-0">
+        {{T .Lang "legal.access_policy.commitment_text"}}
+      </p>
+    </div>
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.access_policy.detection_heading"}}</h2>
+    <p class="mb-3">
+      {{T .Lang "legal.access_policy.detection_text"}}
+    </p>
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.access_policy.responsibility_heading"}}</h2>
+    <p class="mb-3">
+      {{T .Lang "legal.access_policy.responsibility_text"}}
+    </p>
+
+    <h2 style="font-size:20px;" class="mb-2">{{T .Lang "legal.access_policy.reporting_heading"}}</h2>
+    <p class="mb-2">
+      {{T .Lang "legal.access_policy.reporting_text"}}
+    </p>
+    {{- $d := deployment}}
+    <p class="mb-0">
+      {{if $d.ReportContact}}{{T .Lang "legal.access_policy.reporting_contact" $d.ReportContact}}{{else}}{{T .Lang "legal.access_policy.reporting_no_contact"}}{{end}}
+    </p>
+  </div>
+</div>
+{{end}}

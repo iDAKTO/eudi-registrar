@@ -1,0 +1,17 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "modal"}}
+<dialog id="{{.ID}}" class="idk-modal-dialog" aria-labelledby="{{.ID}}-title">
+  <div class="idk-modal">
+    <div class="idk-modal__header">
+      <h2 id="{{.ID}}-title" style="margin:0;font-size:20px;">{{.Title}}</h2>
+      <button type="button" class="idk-btn idk-btn--sm idk-btn--tertiary" data-modal-close="{{.ID}}" aria-label="{{T .Lang "theme.modal.close_aria"}}">✕</button>
+    </div>
+    <div class="idk-modal__body">
+      {{if .Content}}{{.Content}}{{end}}
+    </div>
+  </div>
+</dialog>
+{{end}}

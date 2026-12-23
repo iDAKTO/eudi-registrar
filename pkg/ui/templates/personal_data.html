@@ -1,0 +1,53 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-6">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "legal.privacy.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <h1>{{T .Lang "legal.privacy.title"}}</h1>
+  <p class="lead">
+    {{T .Lang "legal.privacy.lead"}}
+  </p>
+
+  <h2>{{T .Lang "legal.privacy.controller_heading"}}</h2>
+  <p>{{T .Lang "legal.privacy.controller_text"}}</p>
+
+  <h2>{{T .Lang "legal.privacy.purposes_heading"}}</h2>
+  <p>{{T .Lang "legal.privacy.purposes_intro"}}</p>
+  <ul>
+    <li>{{T .Lang "legal.privacy.purpose_review"}}</li>
+    <li>{{T .Lang "legal.privacy.purpose_certificates"}}</li>
+    <li>{{T .Lang "legal.privacy.purpose_notification"}}</li>
+    <li>{{T .Lang "legal.privacy.purpose_audit"}}</li>
+  </ul>
+
+  <h2>{{T .Lang "legal.privacy.no_preauthorisation_heading"}}</h2>
+  {{template "alert" (dict "Type" "info" "Class" "mb-4" "Title" (T .Lang "legal.privacy.reminder_title") "Message" (T .Lang "legal.privacy.reminder_message"))}}
+
+  <h2>{{T .Lang "legal.privacy.retention_heading"}}</h2>
+  <ul>
+    <li>{{T .Lang "legal.privacy.retention_files"}}</li>
+    <li>{{T .Lang "legal.privacy.retention_keys" .KeyRetention}}</li>
+    <li>{{T .Lang "legal.privacy.retention_notices" .DeliveredRetention .UndeliveredRetention}}</li>
+    <li>{{T .Lang "legal.privacy.retention_accounts"}}</li>
+    <li>{{T .Lang "legal.privacy.retention_sessions" .SessionMax .SessionIdle}}</li>
+    <li>{{T .Lang "legal.privacy.retention_mandates"}}</li>
+    <li>{{T .Lang "legal.privacy.retention_audit"}}</li>
+  </ul>
+
+  <h2>{{T .Lang "legal.privacy.rights_heading"}}</h2>
+  <p>
+    {{/* Contact of this deployment for the rights of the persons concerned (a setting). */}}
+    {{- $d := deployment}}
+    {{if $d.RightsContact}}{{T .Lang "legal.privacy.rights_text" $d.RightsContact}}{{else}}{{T .Lang "legal.privacy.rights_no_contact"}}{{end}}
+  </p>
+</div>
+{{end}}

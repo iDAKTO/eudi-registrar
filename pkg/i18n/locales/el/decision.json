@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "language": "el",
+    "status": "translated",
+    "notice": "Translation (glossary docs/i18n/glossary-el.md), to be reviewed by a Greek speaker (docs/i18n/REVIEW-el.md)."
+  },
+  "decision.error.already_registered": "Δεν είναι δυνατή η αποδοχή της αίτησης: υπάρχει ήδη καταχωρισμένος οργανισμός με αυτό το αναγνωριστικό. Απορρίψτε αυτή την αίτηση δημιουργίας."
+}

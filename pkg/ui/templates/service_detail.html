@@ -1,0 +1,187 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "public.breadcrumb.aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/services?lang={{.Lang}}">{{T .Lang "common.nav_services"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{.Service.ServiceTradeName}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--gutters mb-4">
+    <div class="col-12 col-md-8">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;" class="mb-1">
+        <h1 style="font-size:26px; margin:0;">{{.Service.ServiceTradeName}}</h1>
+        {{template "badge" (dict "Status" .Service.Status "Lang" .Lang "Label" (cond (eq .Service.Status "REVOKED") (statusLabel .Lang "CANCELLED") ""))}}
+      </div>
+
+      <p class="text-sm text-muted mb-2">
+        {{T .Lang "public.service.operated_by"}}
+        <a href="/wrp/{{.WRP.Identifier}}?lang={{.Lang}}" style="font-weight:700;">
+          {{.WRP.LegalName}}
+        </a>
+        &bull; <code>{{.Service.ServiceIdentifier}}</code>
+      </p>
+    </div>
+
+    <div class="col-12 col-md-4 text-right">
+      {{template "link-button" (dict "Href" (printf "/wrp/%s/services/%s" .WRP.Identifier .Service.ServiceIdentifier) "Variant" "secondary" "Size" "sm" "Target" "_blank" "Rel" "noopener" "Label" (printf "%s ↗" (T .Lang "common.signed_api_response")))}}
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;" class="mb-4">
+    <div>
+      {{if or (not .User) (eq .User.Role "declarant")}}
+      <a href="/declarant/new-request?from_wrp={{.WRP.Identifier}}&service_id={{.Service.ServiceIdentifier}}" class="btn" style="background:#00057B; color:#ffffff; padding:8px 16px; border-radius:6px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+        <span>✏️</span> {{T .Lang "public.service.edit_uses_button"}}
+      </a>
+      {{end}}
+    </div>
+    <div>
+      <a href="/declarant/certificates?wrp={{.WRP.Identifier}}" class="btn" style="background:#f1f5f9; color:#00057B; border:1px solid #cbd5e1; padding:8px 16px; border-radius:6px; font-weight:600; text-decoration:none;">
+        {{T .Lang "public.service.my_certificates_link"}}
+      </a>
+    </div>
+  </div>
+
+  <!-- Metadata & entitlements -->
+  <div class="card p-3 mb-4">
+    <div class="grid-row grid-row--gutters">
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.service.entitlements_label"}}</p>
+        <div>
+          {{range .Service.Entitlements}}
+          <span class="text-xs" style="display:inline-block; padding:3px 8px; background:#f1f5f9; border-radius:4px; margin:2px 4px 2px 0;">{{TrEntitlement $.Lang .}}</span>
+          {{end}}
+        </div>
+      </div>
+
+      {{if .Service.SupportURI}}
+      <div class="col-12 col-md-6 mb-3">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.service.support_label"}}</p>
+        <p class="text-sm"><a href="{{.Service.SupportURI}}" target="_blank" rel="noopener">{{.Service.SupportURI}} ↗</a></p>
+      </div>
+      {{end}}
+
+      {{if .Service.DNSNames}}
+      <div class="col-12">
+        <p class="text-xs text-bold text-muted mb-1">{{T .Lang "public.service.dns_label"}}</p>
+        <p class="text-sm"><code>{{range $i, $dns := .Service.DNSNames}}{{if $i}}, {{end}}{{$dns}}{{end}}</code></p>
+      </div>
+      {{end}}
+    </div>
+
+    {{if .ServiceDescriptions}}
+    <div class="mt-3 p-2" style="background:#f8fafc; border-left:3px solid #00057B; border-radius:4px;">
+      <p class="text-sm mb-0"><strong>{{T .Lang "public.service.description_label"}}</strong> {{.ServiceDescriptions}}</p>
+    </div>
+    {{end}}
+  </div>
+
+  <!-- Declared usages -->
+  <section aria-labelledby="usages-title" class="mb-6">
+    <h2 id="usages-title" style="font-size:20px;" class="mb-3">
+      {{T .Lang "public.service.uses_heading"}}
+    </h2>
+
+    {{range $idx, $iuse := .IntendedUses}}
+    <div class="card p-3 mb-3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;" class="mb-2">
+        <h3 style="font-size:18px; margin:0;">{{$iuse.Purpose}}</h3>
+        {{template "badge" (dict "Label" (printf "ID: %s" $iuse.ID))}}
+      </div>
+
+      {{if $iuse.PrivacyPolicyURI}}
+      <p class="text-sm mb-2">
+        <span class="text-muted">{{T $.Lang "public.service.privacy_policy_label"}}</span>
+        <a href="{{$iuse.PrivacyPolicyURI}}" target="_blank" rel="noopener">{{$iuse.PrivacyPolicyURI}} ↗</a>
+      </p>
+      {{end}}
+
+      <div>
+        <h4 class="text-xs text-bold text-muted mb-2" style="text-transform: uppercase;">
+          {{T $.Lang "public.service.credentials_heading"}}
+        </h4>
+
+        <div class="grid-row grid-row--gutters">
+          {{range $cred := $iuse.Credentials}}
+          <div class="col-12 col-md-6 mb-2">
+            <div class="card p-2" style="background: #f8fafc;">
+              <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-1">
+                <strong class="text-sm">{{$cred.TypeName}}</strong>
+                <code class="text-xs">{{$cred.Format}}</code>
+              </div>
+              <div>
+                {{range $claim := $cred.Claims}}
+                <span class="text-xs" style="display:inline-block; padding:2px 6px; background:#e2e8f0; border-radius:4px; margin:2px;" title="{{T $.Lang "common.tech_path_tooltip" $claim.Path}}">
+                  {{$claim.DisplayName}} (<code>{{$claim.Path}}</code>)
+                </span>
+                {{end}}
+              </div>
+            </div>
+          </div>
+          {{end}}
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </section>
+
+  <!-- Public certificates -->
+  <section aria-labelledby="certs-title" class="mb-6">
+    <h2 id="certs-title" style="font-size:20px;" class="mb-3">
+      {{T .Lang "public.service.certs_heading"}}
+    </h2>
+
+    <div class="grid-row grid-row--gutters">
+      <div class="col-12 col-md-6 mb-3">
+        <div class="card p-3">
+          <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+            <h3 style="font-size:16px; margin:0;">{{T .Lang "public.service.wrpac_title"}}</h3>
+            {{template "badge" (dict "Variant" "success" "Label" (T .Lang "common.cert_status_valid"))}}
+          </div>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.subject_label"}}</strong> CN={{.Service.ServiceTradeName}}, O={{.WRP.LegalName}}</p>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.issuing_ca_label"}}</strong> {{.Trust.WRPACCACN}}</p>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.profile_label"}}</strong> {{T .Lang "public.service.profile_value"}}</p>
+          <p class="text-sm mb-2"><strong>{{T .Lang "public.service.validation_label"}}</strong> {{T .Lang "public.service.validation_value"}}</p>
+          <a href="/crl/ca-wrpac.crl" class="text-sm">
+            {{T .Lang "public.service.download_crl"}}
+          </a>
+
+          {{if .WRPACDescription}}
+          <details class="mt-3" style="border-top: 1px solid #e2e8f0; padding-top: 8px;">
+            <summary style="cursor: pointer; font-size: 13px; font-weight: 600; color: #00057B;">
+              {{T .Lang "public.service.openssl_summary"}}
+            </summary>
+            <pre style="margin-top: 8px; font-family: monospace; font-size: 11px; max-height: 320px; overflow-y: auto; background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 6px; white-space: pre-wrap; word-break: break-all;">{{.WRPACDescription}}</pre>
+          </details>
+          {{end}}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <div class="card p-3">
+          <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-2">
+            <h3 style="font-size:16px; margin:0;">{{T .Lang "public.service.wrprc_title"}}</h3>
+            {{template "badge" (dict "Variant" "success" "Label" "TS 119 475")}}
+          </div>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.format_label"}}</strong> {{T .Lang "public.service.format_value"}}</p>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.signer_label"}}</strong> {{.Trust.WRPRCSignerCN}}</p>
+          <p class="text-sm mb-1"><strong>{{T .Lang "public.service.revocation_label"}}</strong> {{T .Lang "public.service.revocation_value"}}</p>
+          <p class="text-sm mb-2"><strong>{{T .Lang "public.service.distribution_label"}}</strong> <code>/status/wrprc.jwt</code></p>
+          <a href="/status/wrprc.jwt" class="text-sm">
+            {{T .Lang "public.service.view_status_list"}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{{end}}

@@ -1,0 +1,117 @@
+{
+  "id": "eudi",
+  "realm": "eudi",
+  "displayName": "EUDI Wallet Demo Realm (LOCAL DEVELOPMENT ONLY: default settings, never expose)",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "EUDI Registrar administrator"
+      },
+      {
+        "name": "operator",
+        "description": "EUDI Registrar validation operator"
+      },
+      {
+        "name": "declarant",
+        "description": "EUDI Wallet WRP declarant"
+      }
+    ]
+  },
+  "defaultRoles": [
+    "offline_access",
+    "uma_authorization"
+  ],
+  "scopeMappings": [],
+  "clientScopeMappings": {},
+  "clients": [
+    {
+      "clientId": "eudi-registrar",
+      "name": "EUDI Registrar Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:*",
+        "http://127.0.0.1:*",
+        "http://localhost:8080/oidc/keycloak/callback",
+        "http://127.0.0.1:8080/oidc/keycloak/callback"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "role_list",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@example.org",
+      "email": "admin@example.org",
+      "firstName": "Admin",
+      "lastName": "EUDI",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "operator@example.org",
+      "email": "operator@example.org",
+      "firstName": "Operator",
+      "lastName": "EUDI",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "declarant@acme-bank.example",
+      "email": "declarant@acme-bank.example",
+      "firstName": "Declarant",
+      "lastName": "ACME",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "declarant"
+      ]
+    },
+    {
+      "username": "unverified@example.org",
+      "email": "unverified@example.org",
+      "firstName": "Unverified",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": false,
+      "realmRoles": [
+        "declarant"
+      ]
+    }
+  ]
+}

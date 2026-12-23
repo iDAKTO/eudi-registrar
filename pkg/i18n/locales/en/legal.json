@@ -1,0 +1,544 @@
+{
+  "legal.policy.lead": {
+    "text": "Relying Party (WRP) registration conditions — compliance with Article 4 of consolidated Implementing Regulation (EU) 2025/848.",
+    "context": "Registration policy page, introduction under the heading."
+  },
+  "legal.policy.identification_heading": {
+    "text": "1. Organisation identification and required documents",
+    "context": "Registration policy page, heading of section 1 (h2)."
+  },
+  "legal.policy.identification_intro": {
+    "text": "Any organisation wishing to interact with European Digital Identity Wallets (EUDI Wallet) in the national territory must declare its official identity to the registrar.",
+    "context": "Registration policy page, introduction of section 1."
+  },
+  "legal.policy.doc_legal_persons": {
+    "text": "<strong>Legal persons:</strong> Kbis extract or listing in the French National Business Register (RNE), SIREN/SIRET number with country prefix (e.g. <code>NTRFR-000000018</code>) or intra-community VAT number (e.g. <code>VATFR-...</code>).",
+    "context": "Registration policy page, list of required documents: legal persons. Specific to the French deployment (Kbis, RNE, SIREN/SIRET are French documents and numbers); keep the identifier examples.",
+    "html": true
+  },
+  "legal.policy.doc_representative": {
+    "text": "<strong>Legal representative:</strong> identity of the legal representative or a valid power of attorney authorising the declarant.",
+    "context": "Registration policy page, list of required documents: legal representative.",
+    "html": true
+  },
+  "legal.policy.doc_domain": {
+    "text": "<strong>Official domain name:</strong> effective control of the organisation's domain name(s) (SAN DNS).",
+    "context": "Registration policy page, list of required documents: domain names.",
+    "html": true
+  },
+  "legal.policy.doc_no_double_registration": {
+    "text": "<strong>No double registration:</strong> formal commitment not to be registered in another Member State of the European Union for the same entity.",
+    "context": "Registration policy page, list of required documents: no registration in another Member State.",
+    "html": true
+  },
+  "legal.policy.review_heading": {
+    "text": "2. Review scope and eligibility checks",
+    "context": "Registration policy page, heading of section 2 (h2)."
+  },
+  "legal.policy.checked_title": {
+    "text": "What is strictly checked beforehand (mandatory review):",
+    "context": "Registration policy page, title of the information box listing what the registrar checks."
+  },
+  "legal.policy.checked_message": {
+    "text": "The organisation's legal identity, its registered address, the validity of its registration number in the national authentic sources, the declarant's authority, the claimed sector entitlements (Annex I §12 entitlements: PID Provider, Qualified Trust Service Provider, etc.) and, where applicable, its public sector body status (Annex I, point 11).",
+    "context": "Registration policy page, message of the information box listing what the registrar checks."
+  },
+  "legal.policy.not_preauthorised_title": {
+    "text": "What is not pre-authorised (direct publication for transparency):",
+    "context": "Registration policy page, title of the warning box listing what is published without pre-authorisation."
+  },
+  "legal.policy.not_preauthorised_message": {
+    "text": "Intended uses and the list of requested attributes (personal data) are registered and published under the sole responsibility of the Relying Party, without pre-authorisation by the Registrar (Art. 6(3a)). Proportionality is subject to an ex-post compliance check by the competent authorities.",
+    "context": "Registration policy page, message of the warning box."
+  },
+  "legal.policy.times_heading": {
+    "text": "3. Request processing times",
+    "context": "Registration policy page, heading of section 3 (h2)."
+  },
+  "legal.policy.times_text": {
+    "one": "In line with the national registrar's service commitments (art. 6(2)), the standard response time is <strong>{1} working day</strong> from receipt of a complete application. If additional documents are requested, the deadline is suspended until the declarant provides them.",
+    "other": "In line with the national registrar's service commitments (art. 6(2)), the standard response time is <strong>{1} working days</strong> from receipt of a complete application. If additional documents are requested, the deadline is suspended until the declarant provides them.",
+    "context": "Registration policy page, text of section 3; {1} = response time in working days (deployment setting, 10 by default).",
+    "html": true
+  },
+  "legal.policy.appeal_heading": {
+    "text": "4. Means and deadlines for appeal",
+    "context": "Registration policy page, heading of section 4 (h2)."
+  },
+  "legal.policy.appeal_title": {
+    "text": "Appeal procedure",
+    "context": "Registration policy page, title of the appeal box (h3)."
+  },
+  "legal.policy.appeal_default": {
+    "text": "Under Article 4(3)(f) of Implementing Regulation (EU) 2025/848, any decision to refuse, suspend or cancel may be challenged through an administrative or judicial appeal before the competent authority (demo text).",
+    "context": "Registration policy page, default text of the appeal box, shown when the deployment has not configured its own appeal text."
+  },
+  "legal.policy.legal_reference": {
+    "text": "<strong>Legal reference:</strong> Article 4 and Article 9 of Implementing Regulation (EU) 2025/848, consolidated with Implementing Regulation (EU) 2026/1730, implementing the eIDAS Regulation (EU) 2024/1183.",
+    "context": "Registration policy page, legal reference at the bottom of the page.",
+    "html": true
+  },
+  "legal.access_policy.legal_basis_badge": {
+    "text": "Implementing Regulation (EU) 2025/848 & 2026/1730 – Article 8(2)(c)",
+    "context": "General access policy page, badge above the heading (legal basis).",
+    "max": 100
+  },
+  "legal.access_policy.lead": {
+    "text": "Harmonised conditions for accessing and querying the European Digital Identity Wallet (EUDI Wallet).",
+    "context": "General access policy page, introduction under the heading."
+  },
+  "legal.access_policy.commitment_heading": {
+    "text": "Commitment to data minimisation and compliance with the registered scope",
+    "context": "General access policy page, heading of the commitment box (h2)."
+  },
+  "legal.access_policy.commitment_text": {
+    "text": "Article 8(2)(c) of Implementing Regulation (EU) 2025/848 as amended by Implementing Regulation (EU) 2026/1730 requires registration certificates (WRPRC) to contain a general access policy, harmonised across the Union, which informs users that a relying party may only request the data indicated in its registration certificates for the registered intended use. In addition, the registrar asks each relying party to commit to <strong>request only the data and attestations strictly necessary for the registered intended use</strong> and <strong>not to request or process any data outside the scope of the declared and validated intended uses</strong>.",
+    "context": "General access policy page, text of the commitment box; « intended use » in parentheses is the English term of the regulation, keep it.",
+    "html": true
+  },
+  "legal.access_policy.detection_heading": {
+    "text": "1. Detection of out-of-scope requests",
+    "context": "General access policy page, heading of section 1 (h2)."
+  },
+  "legal.access_policy.detection_text": {
+    "text": "The European Digital Identity Wallet (EUDIW) and users rely on this general policy and on the registration certificates (WRPRC) issued by the Registrar to detect, report and block any attribute request not declared in the corresponding registered intended use (Article 8(2)(d)).",
+    "context": "General access policy page, text of section 1."
+  },
+  "legal.access_policy.responsibility_heading": {
+    "text": "2. Relying party responsibility",
+    "context": "General access policy page, heading of section 2 (h2)."
+  },
+  "legal.access_policy.responsibility_text": {
+    "text": "A request for attributes or data beyond the purposes declared in the registration certificate is a breach of the conditions of registration. It can be reported to the registrar (see section 3). The registrar assesses the report; an operator may then decide to suspend or cancel the registration, in which case the access (WRPAC) and registration (WRPRC) certificates of the relying party are revoked.",
+    "context": "General access policy page, text of section 2."
+  },
+  "legal.access_policy.reporting_heading": {
+    "text": "3. Monitoring and abuse reporting",
+    "context": "General access policy page, heading of section 3 (h2)."
+  },
+  "legal.access_policy.reporting_text": {
+    "text": "Users and attestation issuers can notify the Registrar or the competent data protection authority (DPA) at any time of any non-compliant behaviour by a relying party.",
+    "context": "General access policy page, text of section 3."
+  },
+  "legal.access_policy.reporting_contact": {
+    "text": "To notify the registrar, write to: <code>{1}</code>.",
+    "context": "General access policy page, section 3, shown when the deployment sets a contact; {1} = e-mail address of the contact for reports to the registrar (setting REGISTRAR_REPORT_CONTACT).",
+    "html": true
+  },
+  "legal.access_policy.reporting_no_contact": {
+    "text": "The operator of this deployment has not published a contact address for reports to the registrar.",
+    "context": "General access policy page, section 3, shown when the deployment sets no contact for reports."
+  },
+  "legal.accessibility.breadcrumb": {
+    "text": "Accessibility",
+    "context": "Accessibility statement page, last item of the breadcrumb trail.",
+    "max": 24
+  },
+  "legal.accessibility.title": {
+    "text": "Accessibility statement",
+    "context": "Accessibility statement page, main heading (h1)."
+  },
+  "legal.accessibility.lead": {
+    "text": "This software is built with accessibility in mind (semantic HTML, keyboard navigation, visible focus, skip links). The framework for French public services is Article 47 of Law no. 2005-102 of 11 February 2005 and the French General Accessibility Improvement Framework (RGAA v4.1); this project does not claim conformity with it.",
+    "context": "Accessibility statement page, introduction. Legal basis specific to the French deployment (French law no. 2005-102, French accessibility framework RGAA); keep the references.",
+    "html": true
+  },
+  "legal.accessibility.status_title": {
+    "text": "Status: not audited",
+    "context": "Accessibility statement page, title of the information box."
+  },
+  "legal.accessibility.status_message": {
+    "text": "No accessibility audit of this software has been carried out: no level of conformity with the RGAA (version 4.1) is declared. An operator that deploys it must carry out its own audit and publish its own accessibility statement.",
+    "context": "Accessibility statement page, message of the information box (French accessibility framework RGAA)."
+  },
+  "legal.accessibility.tests_heading": {
+    "text": "Audit status",
+    "context": "Accessibility statement page, heading (h2)."
+  },
+  "legal.accessibility.tests_intro": {
+    "text": "No audit has been carried out. The points below are design intentions that no audit has verified:",
+    "context": "Accessibility statement page, introduction of the list of results; axe-core is the name of the testing tool.",
+    "html": true
+  },
+  "legal.accessibility.result_axe": {
+    "text": "No automated audit result is published for this software: an operator is expected to run its own audit (for instance with <code>axe-core</code>) on its deployment.",
+    "context": "Accessibility statement page, list of results: automated audit.",
+    "html": true
+  },
+  "legal.accessibility.result_keyboard": {
+    "text": "The pages are meant to be usable with the keyboard alone (tab, arrow keys).",
+    "context": "Accessibility statement page, list of results: keyboard."
+  },
+  "legal.accessibility.result_focus": {
+    "text": "The focus indicator is meant to stay visible whatever the chosen contrast.",
+    "context": "Accessibility statement page, list of results: focus indicator."
+  },
+  "legal.accessibility.result_skip_links": {
+    "text": "Skip links are meant to give direct access to the main content and the footer.",
+    "context": "Accessibility statement page, list of results: skip links."
+  },
+  "legal.accessibility.result_contrast": {
+    "text": "Colour contrasts are designed to aim at the level AA criteria of the RGAA; no audit has checked this.",
+    "context": "Accessibility statement page, list of results: colour contrast (RGAA = French accessibility framework)."
+  },
+  "legal.accessibility.technologies_heading": {
+    "text": "Technologies used",
+    "context": "Accessibility statement page, heading (h2)."
+  },
+  "legal.accessibility.technology_html": {
+    "text": "Semantic HTML5",
+    "context": "Accessibility statement page, list of technologies."
+  },
+  "legal.accessibility.technology_css": {
+    "text": "Responsive CSS3 and accessible components",
+    "context": "Accessibility statement page, list of technologies."
+  },
+  "legal.accessibility.technology_js": {
+    "text": "Native JavaScript ECMAScript 2022 (ES modules)",
+    "context": "Accessibility statement page, list of technologies."
+  },
+  "legal.accessibility.exemptions_heading": {
+    "text": "Exemptions for disproportionate burden",
+    "context": "Accessibility statement page, heading (h2)."
+  },
+  "legal.accessibility.exemptions_text": {
+    "text": "As a pilot environment and technical reference demonstrator for the EUDI ARF / ETSI TS 119 475 specifications, some third-party normative documents or raw certificate formats (ASN.1 DER, cryptographic PEM chains) may be inherently complex due to their technical nature.",
+    "context": "Accessibility statement page, text of the exemptions section."
+  },
+  "legal.accessibility.appeal_heading": {
+    "text": "Means of appeal and reporting",
+    "context": "Accessibility statement page, heading (h2)."
+  },
+  "legal.accessibility.appeal_intro": {
+    "text": "If you find an accessibility issue that prevents you from accessing content or a feature of the portal, you can report it to us:",
+    "context": "Accessibility statement page, introduction of the list of reporting channels."
+  },
+  "legal.accessibility.appeal_email": {
+    "text": "By e-mail: <code>accessibilite@example.org</code>",
+    "context": "Accessibility statement page, reporting channel: the e-mail address for accessibility issues of the deployment (a placeholder address here: a deployer writes its own).",
+    "html": true
+  },
+  "legal.accessibility.appeal_authority": {
+    "text": "Through the competent authority: Défenseur des droits (<code>defenseurdesdroits.fr</code>)",
+    "context": "Accessibility statement page, reporting channel: the competent authority of the French deployment, with its website (proper name, not translated). A deployer in another country writes its own authority.",
+    "html": true
+  },
+  "legal.notice.title": {
+    "text": "Legal notice",
+    "context": "Legal notice page, main heading (h1) and last item of the breadcrumb trail.",
+    "max": 32
+  },
+  "legal.notice.lead": {
+    "text": "Information about the publisher, governance and hosting of the EUDI Wallet National Registrar demonstrator.",
+    "context": "Legal notice page, introduction under the heading."
+  },
+  "legal.notice.nature_title": {
+    "text": "Nature of the service: technical demonstrator — unofficial service",
+    "context": "Legal notice page, title of the information box."
+  },
+  "legal.notice.nature_message": {
+    "text": "This demonstrator is provided for technical interoperability testing under the eIDAS 2.0 Regulation (EU) 2024/1183 and is not the official government production register.",
+    "context": "Legal notice page, message of the information box."
+  },
+  "legal.notice.publisher_heading": {
+    "text": "Platform publisher",
+    "context": "Legal notice page, heading (h2)."
+  },
+  "legal.notice.project_name": {
+    "text": "EUDI Registrar Demonstrator pilot project",
+    "context": "Legal notice page, publisher block: name of the project (bold first line)."
+  },
+  "legal.notice.operated_by": {
+    "text": "Operated by: {1}",
+    "context": "Legal notice page, publisher block; {1} = name of the authority that operates the register (deployment setting)."
+  },
+  "legal.notice.registration": {
+    "text": "Registration number: {1}",
+    "context": "Legal notice page, publisher block; {1} = official registration number of the operating authority, with its type (deployment setting, e.g. « SIREN 123 456 789 »)."
+  },
+  "legal.notice.registered_office": {
+    "text": "Registered office: {1}",
+    "context": "Legal notice page, publisher block; {1} = postal address of the operating authority (deployment setting)."
+  },
+  "legal.notice.contact": {
+    "text": "Contact: <code>{1}</code>",
+    "context": "Legal notice page, publisher block; {1} = contact e-mail address of the publisher (deployment setting).",
+    "html": true
+  },
+  "legal.notice.director_heading": {
+    "text": "Publication director",
+    "context": "Legal notice page, heading (h2)."
+  },
+  "legal.notice.director_text": {
+    "text": "The publication director is the legal representative of the pilot demonstrator project.",
+    "context": "Legal notice page, text of the publication director section."
+  },
+  "legal.notice.hosting_heading": {
+    "text": "Infrastructure hosting",
+    "context": "Legal notice page, heading (h2)."
+  },
+  "legal.notice.hosting_text": {
+    "text": "The demo infrastructure is hosted on servers located in the European Union ({1}).",
+    "context": "Legal notice page, hosting section; {1} = name of the country of the register (deployment setting), in the language of the page."
+  },
+  "legal.notice.ip_heading": {
+    "text": "Intellectual property, licence and third-party components",
+    "context": "Legal notice page, heading (h2)."
+  },
+  "legal.notice.ip_text": {
+    "text": "The protocol specifications and data models are based on the ETSI TS 119 475, ETSI TS 119 411-8 and OpenID4VP 1.0 standards.",
+    "context": "Legal notice page, text of the intellectual property section."
+  },
+  "legal.notice.ip_licence": {
+    "text": "The software is published under the European Union Fair License 1.0, EUPL 1.2 Future License (EUFL-1.0-EUPL-1.2). It is not under an open-source licence until the second anniversary of the date on which a version was made available. The text of the licence is in the file LICENSE that comes with the software.",
+    "context": "Legal notice page, licence of the software, in the paragraph below the heading of the intellectual property section. The licence name is that of the file LICENSE: keep it in English."
+  },
+  "legal.notice.ip_third_party": {
+    "text": "The licences and notices of the third-party components are in the file THIRD-PARTY-NOTICES.md that comes with the software (the container image carries it in /app).",
+    "context": "Legal notice page, third-party components, in the paragraph below the licence sentence. THIRD-PARTY-NOTICES.md and /app are file names: keep them."
+  },
+  "legal.privacy.breadcrumb": {
+    "text": "Personal data",
+    "context": "Personal data page, last item of the breadcrumb trail.",
+    "max": 32
+  },
+  "legal.privacy.title": {
+    "text": "Personal data protection",
+    "context": "Personal data page, main heading (h1)."
+  },
+  "legal.privacy.lead": {
+    "text": "How personal data is processed, under the General Data Protection Regulation (GDPR - Regulation EU 2016/679) and the French Data Protection Act.",
+    "context": "Personal data page, introduction. Mentions the French Data Protection Act (loi Informatique et Libertés): specific to the French deployment."
+  },
+  "legal.privacy.controller_heading": {
+    "text": "Data controller",
+    "context": "Personal data page, heading (h2)."
+  },
+  "legal.privacy.controller_text": {
+    "text": "The controller of the data collected for this demonstrator is the coordinator of the EUDI Registrar pilot project.",
+    "context": "Personal data page, text of the data controller section."
+  },
+  "legal.privacy.purposes_heading": {
+    "text": "Processing purposes",
+    "context": "Personal data page, heading (h2)."
+  },
+  "legal.privacy.purposes_intro": {
+    "text": "The personal data collected is strictly limited to the following needs:",
+    "context": "Personal data page, introduction of the list of purposes."
+  },
+  "legal.privacy.purpose_review": {
+    "text": "Review and verification of the registration applications of relying parties (WRP) under Article 6 of Implementing Regulation (EU) 2025/848.",
+    "context": "Personal data page, list of purposes."
+  },
+  "legal.privacy.purpose_certificates": {
+    "text": "Issuance and lifecycle management of access certificates (WRPAC) and registration certificates (WRPRC).",
+    "context": "Personal data page, list of purposes."
+  },
+  "legal.privacy.purpose_notification": {
+    "text": "Mandatory notification within 24 hours in case of a decision to suspend or cancel a registration (Article 9(5) of Implementing Regulation (EU) 2025/848).",
+    "context": "Personal data page, list of purposes."
+  },
+  "legal.privacy.purpose_audit": {
+    "text": "Evidential audit logging to ensure traceability of review actions.",
+    "context": "Personal data page, list of purposes."
+  },
+  "legal.privacy.no_preauthorisation_heading": {
+    "text": "No prior authorisation of identity data",
+    "context": "Personal data page, heading (h2)."
+  },
+  "legal.privacy.reminder_title": {
+    "text": "Key reminder (Article 6(3a) of Implementing Regulation (EU) 2025/848)",
+    "context": "Personal data page, title of the information box."
+  },
+  "legal.privacy.reminder_message": {
+    "text": "The registrar has no discretionary pre-authorisation power over the identity data or attributes requested by service providers. It records and publishes the Relying Parties' transparency statements, ensuring users are informed beforehand.",
+    "context": "Personal data page, message of the information box."
+  },
+  "legal.privacy.retention_heading": {
+    "text": "Retention periods",
+    "context": "Personal data page, heading (h2)."
+  },
+  "legal.privacy.retention_files": {
+    "text": "<strong>Registration files, certificates and their history</strong>: in a production environment the software never deletes them and applies no time limit to them. Organisations, requests, certificates and every earlier version of a record are kept. How long they are kept, and what happens to them afterwards, is a decision of the deployer.",
+    "context": "Personal data page, list of retention periods.",
+    "html": true
+  },
+  "legal.privacy.retention_keys": {
+    "text": "<strong>Generated WRPAC private keys</strong>: deleted from the server at their first secure download (.p12), and when the certificate is revoked or has expired. A key that was never downloaded is deleted at the end of the period set by the deployer, counted from the issuance of the certificate: {1}.",
+    "context": "Personal data page, list of retention periods. {1} = the period of the setting security.keyRetentionDays, written as a number of days (legal.privacy.retention_days) or as legal.privacy.retention_none.",
+    "html": true
+  },
+  "legal.privacy.retention_notices": {
+    "text": "<strong>Queue of notices</strong>: the text of a message and the address it goes to wait in a queue. Time limit set by the deployer: {1} for a notice that was sent, {2} for a message that could not be sent (a legal notice that no operator has handled yet is kept until one does). The audit log keeps the address of each legal notice, as stated below.",
+    "context": "Personal data page, list of retention periods. {1} and {2} = the periods of the settings smtp.outboxRetentionDays and smtp.outboxUndeliveredRetentionDays, each written as a number of days (legal.privacy.retention_days) or as legal.privacy.retention_none.",
+    "html": true
+  },
+  "legal.privacy.retention_accounts": {
+    "text": "<strong>Accounts</strong>: for each person who has an account, the software keeps the name, the e-mail address and the identifier given by the identity provider, with the role and the status of the account. It never deletes an account: an administrator can disable it, which ends its sessions. How long an account is kept, and how a request for erasure of one is answered, is a decision of the deployer.",
+    "context": "Personal data page, list of retention periods: the accounts of the portal.",
+    "html": true
+  },
+  "legal.privacy.retention_sessions": {
+    "text": "<strong>Sessions</strong>: when you sign in through an identity provider, the server records a session: its identifier, your account, the times it was opened and last used, your IP address and the user agent of your browser. A session lasts {1} at most and ends after {2} of inactivity. The record is deleted at sign-out, when the account is disabled and when the session is used after its inactivity time; a session that is not used again is deleted by a purge that runs at most once an hour, once its maximum duration has passed.",
+    "context": "Personal data page, list of retention periods: sessions opened by an OpenID Connect sign-in. {1} = maximum duration of the session and {2} = inactivity time-out (durations such as « 8 hours » or « 30 minutes », see legal.cookies.duration_*).",
+    "html": true
+  },
+  "legal.privacy.retention_mandates": {
+    "text": "<strong>Uploaded powers of attorney and supporting documents</strong>: kept with the request they were uploaded for, with no time limit: no job deletes them, and a request that an operator refused keeps its file. The content of a file is deleted only when the declarant abandons a request that nobody has reviewed (its name, type, hash and date stay). The file of a change that is applied without review is not kept.",
+    "context": "Personal data page, list of retention periods: the powers of attorney (mandates) and supporting documents uploaded with a registration request.",
+    "html": true
+  },
+  "legal.privacy.retention_audit": {
+    "text": "<strong>Audit logs</strong>: the software never deletes or shortens them and applies no time limit. The log is append-only; it holds the actions of operators and the addresses to which legal notices and invitations were sent. How long it is kept, and how a request for erasure of such an address is answered, is a decision of the deployer.",
+    "context": "Personal data page, list of retention periods.",
+    "html": true
+  },
+  "legal.privacy.retention_days": {
+    "one": "{1} day",
+    "other": "{1} days",
+    "context": "Personal data page, a period in days inserted in the retention lines; {1} = number of days."
+  },
+  "legal.privacy.retention_none": {
+    "text": "no time limit",
+    "context": "Personal data page, inserted in the retention lines in place of a period when the setting is 0: nothing is deleted."
+  },
+  "legal.privacy.rights_heading": {
+    "text": "Your rights",
+    "context": "Personal data page, heading (h2)."
+  },
+  "legal.privacy.rights_text": {
+    "text": "Under the GDPR, you have the right to access, rectify, restrict and erase your personal data. You can exercise these rights by contacting: <code>{1}</code>.",
+    "context": "Personal data page, text of the rights section; {1} = e-mail address of the data protection officer.",
+    "html": true
+  },
+  "legal.privacy.rights_no_contact": {
+    "text": "The operator of this deployment has not published a contact address for these requests.",
+    "context": "Personal data page, rights section, shown when the deployment sets no contact for these requests (setting REGISTRAR_RIGHTS_CONTACT)."
+  },
+  "legal.cookies.breadcrumb": {
+    "text": "Cookie management",
+    "context": "Cookie management page, last item of the breadcrumb trail.",
+    "max": 28
+  },
+  "legal.cookies.title": {
+    "text": "Cookie and tracker management",
+    "context": "Cookie management page, main heading (h1)."
+  },
+  "legal.cookies.lead": {
+    "text": "Policy on trackers and browsing cookies on the EUDI Wallet National Registrar demonstrator platform.",
+    "context": "Cookie management page, introduction under the heading."
+  },
+  "legal.cookies.privacy_title": {
+    "text": "Strict privacy: zero advertising or third-party cookies",
+    "context": "Cookie management page, title of the success box."
+  },
+  "legal.cookies.privacy_message": {
+    "text": "This platform uses no advertising trackers, no profiling cookies and no third-party commercial tracking tools.",
+    "context": "Cookie management page, message of the success box."
+  },
+  "legal.cookies.necessary_heading": {
+    "text": "Cookies strictly necessary for operation",
+    "context": "Cookie management page, heading (h2)."
+  },
+  "legal.cookies.necessary_intro": {
+    "text": "In line with CNIL recommendations, technical cookies strictly necessary for the service to work and for session security are exempt from prior consent:",
+    "context": "Cookie management page, introduction of the cookie table. CNIL = French data protection authority (proper name, not translated): specific to the French deployment."
+  },
+  "legal.cookies.table_aria": {
+    "text": "Technical cookies table",
+    "context": "Cookie management page, accessible name (aria-label) of the scrollable table region."
+  },
+  "legal.cookies.table_caption": {
+    "text": "List of technical cookies set",
+    "context": "Cookie management page, caption of the cookie table."
+  },
+  "legal.cookies.col_name": {
+    "text": "Cookie name",
+    "context": "Cookie management page, column header.",
+    "max": 20
+  },
+  "legal.cookies.col_purpose": {
+    "text": "Purpose",
+    "context": "Cookie management page, column header.",
+    "max": 16
+  },
+  "legal.cookies.col_retention": {
+    "text": "Retention period",
+    "context": "Cookie management page, column header.",
+    "max": 26
+  },
+  "legal.cookies.session_purpose": {
+    "text": "Secure authentication and session persistence in the Declarant or Operator Portal after signing in with a demonstration profile (HttpOnly, Secure, SameSite=Strict).",
+    "context": "Cookie management page, purpose of the session_token cookie; HttpOnly, Secure and SameSite=Strict are cookie attributes, keep them."
+  },
+  "legal.cookies.session_retention": {
+    "text": "24 hours",
+    "context": "Cookie management page, retention period of the session_token cookie."
+  },
+  "legal.cookies.oidc_session_purpose": {
+    "text": "Session after signing in through an identity provider (OpenID Connect): random identifier of the session kept by the server (HttpOnly, SameSite=Lax, Secure over HTTPS).",
+    "context": "Cookie management page, purpose of the eudi_registrar_session cookie (session opened by an OpenID Connect sign-in); HttpOnly, SameSite=Lax, Secure and HTTPS are technical names, keep them."
+  },
+  "legal.cookies.oidc_session_retention": {
+    "text": "{1} at most; the session ends after {2} of inactivity",
+    "context": "Cookie management page, retention period of the eudi_registrar_session cookie; {1} = maximum duration of the session, {2} = inactivity time-out (both are durations such as « 8 hours » or « 30 minutes », see legal.cookies.duration_*)."
+  },
+  "legal.cookies.oidc_flow_note": {
+    "text": "(one per identity provider)",
+    "context": "Cookie management page, note after the name of the oidc_flow_* cookies: there is one such cookie per identity provider (the name ends with the identifier of the provider)."
+  },
+  "legal.cookies.oidc_flow_purpose": {
+    "text": "Temporary state of a sign-in through an identity provider (OpenID Connect): state, nonce and PKCE verifier, checked on return (HttpOnly, SameSite=Lax, Secure over HTTPS).",
+    "context": "Cookie management page, purpose of the oidc_flow_* cookies (OpenID Connect sign-in in progress); state, nonce, PKCE, HttpOnly, SameSite=Lax, Secure and HTTPS are technical names, keep them."
+  },
+  "legal.cookies.oidc_flow_retention": {
+    "text": "10 minutes (deleted on return from the identity provider)",
+    "context": "Cookie management page, retention period of the oidc_flow_* cookies."
+  },
+  "legal.cookies.duration_hours": {
+    "one": "{1} hour",
+    "other": "{1} hours",
+    "context": "Cookie management page, a duration in hours, inserted in legal.cookies.oidc_session_retention; {1} = number of hours."
+  },
+  "legal.cookies.duration_minutes": {
+    "one": "{1} minute",
+    "other": "{1} minutes",
+    "context": "Cookie management page, a duration in minutes, inserted in legal.cookies.oidc_session_retention; {1} = number of minutes."
+  },
+  "legal.cookies.csrf_purpose": {
+    "text": "Cryptographic protection against Cross-Site Request Forgery attacks when submitting forms.",
+    "context": "Cookie management page, purpose of the csrf_token cookie."
+  },
+  "legal.cookies.csrf_retention": {
+    "text": "1 hour",
+    "context": "Cookie management page, retention period of the csrf_token cookie."
+  },
+  "legal.cookies.lang_purpose": {
+    "text": "Remembers the language chosen with the language selector.",
+    "context": "Cookie management page, purpose of the lang cookie (language preference)."
+  },
+  "legal.cookies.lang_retention": {
+    "text": "1 year",
+    "context": "Cookie management page, retention period of the lang cookie."
+  },
+  "legal.cookies.scheme_storage": {
+    "text": "(LocalStorage)",
+    "context": "Cookie management page, note after the name of the scheme entry: it is kept in the browser local storage (LocalStorage), not in a cookie."
+  },
+  "legal.cookies.scheme_purpose": {
+    "text": "Remembers the chosen visual theme.",
+    "context": "Cookie management page, purpose of the scheme entry (browser local storage, light or dark theme)."
+  },
+  "legal.cookies.scheme_retention": {
+    "text": "Persistent in the browser",
+    "context": "Cookie management page, retention period of the scheme entry."
+  },
+  "legal.cookies.disable_heading": {
+    "text": "Disabling in your browser",
+    "context": "Cookie management page, heading (h2)."
+  },
+  "legal.cookies.disable_text": {
+    "text": "You can configure your browser at any time to block technical cookies, although some authenticated features (access to the Declarant Portal and application review) may be affected.",
+    "context": "Cookie management page, text of the section on disabling cookies."
+  }
+}

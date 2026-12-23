@@ -1,0 +1,8 @@
+[
+  {"file": "admin_accounts.html", "text": "Microsoft Entra ID", "reason": "Trade name of the identity provider (checkbox label), identical in every language."},
+  {"file": "admin_oidc.html", "text": "Microsoft Entra ID", "reason": "Title of the provider card: trade name of the identity provider, identical in every language."},
+  {"file": "admin_oidc.html", "text": "email_verified = true", "reason": "Technical expression (OIDC claim and boolean value) shown in <code>, never translated."},
+  {"file": "admin_oidc.html", "text": "Google Workspace", "reason": "Title of the provider card: trade name of the Google product, identical in every language."},
+  {"file": "admin_debug_preview.html", "text": "certificates", "reason": "Database table name shown in <code> in the deletion preview (demo tool), never translated."},
+  {"file": "admin_debug_preview.html", "text": "attachments", "reason": "Database table name shown in <code> in the deletion preview (demo tool), never translated."}
+]

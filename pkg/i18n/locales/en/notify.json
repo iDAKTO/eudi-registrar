@@ -1,0 +1,259 @@
+{
+  "notify.demo_tag": {
+    "text": "Demonstrator — unofficial service",
+    "context": "E-mail, banner of every notification (text and HTML)."
+  },
+  "notify.footer_demo": {
+    "text": "EUDI Wallet demonstrator — {1}",
+    "context": "E-mail, footer of the HTML notifications; {1} = sender organisation name."
+  },
+  "notify.sender": {
+    "text": "Sender: {1}",
+    "context": "E-mail, sender line; {1} = sender organisation name."
+  },
+  "notify.wrp.title_suspended": {
+    "text": "REGISTRATION SUSPENSION",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): decision title (capitals)."
+  },
+  "notify.wrp.title_cancelled": {
+    "text": "REGISTRATION CANCELLATION",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): decision title (capitals)."
+  },
+  "notify.wrp.title_reactivated": {
+    "text": "SUSPENSION LIFTED / REACTIVATION",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): decision title (capitals)."
+  },
+  "notify.wrp.subject": {
+    "text": "Article 9(5) notification: {1} ({2})",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): subject; {1} = decision title, {2} = identifier of the relying party. The subject never carries the declared name."
+  },
+  "notify.wrp.no_cert": {
+    "text": "No associated certificate",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): certificate section when no certificate is affected."
+  },
+  "notify.wrp.text_body": {
+    "text": "{1}\n{2}Notification under Article 9(5) of Implementing Regulation (EU) 2025/848\n\nRecipients: {3}\nDate and time of the decision: {4}\nOrigin of the procedure: {5}\nRelying party (WRP), name as declared, on the next line:\n    {6}\nIdentifier: {7}\n\nDECISION: {8}\nPrevious status: {9}\nNew status: {10}\n\n1. GROUNDS FOR THE DECISION\n{11}\n\n2. REVOKED / SUSPENDED CERTIFICATES\n{12}\n\n3. MEANS OF REDRESS\n{13}\n\n---\nAutomatic notification issued by the EUDI Wallet registrar.\nSender: {1}\n",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = recipients, {4} = date and time, {5} = origin of the procedure, {6} = relying party name, {7} = identifier, {8} = decision title, {9} = previous status, {10} = new status, {11} = grounds, {12} = list of certificates, {13} = means of redress. Keep the line structure."
+  },
+  "notify.wrp.html_decision": {
+    "text": "Decision: {1}",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, decision line; {1} = decision title."
+  },
+  "notify.wrp.html_date": {
+    "text": "Date: {1}",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, date line; {1} = date and time."
+  },
+  "notify.wrp.html_wrp": {
+    "text": "Relying party (WRP), name as declared",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, table label."
+  },
+  "notify.wrp.html_identifier": {
+    "text": "Official identifier",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, table label."
+  },
+  "notify.wrp.html_origin": {
+    "text": "Origin of the procedure",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, table label."
+  },
+  "notify.wrp.html_status_change": {
+    "text": "Status change",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, table label."
+  },
+  "notify.wrp.html_grounds": {
+    "text": "1. Grounds for the decision",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, section title."
+  },
+  "notify.wrp.html_certs": {
+    "text": "2. Revoked / suspended certificates",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, section title."
+  },
+  "notify.wrp.html_redress": {
+    "text": "3. Means of redress",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, section title."
+  },
+  "notify.wrp.html_no_cert": {
+    "text": "No associated certificate.",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML, certificate section when no certificate is affected."
+  },
+  "notify.wrp.html_footer": {
+    "text": "Automatic notification issued by the registrar.",
+    "context": "E-mail, Article 9(5) notification to the relying party (suspension, cancellation, reactivation of its registration): HTML footer."
+  },
+  "notify.status_label": {
+    "text": "{1} ({2})",
+    "context": "E-mail, status shown with its code; {1} = status label, {2} = status code."
+  },
+  "notify.prov.subject": {
+    "text": "Article 9(5) revocation order: WRP {1}",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: subject; {1} = relying party identifier."
+  },
+  "notify.prov.serial_line": {
+    "text": "- Serial number (hex): {1}",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: plain-text line; {1} = serial number."
+  },
+  "notify.prov.no_wrpac_line": {
+    "text": "- No active WRPAC certificate to revoke",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: plain-text line."
+  },
+  "notify.prov.wrprc_line": {
+    "text": "- WRPRC identifier / Token Status List entry: {1}",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: plain-text line; {1} = WRPRC identifier."
+  },
+  "notify.prov.no_wrprc_line": {
+    "text": "- No active WRPRC certificate to revoke",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: plain-text line."
+  },
+  "notify.prov.text_body": {
+    "text": "{1}\n{2}Technical revocation / suspension order under Article 9(5) of Implementing Regulation (EU) 2025/848\n\nRecipients: providers of access (WRPAC) and registration (WRPRC) certificates\nWRP identifier: {3}\nDecision: {4}\nEffective date: {5}\n\n1. ACCESS CERTIFICATES (WRPAC) TO BE ADDED TO THE CRL:\n{6}\n2. REGISTRATION CERTIFICATES (WRPRC) TO BE ADDED TO THE TOKEN STATUS LIST:\n{7}\nIn accordance with Article 9(6), please revoke immediately the certificates listed above.\n\n---\nSender: {1}\n",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = WRP identifier, {4} = decision, {5} = effective date, {6} = WRPAC lines, {7} = WRPRC lines. Keep the line structure."
+  },
+  "notify.prov.html_title": {
+    "text": "Technical revocation order (Article 9(5))",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML title."
+  },
+  "notify.prov.html_wrp_id": {
+    "text": "<strong>WRP identifier:</strong> <code>{1}</code>",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML; {1} = WRP identifier.",
+    "html": true
+  },
+  "notify.prov.html_decision": {
+    "text": "<strong>Decision:</strong> {1}",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML; {1} = decision.",
+    "html": true
+  },
+  "notify.prov.html_date": {
+    "text": "<strong>Effective date:</strong> {1}",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML; {1} = effective date.",
+    "html": true
+  },
+  "notify.prov.html_wrpac_title": {
+    "text": "WRPAC access certificates (CRL)",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML section title."
+  },
+  "notify.prov.html_wrprc_title": {
+    "text": "WRPRC registration certificates (Token Status List)",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML section title."
+  },
+  "notify.prov.html_serial": {
+    "text": "Serial number: <code>{1}</code>",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML list item; {1} = serial number.",
+    "html": true
+  },
+  "notify.prov.html_wrprc_id": {
+    "text": "WRPRC identifier / Status List: <code>{1}</code>",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML list item; {1} = WRPRC identifier.",
+    "html": true
+  },
+  "notify.prov.html_no_wrpac": {
+    "text": "No active WRPAC certificate.",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML, empty section."
+  },
+  "notify.prov.html_no_wrprc": {
+    "text": "No active WRPRC certificate.",
+    "context": "E-mail, Article 9(5) technical revocation order to the providers of access (WRPAC) and registration (WRPRC) certificates: HTML, empty section."
+  },
+  "notify.req.accepted": {
+    "text": "Request ACCEPTED",
+    "context": "E-mail, follow-up of a registration request (to the declarant): new status of the request. It does not say what was issued: the message of the case officer does."
+  },
+  "notify.req.refused": {
+    "text": "Request REFUSED",
+    "context": "E-mail, follow-up of a registration request (to the declarant): new status of the request."
+  },
+  "notify.req.supplement": {
+    "text": "Additional information required",
+    "context": "E-mail, follow-up of a registration request (to the declarant): new status of the request."
+  },
+  "notify.req.review": {
+    "text": "Taken into review",
+    "context": "E-mail, follow-up of a registration request (to the declarant): new status of the request."
+  },
+  "notify.req.subject": {
+    "text": "{1} - Request {2}",
+    "context": "E-mail, follow-up of a registration request (to the declarant): subject; {1} = new status, {2} = request number."
+  },
+  "notify.req.text_body": {
+    "text": "{1}\n{2}Follow-up of your registration request\n\nRequest number: {3}\nRelying party (name as declared, on the next line):\n    {4}\nNew status: {5}\n\nMessage from the case officer:\n{6}\n\nYou can follow your application in the declarant space:\n{7}\n\n---\nSender: {1}\n",
+    "context": "E-mail, follow-up of a registration request (to the declarant): plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = request number, {4} = relying party, {5} = new status, {6} = message of the case officer, {7} = link to the request. Keep the line structure."
+  },
+  "notify.req.html_hello": {
+    "text": "Hello,",
+    "context": "E-mail, follow-up of a registration request (to the declarant): HTML greeting."
+  },
+  "notify.req.html_changed": {
+    "text": "Your registration request <strong>{1}</strong> has changed. Relying party, name as declared:<br><strong>{2}</strong>",
+    "context": "E-mail, follow-up of a registration request (to the declarant): HTML; {1} = request number, {2} = relying party.",
+    "html": true
+  },
+  "notify.req.html_follow": {
+    "text": "Go to your declarant space to follow your application:",
+    "context": "E-mail, follow-up of a registration request (to the declarant): HTML."
+  },
+  "notify.req.html_button": {
+    "text": "View the request",
+    "context": "E-mail, follow-up of a registration request (to the declarant): HTML button."
+  },
+  "notify.certs.subject": {
+    "text": "Certificates available for {1}",
+    "context": "E-mail, certificates issued (to the declarant): subject; {1} = identifier of the relying party (never the declared name)."
+  },
+  "notify.certs.text_body": {
+    "text": "{1}\n{2}The certificates issued for your organisation are available for download.\n\nIMPORTANT: if an access certificate (WRPAC) was issued, its private key can be downloaded only once (.p12 or .pem). For strict security reasons, it is permanently purged from the server as soon as it is first downloaded.\n\nSign in now to your declarant space:\n{3}\n\n---\nSender: {1}\n",
+    "context": "E-mail, certificates issued (to the declarant): plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = link to the certificates page. Keep the line structure."
+  },
+  "notify.certs.html_title": {
+    "text": "EUDI Wallet certificates issued",
+    "context": "E-mail, certificates issued (to the declarant): HTML title."
+  },
+  "notify.certs.html_ready": {
+    "text": "The certificates issued for your organisation are ready. Relying party, name as declared:<br><strong>{1}</strong>",
+    "context": "E-mail, certificates issued (to the declarant): HTML; {1} = relying party name.",
+    "html": true
+  },
+  "notify.certs.html_key_alert": {
+    "text": "<strong>Private key security:</strong> if an access certificate was issued, its private key (.p12) can be downloaded <strong>only once</strong>. The key is erased from the server immediately after your download.",
+    "context": "E-mail, certificates issued (to the declarant): HTML warning box.",
+    "html": true
+  },
+  "notify.certs.html_button": {
+    "text": "Download my certificates",
+    "context": "E-mail, certificates issued (to the declarant): HTML button."
+  },
+  "notify.key.subject": {
+    "text": "Security: private key bundle downloaded for {1}",
+    "context": "E-mail, security alert after the download of a private key (to the declarant): subject; {1} = identifier of the relying party (never the declared name)."
+  },
+  "notify.key.text_body": {
+    "text": "{1}\n{2}Security alert: private key download\n\nRelying party (name as declared, on the next line):\n    {3}\nIdentifier: {4}\nFormat: {5}\nTimestamp: {6}\n\nThe private key of the WRPAC certificate was downloaded successfully. In line with the security policy of the registrar, it has been permanently purged from the server and can no longer be downloaded.\nIf you did not perform this action, revoke the certificate immediately from the declarant space.\n\n---\nSender: {1}\n",
+    "context": "E-mail, security alert after the download of a private key (to the declarant): plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = relying party name, {4} = identifier, {5} = key format, {6} = timestamp. Keep the line structure."
+  },
+  "notify.key.html_title": {
+    "text": "Security alert: private key downloaded",
+    "context": "E-mail, security alert after the download of a private key (to the declarant): HTML title."
+  },
+  "notify.key.html_downloaded": {
+    "text": "The WRPAC private key was downloaded in <code>{2}</code> format on {3}. Relying party, name as declared:<br><strong>{1}</strong>",
+    "context": "E-mail, security alert after the download of a private key (to the declarant): HTML; {1} = relying party name, {2} = key format, {3} = timestamp.",
+    "html": true
+  },
+  "notify.key.html_purged": {
+    "text": "The key is now purged from the server (single download). Keep it in a safe place.",
+    "context": "E-mail, security alert after the download of a private key (to the declarant): HTML note."
+  },
+  "notify.invite.subject": {
+    "text": "Invitation to the portal of {1}",
+    "context": "E-mail, account invitation (to a person invited to the portal): subject; {1} = sender organisation name."
+  },
+  "notify.invite.text_body": {
+    "text": "{1}\n{2}Hello,\n\nYou have been invited to the portal of the register with the role: {3}.\n\n{4}\n\nKind regards,\n{1}\n",
+    "context": "E-mail, account invitation (to a person invited to the portal): plain-text body. {1} = sender organisation, {2} = banner line (demonstrator wording, ends with a line break; empty in production), {3} = role (Administrator, Operator, Declarant), {4} = the line that says where to sign in (invite.sign_in_link or invite.sign_in_no_link). Keep the line structure."
+  },
+  "notify.invite.sign_in_link": {
+    "text": "Sign in with your own identity to activate your account: {1}",
+    "context": "E-mail, account invitation (to a person invited to the portal): the line with the link to the sign-in page; {1} = the address of the sign-in page."
+  },
+  "notify.invite.sign_in_no_link": {
+    "text": "Sign in to the portal with your own identity to activate your account.",
+    "context": "E-mail, account invitation (to a person invited to the portal): the line that says to sign in, used when the registrar has no public address to link to."
+  }
+}

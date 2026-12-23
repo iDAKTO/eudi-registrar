@@ -1,0 +1,12 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "steps"}}
+<div class="idk-stepper{{if .Class}} {{.Class}}{{end}}" aria-label="{{T .Lang "theme.steps.aria"}}">
+  <div>
+    <div style="font-weight:700; font-size:16px; color:var(--idk-navy);" id="stepper-heading">{{T .Lang "theme.steps.heading" .CurrentStep .TotalSteps .CurrentTitle}}</div>
+    {{if .NextTitle}}<div style="font-size:13px; color:var(--idk-grey-text); margin-top:4px;">{{T .Lang "theme.steps.next"}} <span id="stepper-next">{{.NextTitle}}</span></div>{{end}}
+  </div>
+</div>
+{{end}}

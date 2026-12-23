@@ -1,0 +1,161 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4" style="max-width: 900px;">
+  <nav aria-label="{{T .Lang "admin.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/declarant?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li><a href="/admin/debug?lang={{.Lang}}">{{T .Lang "admin.debug.page_title"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "admin.debug_preview.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <div class="card p-4 mb-4" style="background:#FEF2F2; border:2px solid #DC2626; border-radius:8px; color:#991B1B;">
+    <div style="display:flex; align-items:flex-start; gap:16px;">
+      <div style="font-size:32px; line-height:1;">⚠️</div>
+      <div>
+        <h1 style="font-size:22px; font-weight:700; margin:0 0 6px; color:#991B1B;">
+          {{T .Lang "admin.debug_preview.title" .Preview.EntityID}}
+        </h1>
+        <p style="margin:0 0 4px; font-size:14px; line-height:1.5;">
+          <strong>{{T .Lang "admin.debug_preview.legal_name_label"}}</strong> {{if .Preview.LegalName}}{{.Preview.LegalName}}{{else}}<em>{{T .Lang "admin.debug_preview.not_provided"}}</em>{{end}}
+        </p>
+        <p style="margin:0; font-size:13px; color:#7F1D1D;">
+          {{T .Lang "admin.debug_preview.intro"}}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT PER TABLE -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px;">
+    <h2 style="font-size:18px; font-weight:700; margin:0 0 16px; color:var(--idk-navy, #00057B);">
+      {{T .Lang "admin.debug_preview.counts_title"}}
+    </h2>
+    <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "admin.debug_preview.counts_aria"}}">
+      <table class="table" style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="border-bottom:2px solid #E2E8F0; text-align:left;">
+            <th style="padding:10px;">{{T .Lang "admin.debug_preview.col_table"}}</th>
+            <th style="padding:10px; text-align:right;">{{T .Lang "admin.debug_preview.col_rows"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>wrp_entities</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "wrp_entities"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>wrp_versions</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "wrp_versions"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>certificates</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "certificates"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>encrypted_keys</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "encrypted_keys"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>wrprc_tokens</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "wrprc_tokens"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>registration_requests</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "registration_requests"}}</strong></td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px;"><code>attachments</code></td>
+            <td style="padding:10px; text-align:right;"><strong>{{index .Preview.TableCounts "attachments"}}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES THAT WILL BE REVOKED -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:1px solid #E2E8F0; border-radius:8px;">
+    <h2 style="font-size:18px; font-weight:700; margin:0 0 16px; color:var(--idk-navy, #00057B);">
+      {{T .Lang "admin.debug_preview.revoked_title"}}
+    </h2>
+
+    <div style="margin-bottom:16px;">
+      <h3 style="font-size:15px; font-weight:600; margin:0 0 8px; color:#334155;">
+        {{T .Lang "admin.debug_preview.serials_title" (len .Preview.RevokedSerials)}}
+      </h3>
+      {{if .Preview.RevokedSerials}}
+      <ul style="margin:0; padding-left:20px; font-family:monospace; font-size:13px; color:#0F172A;">
+        {{range .Preview.RevokedSerials}}
+        <li>{{.}}</li>
+        {{end}}
+      </ul>
+      {{else}}
+      <p class="text-muted text-sm mb-0">{{T .Lang "admin.debug_preview.serials_empty"}}</p>
+      {{end}}
+    </div>
+
+    <div>
+      <h3 style="font-size:15px; font-weight:600; margin:0 0 8px; color:#334155;">
+        {{T .Lang "admin.debug_preview.indices_title" (len .Preview.RevokedIndices)}}
+      </h3>
+      {{if .Preview.RevokedIndices}}
+      <p style="margin:0; font-family:monospace; font-size:13px; color:#0F172A;">
+        {{range $i, $idx := .Preview.RevokedIndices}}{{if $i}}, {{end}}{{$idx}}{{end}}
+      </p>
+      {{else}}
+      <p class="text-muted text-sm mb-0">{{T .Lang "admin.debug_preview.indices_empty"}}</p>
+      {{end}}
+    </div>
+  </div>
+
+  <!-- EXCLUSIVE CONFIRMATION FORM -->
+  <div class="card p-4 mb-4" style="background:#FFF; border:2px solid #F87171; border-radius:8px;">
+    <h2 style="font-size:18px; font-weight:700; margin:0 0 12px; color:#991B1B;">
+      {{T .Lang "admin.debug_preview.confirm_title"}}
+    </h2>
+    <p class="text-sm mb-3" style="color:#475569;">
+      {{T .Lang "admin.debug_preview.irreversible"}}
+    </p>
+
+    <form method="POST" action="/admin/debug/entities/{{.Preview.EntityID}}/delete" data-single-submit>
+      <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+      <div style="margin-bottom:16px;">
+        <label for="revocation_reason" style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#1E293B;">
+          {{T .Lang "admin.debug_preview.reason_label"}}
+        </label>
+        <select name="revocation_reason" id="revocation_reason" required
+                style="padding:8px 12px; font-size:14px; border:1px solid #CBD5E1; border-radius:4px; width:100%; max-width:400px; background:#FFF;">
+          <option value="cessationOfOperation" selected>{{T .Lang "admin.debug_preview.reason_cessation"}}</option>
+          <option value="superseded">{{T .Lang "admin.debug_preview.reason_superseded"}}</option>
+          <option value="keyCompromise">{{T .Lang "admin.debug_preview.reason_key_compromise"}}</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label for="confirm_id" style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#1E293B;">
+          {{T .Lang "admin.debug_preview.confirm_id_label" .Preview.EntityID}}
+        </label>
+        <input type="text" name="confirm_id" id="confirm_id" placeholder="{{.Preview.EntityID}}" required 
+               style="padding:8px 12px; font-size:14px; border:1px solid #CBD5E1; border-radius:4px; width:100%; max-width:400px;"
+               autocomplete="off">
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:center;">
+        <button type="submit" class="idk-btn" 
+                style="background:#DC2626; color:#FFF; border:1px solid #DC2626; font-weight:700; padding:10px 20px;">
+          {{T .Lang "admin.debug_preview.submit"}}
+        </button>
+        <a href="/admin/debug?lang={{.Lang}}" class="idk-btn idk-btn--secondary" style="padding:10px 16px; text-decoration:none;">
+          {{T .Lang "admin.common.cancel"}}
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{{end}}

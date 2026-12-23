@@ -1,0 +1,1099 @@
+{
+  "server.title.accessibility": {
+    "text": "Accessibility: not audited",
+    "context": "Accessibility statement page: browser tab title (<title>)."
+  },
+  "server.title.legal_notice": {
+    "text": "Legal notice",
+    "context": "Legal notice page: browser tab title (<title>)."
+  },
+  "server.title.personal_data": {
+    "text": "Personal data",
+    "context": "Personal data (GDPR) page: browser tab title (<title>)."
+  },
+  "server.title.cookies": {
+    "text": "Cookie management",
+    "context": "Cookie management page: browser tab title (<title>)."
+  },
+  "server.title.login": {
+    "text": "Demo sign-in",
+    "context": "Sign-in page: browser tab title (<title>)."
+  },
+  "server.api_docs.english_only": {
+    "text": "This documentation page is available in English only.",
+    "context": "API documentation page (/api), notice at the top: the page is written in English only. It is shown in each language of the portal, each in an element with its own language attribute."
+  },
+  "server.title.declarant_portal": {
+    "text": "Declarant Portal",
+    "context": "Declarant dashboard (/declarant): browser tab title (<title>)."
+  },
+  "server.title.new_request": {
+    "text": "New registration request",
+    "context": "Registration request wizard (new organisation): browser tab title (<title>)."
+  },
+  "server.title.change_uses": {
+    "text": "Change of intended uses — {1}",
+    "context": "Registration request wizard for a registered organisation (simplified process): browser tab title (<title>); {1} = legal name of the organisation."
+  },
+  "server.title.request": {
+    "text": "Request {1}",
+    "context": "Request detail page of the declarant portal: browser tab title (<title>); {1} = request identifier."
+  },
+  "server.title.certificates": {
+    "text": "My certificates",
+    "context": "Declarant's certificates page (WRPAC and WRPRC): browser tab title (<title>)."
+  },
+  "server.title.domains": {
+    "text": "Service domain names",
+    "context": "Page where the declarant changes the domain names of a service: browser tab title (<title>)."
+  },
+  "server.title.operator_queue": {
+    "text": "Operator work queue — National EUDI Wallet Register",
+    "context": "Operator work queue page: browser tab title (<title>)."
+  },
+  "server.title.instruction": {
+    "text": "Review of request {1} — National EUDI Wallet Register",
+    "context": "Operator page for reviewing a registration request: browser tab title (<title>); {1} = request identifier."
+  },
+  "server.title.operator_wrp": {
+    "text": "WRP management {1} — National EUDI Wallet Register",
+    "context": "Operator page managing a registered wallet-relying party: browser tab title (<title>); {1} = identifier of the WRP."
+  },
+  "server.title.surveillance": {
+    "text": "Ex-post monitoring of intended uses — National EUDI Wallet Register",
+    "context": "Operator page monitoring the declared intended uses: browser tab title (<title>)."
+  },
+  "server.login.local_disabled": {
+    "text": "Local sign-in disabled",
+    "context": "Plain-text error page (HTTP 403) when the demo sign-in form is posted while single sign-on (OIDC) is configured."
+  },
+  "server.error.csrf_invalid": {
+    "text": "Invalid or missing CSRF token",
+    "context": "Plain-text error page (HTTP 403) after a form post whose anti-forgery (CSRF) token is invalid or missing."
+  },
+  "server.error.invalid_encoding": {
+    "text": "The request contains text that is not valid UTF-8, which is not accepted",
+    "context": "Plain-text error page (HTTP 400) when the path, the query string or a form field of a request holds bytes that are not valid UTF-8."
+  },
+  "server.error.method_not_allowed": {
+    "text": "Method Not Allowed",
+    "context": "Plain-text error page (HTTP 405) when a form action is opened with the wrong HTTP method (e.g. a GET on a POST-only action)."
+  },
+  "server.error.title_not_found": {
+    "text": "Page not found",
+    "context": "Error page: title (h1) of the page shown for an unknown address."
+  },
+  "server.error.title_method_not_allowed": {
+    "text": "Method not allowed",
+    "context": "Error page: title (h1) shown when an address is opened with the wrong HTTP method."
+  },
+  "server.error.title_other": {
+    "text": "The request could not be completed",
+    "context": "Error page: title (h1) of the page shown for a refused request that has no more specific title."
+  },
+  "server.error.title_too_many_requests": {
+    "text": "Too many requests",
+    "context": "Error page: title (h1) of the page shown (HTTP 429) when a client address has sent too many requests in a minute."
+  },
+  "server.error.too_many_requests": {
+    "text": "Too many requests were sent from your network address in a short time. Wait a moment, then reload the page.",
+    "context": "Error page: message (HTTP 429) shown when a rate limit is reached; the browser's Retry-After header says how long to wait."
+  },
+  "server.error.uploads_busy": {
+    "text": "Too many files are being uploaded right now, or you already have a file upload in progress. Wait a moment, then send the form again; use your browser's back button to keep what you typed.",
+    "context": "Error page: message (HTTP 429 or 503) shown when the registration form with a file cannot be taken for now because too many uploads are in progress."
+  },
+  "server.error.not_found": {
+    "text": "The page you asked for does not exist.",
+    "context": "Error page (HTTP 404), sentence under the title 'Page not found', for an unknown page, request, service or organisation."
+  },
+  "server.error.register_unavailable": {
+    "text": "The register is temporarily unavailable",
+    "context": "Plain-text error page (HTTP 503) when the home page or the service list cannot read the register."
+  },
+  "server.error.forbidden": {
+    "text": "Forbidden",
+    "context": "Plain-text error page (HTTP 403) when a declarant downloads a certificate of an organisation they are not linked to."
+  },
+  "server.error.request_not_found": {
+    "text": "Request not found",
+    "context": "Plain-text error page (HTTP 404) of an operator action on a request that does not exist."
+  },
+  "server.error.wrp_not_found": {
+    "text": "WRP not found",
+    "context": "Plain-text error page (HTTP 404) when the wallet-relying party (WRP) of an action does not exist."
+  },
+  "server.error.unknown_action": {
+    "text": "Unknown action",
+    "context": "Plain-text error page (HTTP 400) when a form posts an unknown action (decision, suspension, cancellation)."
+  },
+  "server.error.dns_missing": {
+    "text": "The list of domain names is missing from the form.",
+    "context": "Plain-text error (HTTP 400) when a form that changes the domain names of a service does not carry the list at all."
+  },
+  "server.error.dns_invalid": {
+    "text": "Invalid domain names: {1}",
+    "context": "Error shown when domain names entered in a form are invalid (declarant form, operator domain edit); {1} = technical detail of the validation (in English)."
+  },
+  "server.error.lifecycle_error": {
+    "text": "The lifecycle action could not be applied.",
+    "context": "Plain-text error page (HTTP 500) when a suspension, reinstatement or cancellation fails. The technical cause is logged, not shown."
+  },
+  "server.error.abandon_status": {
+    "text": "A request with status {1} cannot be abandoned",
+    "context": "Plain-text error page (HTTP 409) when abandoning a request whose status does not allow it; {1} = status code of the request (e.g. UNDER_REVIEW)."
+  },
+  "server.error.abandon_error": {
+    "text": "The request could not be abandoned.",
+    "context": "Plain-text error page (HTTP 500) when abandoning a request fails. The technical cause is logged, not shown."
+  },
+  "server.error.internal_title": {
+    "text": "Internal error",
+    "context": "Error page: title (h1) when the page template is missing."
+  },
+  "server.error.template_not_found": {
+    "text": "Template not found",
+    "context": "Error page: message when the page template is missing."
+  },
+  "server.error.template_not_loaded": {
+    "text": "Template {1} not loaded",
+    "context": "Error page: technical detail when the page template is missing; {1} = template file name."
+  },
+  "server.error.render_title": {
+    "text": "Internal rendering error",
+    "context": "Error page: title (h1) when the page cannot be generated."
+  },
+  "server.error.render_message": {
+    "text": "An error occurred while generating the page.",
+    "context": "Error page: message when the page cannot be generated."
+  },
+  "server.api.auth_required": {
+    "text": "Authentication required",
+    "context": "JSON error (HTTP 401) of the identifier check used by the registration wizard (/api/v1/ui/identifier-check) when the user is not signed in."
+  },
+  "server.api.catalog_not_configured": {
+    "text": "attestation catalogue not configured",
+    "context": "JSON error (HTTP 503) of the attestation catalogue endpoints used by the registration wizard (/api/catalog/...) when no catalogue is configured."
+  },
+  "server.api.catalog_unreachable": {
+    "text": "attestation catalogue unreachable",
+    "context": "JSON error (HTTP 503) of /api/catalog/attestations when the attestation catalogue cannot be reached."
+  },
+  "server.api.catalog_claims_not_found": {
+    "text": "attestation claims not found or catalogue unreachable",
+    "context": "JSON error (HTTP 503) of /api/catalog/attestations/{doctype}/claims when the attributes of an attestation cannot be loaded."
+  },
+  "server.api.invalid_json": {
+    "text": "invalid JSON format",
+    "context": "JSON error (HTTP 400) of /api/catalog/validate when the request body is not valid JSON. The parsing detail is logged, not shown."
+  },
+  "server.api.catalog_call_error": {
+    "text": "the attestation catalogue could not be reached",
+    "context": "JSON error (HTTP 502) of /api/catalog/validate when the call to the attestation catalogue fails. The technical cause is logged, not shown."
+  },
+  "server.new_request.catalog_unreachable": {
+    "text": "The attestation catalogue is currently unreachable. Selecting attributes from the catalogue is unavailable.",
+    "context": "Registration request wizard: warning shown when the attestation catalogue cannot be reached."
+  },
+  "server.new_request.catalog_not_configured": {
+    "text": "The attestation catalogue is not configured.",
+    "context": "Registration request wizard: warning shown when no attestation catalogue is configured."
+  },
+  "server.new_request.shortcut_suspended": {
+    "text": "The entity's registration is currently suspended. The full process with identity verification is required.",
+    "context": "Registration request wizard: reason why the simplified process (change of intended uses only) is not offered — the organisation is suspended."
+  },
+  "server.new_request.shortcut_no_version": {
+    "text": "The entity has no validated version in the register (status not registered or version lower than 1).",
+    "context": "Registration request wizard: reason why the simplified process is not offered — no validated version of the organisation."
+  },
+  "server.new_request.shortcut_pending": {
+    "text": "A change request for the entity is already under review (request {1}). The simplified process is disabled.",
+    "context": "Registration request wizard: reason why the simplified process is not offered — another request is under review; {1} = identifier of that request."
+  },
+  "server.new_request.shortcut_mandate_expired": {
+    "text": "The legal representative's power of attorney expired on {1}. A new power of attorney must be provided.",
+    "context": "Registration request wizard: reason why the simplified process is not offered — expired power of attorney; {1} = expiry date (dd/mm/yyyy)."
+  },
+  "server.certs.default_purpose": {
+    "text": "Identity verification and EUDI attribute presentation",
+    "context": "Declarant's certificates page: purpose shown for a registration certificate (WRPRC) whose intended use has no recorded purpose."
+  },
+  "server.certs.wrprc_ready": {
+    "text": "WRPRC registration certificate ready. The signed token is available for download.",
+    "context": "Declarant's certificates page: message shown in the JSON viewer instead of the decoded registration certificate (WRPRC) when the token cannot be read."
+  },
+  "server.download_key.forbidden": {
+    "text": "Forbidden: you do not have permission to download keys for this WRP",
+    "context": "Plain-text error page (HTTP 403) when a declarant downloads the private key of an organisation they are not linked to."
+  },
+  "server.download_key.gone_title": {
+    "text": "Private key already delivered",
+    "context": "Error page: title (h1) when the private key of the access certificate was already downloaded (single use)."
+  },
+  "server.download_key.gone_detail": {
+    "text": "A private key is downloaded once. If you saved it at the first download, it is in the downloads of your browser: the server keeps no copy.",
+    "context": "Error page: detail under the title when the private key of the access certificate was already downloaded (single use)."
+  },
+  "server.download_key.gone": {
+    "text": "Private key not found or already purged from the server (single-use download).",
+    "context": "Plain-text error page (HTTP 410) when the private key of the access certificate was already downloaded (single use) or never stored."
+  },
+  "server.download_key.decrypt_error": {
+    "text": "The stored private key could not be decrypted.",
+    "context": "Plain-text error page (HTTP 500) when the stored private key cannot be decrypted. The technical cause is logged, not shown."
+  },
+  "server.download_key.cert_not_found": {
+    "text": "X.509 certificate not found",
+    "context": "Plain-text error page (HTTP 500) when the access certificate (WRPAC) of the key to download is missing."
+  },
+  "server.download_key.cert_parse_error": {
+    "text": "The access certificate could not be read.",
+    "context": "Plain-text error page (HTTP 500) when the access certificate (WRPAC) cannot be read. The technical cause is logged, not shown."
+  },
+  "server.download_key.p12_error": {
+    "text": "The PKCS#12 file could not be generated.",
+    "context": "Plain-text error page (HTTP 500) when the PKCS#12 (.p12) file cannot be generated. The technical cause is logged, not shown."
+  },
+  "server.download_key.pkcs8_error": {
+    "text": "The key could not be encoded as PKCS#8.",
+    "context": "Plain-text error page (HTTP 500) when the key cannot be encoded in PKCS#8 (PEM). The technical cause is logged, not shown."
+  },
+  "server.download_key.jwk_error": {
+    "text": "The key could not be encoded as a JWK.",
+    "context": "Plain-text error page (HTTP 500) when the key cannot be encoded as a JWK. The technical cause is logged, not shown."
+  },
+  "server.download_key.unsupported_format": {
+    "text": "Unsupported format (use p12, pem or jwk)",
+    "context": "Plain-text error page (HTTP 400) when the requested key format is not supported. The format codes p12, pem and jwk are not translated."
+  },
+  "server.download_key.password_required": {
+    "text": "A password of at least 12 characters is required to protect the .p12 file",
+    "context": "Plain-text error page (HTTP 400) when the private key is requested in PKCS#12 format without a password, or with one that is too short. The extension .p12 is not translated."
+  },
+  "server.download_key.lost": {
+    "text": "The private key could not be delivered and is no longer stored. Ask for a new certificate.",
+    "context": "Plain-text error page (HTTP 500) when the single delivery of the private key failed after the stored key was taken and it could not be put back: trying again cannot work."
+  },
+  "server.download_key.delivery_error": {
+    "text": "The private key could not be delivered. Please try again.",
+    "context": "Plain-text error page (HTTP 500) when the server could not complete the single delivery of the private key."
+  },
+  "server.download.wrprc_not_found": {
+    "text": "WRPRC JWS not found",
+    "context": "Plain-text error page (HTTP 404) when the registration certificate (WRPRC) to download does not exist."
+  },
+  "server.download.wrpac_not_found": {
+    "text": "WRPAC certificate not found",
+    "context": "Plain-text error page (HTTP 404) when the access certificate (WRPAC) to download does not exist."
+  },
+  "server.download.wrpac_chain_not_found": {
+    "text": "WRPAC chain not found",
+    "context": "Plain-text error page (HTTP 404) when the certificate chain of the access certificate (WRPAC) does not exist."
+  },
+  "server.declarant.mandate_file_type": {
+    "text": "File type not allowed for the power of attorney (only PDF, PNG, JPEG are accepted)",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the uploaded power of attorney file has another type."
+  },
+  "server.declarant.mandate_file_name": {
+    "text": "The name of the power of attorney file contains a control character, a line break or an invisible formatting character: rename the file and send it again",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the name of the uploaded power of attorney file contains a control character, a line break, or an invisible or bidirectional formatting character."
+  },
+  "server.declarant.mandate_file_size": {
+    "text": "Power of attorney file too large (max 10 MB)",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the uploaded power of attorney file is too large."
+  },
+  "server.declarant.access_denied_title": {
+    "text": "Access denied",
+    "context": "Error page: title (h1) when the user is not linked to the organisation of the action."
+  },
+  "server.declarant.not_linked": {
+    "text": "You are not linked to this organisation and cannot submit changes on its behalf.",
+    "context": "Error page: message (HTTP 403) when a declarant submits a request for an organisation their account is not linked to."
+  },
+  "server.declarant.settings_access_denied": {
+    "text": "You do not have access to this organisation's settings.",
+    "context": "Error page: message (HTTP 403) when a declarant opens the domain names of an organisation their account is not linked to."
+  },
+  "server.declarant.org_detail": {
+    "text": "Organisation: {1}",
+    "context": "Error page: detail line; {1} = identifier of the organisation (e.g. FR-SIREN-123456789)."
+  },
+  "server.declarant.org_status_detail": {
+    "text": "Organisation: {1} (status {2})",
+    "context": "Error page: detail line; {1} = identifier of the organisation, {2} = its status code (e.g. SUSPENDED)."
+  },
+  "server.declarant.org_not_found_title": {
+    "text": "Organisation not found",
+    "context": "Error page: title (h1) when the organisation of the action does not exist."
+  },
+  "server.declarant.org_not_found": {
+    "text": "The specified organisation does not exist in the register.",
+    "context": "Error page: message (HTTP 404) when the organisation of the action does not exist."
+  },
+  "server.declarant.no_service_title": {
+    "text": "No active service",
+    "context": "Error page: title (h1) when the organisation has no service."
+  },
+  "server.declarant.no_service": {
+    "text": "This organisation has no declared service.",
+    "context": "Error page: message (HTTP 400) when the organisation has no service whose domain names could be changed."
+  },
+  "server.declarant.org_inactive_title": {
+    "text": "Organisation not active",
+    "context": "Error page: title (h1) when the organisation is suspended or cancelled."
+  },
+  "server.declarant.org_inactive_submit": {
+    "text": "The registration of this organisation is suspended or cancelled: no request can be submitted on its behalf. While it is suspended, only its cancellation remains possible, from “My certificates”.",
+    "context": "Error page: message (HTTP 409) when a request is submitted for a suspended or cancelled organisation; « My certificates » is the name of the declarant's certificates page."
+  },
+  "server.declarant.org_inactive_domains": {
+    "text": "The registration of this organisation is suspended or cancelled: its domain names cannot be changed.",
+    "context": "Error page: message (HTTP 409) when the domain names of a suspended or cancelled organisation are changed."
+  },
+  "server.declarant.identifier_type_required": {
+    "text": "choose the type of identifier",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when no identifier type was sent."
+  },
+  "server.declarant.identifier_type_unknown": {
+    "text": "the type of identifier is not one of those offered",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the identifier type sent is not in the list of the page."
+  },
+  "server.declarant.identifier_prefixed": {
+    "text": "the identifier value must not be prefixed with the full identifier (e.g. FR-SIREN-...): enter only the number {1}",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the identifier entered starts with the full register prefix; {1} = identifier type (e.g. SIREN). The example FR-SIREN-... is not translated."
+  },
+  "server.declarant.org_exists_title": {
+    "text": "Organisation already registered",
+    "context": "Error page: title (h1) when a new registration is requested for an organisation already in the register."
+  },
+  "server.declarant.org_exists": {
+    "text": "This organisation is already registered. Changes are made from the organisation's portal by a linked account.",
+    "context": "Error page: message (HTTP 409) when a new registration is requested for an organisation already in the register."
+  },
+  "server.declarant.identifier_detail": {
+    "text": "Identifier: {1}",
+    "context": "Error page: detail line; {1} = identifier of the organisation (e.g. FR-SIREN-123456789)."
+  },
+  "server.declarant.request_detail": {
+    "text": "Request: {1}",
+    "context": "Error page: detail line; {1} = identifier of the request already under review."
+  },
+  "server.declarant.request_in_progress_title": {
+    "text": "Request already in progress",
+    "context": "Error page: title (h1) when a request is already under review for the organisation."
+  },
+  "server.declarant.request_in_progress": {
+    "text": "A registration request is already under review for this identifier.",
+    "context": "Error page: message (HTTP 409) when a registration request is already under review for the identifier entered."
+  },
+  "server.declarant.identity_request_in_progress": {
+    "text": "A change of the identity, entitlements or domain names of this organisation is already under review. Wait for its decision before submitting another one; intended uses can still be added or changed.",
+    "context": "Error page: message (HTTP 409) when a second change of identity, entitlements or domain names is submitted while one is under review."
+  },
+  "server.declarant.too_many_open_requests_title": {
+    "text": "Too many requests in progress",
+    "context": "Error page: title (h1) when an account has reached the limit of open registration requests."
+  },
+  "server.declarant.too_many_refused_submissions": {
+    "text": "This account has had {1} submissions refused by the automatic checks in the last hour. Correct the declaration and wait before sending it again.",
+    "context": "Error page: message (HTTP 429) when an account has had too many submissions refused by the automatic checks within an hour; {1} = the limit."
+  },
+  "server.declarant.too_many_applied_changes_account": {
+    "text": "This account has made too many changes that apply at once in the last 24 hours. Try again later; a change that needs a review is not affected.",
+    "context": "Error page: message (HTTP 429) when an account has reached the daily limit of changes that are applied without review."
+  },
+  "server.declarant.too_many_applied_changes_organisation": {
+    "text": "Too many changes that apply at once were made to this organisation in the last 24 hours. Try again later; a change that needs a review is not affected.",
+    "context": "Error page: message (HTTP 429) when an organisation has reached the daily limit of changes that are applied without review."
+  },
+  "server.declarant.too_many_open_requests": {
+    "text": "This account has {1} registration requests in progress. Wait for a decision before filing another.",
+    "context": "Error page: message (HTTP 429) when an account has reached the limit of open registration requests; {1} = the limit."
+  },
+  "server.declarant.entitlements_missing_form": {
+    "text": "Missing required field: the service entitlements are missing from the change form",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when a change request for a registered organisation has no entitlement."
+  },
+  "server.declarant.entitlements_missing": {
+    "text": "At least one entitlement must be selected",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when no entitlement is selected."
+  },
+  "server.declarant.entitlement_unknown": {
+    "text": "Unknown entitlement: {1}",
+    "context": "Registration request wizard: plain-text error (HTTP 400) for an entitlement code that does not exist; {1} = entitlement code."
+  },
+  "server.declarant.provided_attestations_missing": {
+    "text": "an attestation provider must declare at least one provided attestation",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when an attestation provider declares no provided attestation."
+  },
+  "server.declarant.provided_attestations_missing_form": {
+    "text": "Missing required field: the provided attestations (provided_attestation_*) of the issuer service are missing from the change form",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when a change request for an issuer service has no provided attestation. The field code provided_attestation_* is not translated."
+  },
+  "server.declarant.attributes_missing": {
+    "text": "A service provider (Service_Provider) must declare at least one requested attribute",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when a service provider requests no attribute. Service_Provider is an entitlement code (not translated)."
+  },
+  "server.declarant.purpose_missing": {
+    "text": "A service provider (Service_Provider) must provide an intended purpose",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when a service provider gives no purpose. Service_Provider is an entitlement code (not translated)."
+  },
+  "server.declarant.claim_path_invalid": {
+    "text": "Invalid claim path: {1}",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when an attribute path does not fit the attestation format; {1} = technical detail (in English)."
+  },
+  "server.declarant.mandate_ref_missing": {
+    "text": "Missing required field: reference of the power of attorney (mandate_ref) required to register a new entity",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the reference of the power of attorney is missing. The field code mandate_ref is not translated."
+  },
+  "server.declarant.dpa_phone_invalid": {
+    "text": "Invalid supervisory authority phone number format (international E.164 format required, e.g. +33199002222)",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the phone number of the data protection supervisory authority is not in E.164 format; the example number is not translated."
+  },
+  "server.declarant.dpa_email_invalid": {
+    "text": "Invalid supervisory authority e-mail address",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the e-mail address of the data protection supervisory authority is invalid."
+  },
+  "server.declarant.commitment_accuracy": {
+    "text": "Missing commitment: you must confirm that the information provided is accurate and request its registration (confirm_accuracy)",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the accuracy commitment box is not ticked. The field code confirm_accuracy is not translated."
+  },
+  "server.declarant.commitment_no_other": {
+    "text": "Missing commitment: the declaration that the organisation has no active registration in another Member State (no_other_registration) is required to register a new entity",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the 'no other registration' commitment box is not ticked. The field code no_other_registration is not translated."
+  },
+  "server.declarant.submission_error": {
+    "text": "The request could not be submitted.",
+    "context": "Registration request wizard: plain-text error (HTTP 500) when the request cannot be built. The technical cause is logged, not shown."
+  },
+  "server.declarant.saving_applied_error": {
+    "text": "The part of the request that applies at once could not be saved.",
+    "context": "Registration request wizard: plain-text error (HTTP 500) when the immediately applied part of the request cannot be saved. The technical cause is logged, not shown."
+  },
+  "server.declarant.application_failed_title": {
+    "text": "Request application failed",
+    "context": "Error page: title (h1) when the immediate application of a request fails."
+  },
+  "server.declarant.application_failed": {
+    "text": "An error occurred while automatically applying your request. The request was automatically rejected and the register was not changed.",
+    "context": "Error page: message (HTTP 500) when the immediate application of a request fails."
+  },
+  "server.declarant.saving_error": {
+    "text": "The request could not be saved.",
+    "context": "Registration request wizard: plain-text error (HTTP 500) when the request cannot be saved. The technical cause is logged, not shown."
+  },
+  "server.declarant.input_not_storable": {
+    "text": "The request was not saved: a text of the form cannot be stored (it holds a control character) or the declaration is not in a form that can be read again. Check the texts and try again.",
+    "context": "Registration request wizard: plain-text error (HTTP 400) when the storage refuses the content of the request. The technical cause is logged, not shown."
+  },
+  "server.declarant.attachment_error": {
+    "text": "The supporting file that came with your request could not be saved, so nothing was filed. Try again; if it happens again, contact the registrar.",
+    "context": "Registration request wizard: plain-text error (HTTP 500) when the uploaded supporting file (the mandate) cannot be stored. The request is not kept. The technical cause is logged, not shown."
+  },
+  "server.declarant.saving_request_error": {
+    "text": "The request could not be saved.",
+    "context": "Domain names page: plain-text error (HTTP 500) when the domain change request cannot be saved. The technical cause is logged, not shown."
+  },
+  "server.declarant.lifecycle_forbidden": {
+    "text": "Forbidden: only an account linked to the organisation can request its suspension or cancellation (operators use the operator space)",
+    "context": "Declarant's certificates page: plain-text error (HTTP 403) when a suspension or cancellation is requested by an account not linked to the organisation."
+  },
+  "server.declarant.action_unavailable_title": {
+    "text": "Action not available",
+    "context": "Error page: title (h1) when a suspension or cancellation is not allowed for the current status."
+  },
+  "server.declarant.action_unavailable": {
+    "text": "This action is not available for the current status of the registration: a suspension applies to a registered organisation, a cancellation to a registered or suspended one, and a cancelled registration is final.",
+    "context": "Error page: message (HTTP 409) when a suspension or cancellation is not allowed for the current status."
+  },
+  "server.declarant.abandon_forbidden": {
+    "text": "Access denied: only the declarant who submitted the request can abandon it",
+    "context": "Request detail page: plain-text error (HTTP 403) when an account other than the submitter abandons a request."
+  },
+  "server.appeal.default": {
+    "text": "Under Article 4(3)(f) of Implementing Regulation (EU) 2025/848, any decision to refuse, suspend or cancel may be challenged through an administrative or judicial appeal before the competent authority (demo text).",
+    "context": "Means of appeal shown on the registration policy, the request wizard and the request pages, and recorded with decisions, when the deployment does not configure its own text (policy.recoursText). Legal text: keep the article reference."
+  },
+  "server.operator.forbidden": {
+    "text": "Access forbidden: this section is strictly reserved for registrar operators (403)",
+    "context": "Plain-text error page (HTTP 403) when a declarant opens a page of the operator space."
+  },
+  "server.operator.requests_read_error": {
+    "text": "Error reading requests",
+    "context": "Plain-text error (HTTP 500) when the requests cannot be read: operator work queue, declarant home, form of a change; also the line of the debug page when its list of requests is incomplete."
+  },
+  "server.operator.own_request_review": {
+    "text": "Separation of duties: an operator cannot review their own request",
+    "context": "Plain-text error page (HTTP 403) when an operator opens the review of a request they submitted themselves."
+  },
+  "server.operator.own_request_decide": {
+    "text": "Separation of duties: an operator cannot decide on their own request",
+    "context": "Plain-text error page (HTTP 403) when an operator decides on a request they submitted themselves."
+  },
+  "server.operator.already_processed": {
+    "text": "This request has already been processed or is no longer under review",
+    "context": "Plain-text error page (HTTP 409) when a decision is posted on a request that is no longer under review."
+  },
+  "server.operator.version_conflict_blocking": {
+    "text": "Blocking version conflict: the WRP has been changed since the request was created",
+    "context": "Plain-text error page (HTTP 400) when a request is accepted although the wallet-relying party changed after it was created."
+  },
+  "server.operator.criterion_missing": {
+    "text": "Mandatory verification criterion not validated: {1}",
+    "context": "Plain-text error page (HTTP 400) when a required box of the operator's verification checklist is not ticked; {1} = technical code of the criterion (e.g. check_entitlements)."
+  },
+  "server.operator.criterion_missing_all": {
+    "text": "Mandatory verification criterion not validated: {1} (all 7 criteria are required)",
+    "context": "Plain-text error page (HTTP 400) when a required box of the full verification checklist is not ticked; {1} = technical code of the criterion (e.g. check_legal_name)."
+  },
+  "server.operator.criterion_annex3": {
+    "text": "Mandatory verification criterion not validated: check_annex3_status (Annex III trust status required)",
+    "context": "Plain-text error page (HTTP 400) when the Annex III trust status box is not ticked. The code check_annex3_status is not translated."
+  },
+  "server.operator.domains_unvalidated": {
+    "text": "Cannot accept the request: the following domains have not been validated (DNS check or manual exemption required): {1}",
+    "context": "Plain-text error page (HTTP 400) when a request is accepted while some domain names are not validated; {1} = comma-separated list of domain names."
+  },
+  "server.operator.processed_concurrently": {
+    "text": "This request has already been processed by another operator or process.",
+    "context": "Plain-text error page (HTTP 409) when two operators accept the same request at the same time."
+  },
+  "server.operator.request_stale": {
+    "text": "The record of the organisation changed after this request was prepared, so it cannot be accepted as it is. Bring the request up to date with the button at the top of the page, or refuse it.",
+    "context": "Plain-text error page (HTTP 409) when an operator accepts a request and the registered content changed since the request was prepared."
+  },
+  "server.operator.request_changed": {
+    "text": "The request was modified while it was being applied. Reload the page and decide again.",
+    "context": "Plain-text error page (HTTP 409) when the stored request changed while an operator's acceptance was being applied."
+  },
+  "server.operator.wrp_not_active": {
+    "text": "The WRP is suspended or cancelled: the request cannot be applied. Lift the suspension first (lifecycle action on the WRP page).",
+    "context": "Plain-text error page (HTTP 409) when a request is accepted for a suspended or cancelled wallet-relying party."
+  },
+  "server.operator.apply_error": {
+    "text": "The request could not be applied.",
+    "context": "Plain-text error page (HTTP 500) when an accepted request cannot be applied. The technical cause is logged, not shown."
+  },
+  "server.operator.accepted": {
+    "text": "Request accepted.",
+    "context": "Operator review page: success banner after the request was accepted, when the register holds no record of what the application issued."
+  },
+  "server.operator.accepted_issued_both": {
+    "text": "Request accepted. The access certificate and the registration certificates were issued.",
+    "context": "Operator review page: success banner after an acceptance that, according to the record of the application, issued an access certificate and registration certificates."
+  },
+  "server.operator.accepted_issued_wrpac": {
+    "text": "Request accepted. A new access certificate was issued.",
+    "context": "Operator review page: success banner after an acceptance that, according to the record of the application, issued an access certificate only."
+  },
+  "server.operator.accepted_issued_wrprc": {
+    "text": "Request accepted. The registration certificates were issued.",
+    "context": "Operator review page: success banner after an acceptance that, according to the record of the application, issued registration certificates only."
+  },
+  "server.operator.accepted_nothing_measure": {
+    "text": "Request accepted and recorded. No certificate was issued: a measure of an operator withholds the certificate until it is lifted.",
+    "context": "Operator review page: success banner after an acceptance confirmed under an operator measure that issued no certificate."
+  },
+  "server.operator.accepted_nothing": {
+    "text": "Request accepted and recorded. No certificate was issued: the change calls for none.",
+    "context": "Operator review page: success banner after an acceptance that issued no certificate and was not confirmed under a measure."
+  },
+  "server.operator.supplement_required": {
+    "text": "The message to the declarant requesting additional documents is mandatory",
+    "context": "Plain-text error page (HTTP 400) when additional information is requested without a message."
+  },
+  "server.operator.supplement_sent": {
+    "text": "Request for additional documents sent to the declarant.",
+    "context": "Operator review page: success banner after additional information was requested from the declarant."
+  },
+  "server.operator.refusal_reason_required": {
+    "text": "A detailed reason for the refusal is mandatory",
+    "context": "Plain-text error page (HTTP 400) when a request is refused without a reason."
+  },
+  "server.operator.accept_with_text": {
+    "text": "An acceptance cannot carry a refusal reason or a request for documents. Clear the text, or choose the matching button.",
+    "context": "Plain-text error page (HTTP 400) when the acceptance of a request is sent together with a refusal reason or a request for documents."
+  },
+  "server.operator.mandate_audit_error": {
+    "text": "The download cannot be recorded in the audit log, so the document is not sent.",
+    "context": "Plain-text error page (HTTP 500) when an operator opens the power of attorney of a request and the audit row cannot be written. The document is personal data and is not sent without the row."
+  },
+  "server.operator.refused": {
+    "text": "Refusal decision recorded. The notice to the declarant is queued for delivery.",
+    "context": "Operator review page: success banner after the request was refused."
+  },
+  "server.operator.refused_no_address": {
+    "text": "Refusal decision recorded. No notice was queued: the account that filed the request has no e-mail address.",
+    "context": "Operator review page: success banner after a request was refused when no notice could be queued because the account that filed the request has no e-mail address."
+  },
+  "server.operator.refused_no_notifier": {
+    "text": "Refusal decision recorded. No notice was queued: no mail notifier is configured.",
+    "context": "Operator review page: success banner after a request was refused when no notice could be queued because the deployment has no mail notifier."
+  },
+  "server.operator.refused_not_queued": {
+    "text": "Refusal decision recorded. The notice to the declarant could not be queued: the server log gives the reason.",
+    "context": "Operator review page: success banner after a request was refused when the notice to the declarant could not be queued (an error of the outbox)."
+  },
+  "server.operator.closed": {
+    "text": "Request closed as abandoned. The notice to the declarant is queued for delivery.",
+    "context": "Operator review page: success banner after an operator closed a request as abandoned."
+  },
+  "server.operator.closed_no_address": {
+    "text": "Request closed as abandoned. No notice was queued: the account that filed the request has no e-mail address.",
+    "context": "Operator review page: success banner after a request was closed as abandoned when no notice could be queued because the account that filed the request has no e-mail address."
+  },
+  "server.operator.closed_no_notifier": {
+    "text": "Request closed as abandoned. No notice was queued: no mail notifier is configured.",
+    "context": "Operator review page: success banner after a request was closed as abandoned when no notice could be queued because the deployment has no mail notifier."
+  },
+  "server.operator.closed_not_queued": {
+    "text": "Request closed as abandoned. The notice to the declarant could not be queued: the server log gives the reason.",
+    "context": "Operator review page: success banner after a request was closed as abandoned when the notice to the declarant could not be queued (an error of the outbox)."
+  },
+  "server.operator.override_comment_required": {
+    "text": "A justification reason / comment is mandatory for a manual domain name exemption",
+    "context": "Plain-text error page (HTTP 400) when an operator exempts a domain name from the DNS check without a justification."
+  },
+  "server.operator.domain_not_in_request": {
+    "text": "Domain {1} not found in the request",
+    "context": "Plain-text error page (HTTP 400) when the domain name to exempt is not part of the request; {1} = domain name."
+  },
+  "server.operator.domains_locked": {
+    "text": "Changing domains is not allowed on a request that has already been processed",
+    "context": "Plain-text error page (HTTP 409) when an operator changes the domain names of a request that is no longer open."
+  },
+  "server.operator.service_not_in_request": {
+    "text": "Service not found in the request",
+    "context": "Plain-text error page (HTTP 400) when the service whose domain names are changed is not part of the request."
+  },
+  "server.declarant.domains_org_required": {
+    "text": "Say which organisation the domain names are for.",
+    "context": "Plain-text error page (HTTP 400) when a declarant whose account is linked to several organisations submits the domain names form without naming the organisation."
+  },
+  "server.operator.service_not_in_org": {
+    "text": "Service not found for this organisation",
+    "context": "Plain-text error page (HTTP 400) when the service whose domain names are changed does not belong to the organisation."
+  },
+  "server.operator.create_request_error": {
+    "text": "The request could not be created.",
+    "context": "Plain-text error page (HTTP 500) when the request created by an operator's domain change cannot be saved. The technical cause is logged, not shown."
+  },
+  "server.operator.cert_id_required": {
+    "text": "Certificate identifier (cert_id) required",
+    "context": "Plain-text error page (HTTP 400) when a certificate revocation is posted without the certificate identifier. The field code cert_id is not translated."
+  },
+  "server.operator.revoke_error": {
+    "text": "The certificate could not be revoked.",
+    "context": "Plain-text error page (HTTP 500) when a certificate revocation fails. The technical cause is logged, not shown."
+  },
+  "server.operator.revoke_cert_not_found": {
+    "text": "Certificate not found for this organisation.",
+    "context": "Plain-text error page (HTTP 404) when an operator revokes a certificate that does not belong to the organisation of the page, or an organisation that does not exist. Nothing is changed."
+  },
+  "server.operator.revoke_cert_already_revoked": {
+    "text": "This certificate is already revoked.",
+    "context": "Plain-text error page (HTTP 409) when an operator revokes a certificate that is already revoked."
+  },
+  "server.operator.revoke_reason_required": {
+    "text": "A reason code and a reason text are required to revoke a certificate",
+    "context": "Plain-text error page (HTTP 400) when a certificate is revoked without a reason code from the list or without a reason text."
+  },
+  "server.operator.cert_revoked": {
+    "text": "Certificate revoked.",
+    "context": "Operator WRP page: success banner after a certificate was revoked."
+  },
+  "server.operator.cert_revoked_publication_pending": {
+    "text": "Certificate withdrawn. The published lists could not be updated just now. The registrar tries again at every periodic check, within {1} min at most, until it succeeds; until then the revocation list and the status list may still show the certificate as valid. The delay holds when the registrar signs the revocation list itself; with a remote signer it does not sign that list, and an access certificate appears on it only when the signer issues a new one. Do not withdraw it again.",
+    "context": "Operator WRP page: success banner after a certificate was withdrawn but the revocation list or status list could not be published; the periodic job publishes them at its next check. {1} = interval of that check, in minutes (a setting of the registrar), written before the abbreviation min."
+  },
+  "server.operator.lifecycle_done_publication_pending": {
+    "text": "Status change recorded. The certificates are revoked, but the published lists could not be updated just now. The registrar tries again at every periodic check, within {1} min at most, until it succeeds; until then the revocation list and the status list may still show the certificates as valid. The delay holds when the registrar signs the revocation list itself; with a remote signer it does not sign that list, and an access certificate appears on it only when the signer issues a new one. The notices to the organisation and to the certificate providers are queued for delivery.",
+    "context": "Operator WRP page: success banner after a suspension or a cancellation whose certificates are revoked but whose lists could not be published; the periodic job publishes them at its next check. {1} = interval of that check, in minutes (a setting of the registrar), written before the abbreviation min."
+  },
+  "server.operator.lifecycle_done_no_notice_publication_pending": {
+    "text": "Status change recorded. The certificates are revoked, but the published lists could not be updated just now. The registrar tries again at every periodic check, within {1} min at most, until it succeeds; until then the revocation list and the status list may still show the certificates as valid. The delay holds when the registrar signs the revocation list itself; with a remote signer it does not sign that list, and an access certificate appears on it only when the signer issues a new one. No notice was queued: no mail notifier is configured.",
+    "context": "Operator WRP page: success banner after a suspension or a cancellation whose certificates are revoked but whose lists could not be published, when no notice could be queued because the deployment has no mail notifier. {1} = interval of the periodic check, in minutes, written before the abbreviation min."
+  },
+  "server.declarant.lifecycle_publication_pending": {
+    "text": "The change of status is recorded and the certificates of the organisation are revoked, but the published lists could not be updated just now. The registrar tries again at every periodic check, within {1} min at most, until it succeeds; until then the revocation list and the status list may still show the certificates as valid. The delay holds when the registrar signs the revocation list itself; with a remote signer it does not sign that list, and an access certificate appears on it only when the signer issues a new one.",
+    "context": "Declarant's certificates page: success banner after the organisation suspended or cancelled itself, when the lists could not be published; the periodic job publishes them at its next check. {1} = interval of that check, in minutes, written before the abbreviation min."
+  },
+  "server.operator.origin_required": {
+    "text": "The origin of the decision is mandatory (CONTROL_BODY, WRP_SELF, or OPERATOR_INITIATIVE)",
+    "context": "Plain-text error page (HTTP 400) when a lifecycle decision is posted without its origin. The origin codes are not translated."
+  },
+  "server.operator.origin_invalid": {
+    "text": "The origin of the decision is not one of those the page offers.",
+    "context": "Plain-text error page (HTTP 400) when a lifecycle decision is posted with an origin that is not known."
+  },
+  "server.operator.control_ref_required": {
+    "text": "The reference of the supervisory body's decision is mandatory",
+    "context": "Plain-text error page (HTTP 400) when a decision ordered by the supervisory body (eIDAS) is posted without its reference."
+  },
+  "server.operator.control_ref_too_long": {
+    "text": "The reference of the supervisory body is too long: 256 characters at most.",
+    "context": "Plain-text error page (HTTP 400) when the reference of the supervisory body exceeds 256 characters."
+  },
+  "server.operator.proportionality_required": {
+    "text": "The proportionality assessment (art. 9(4)) is mandatory for a Registrar-initiated action (impact, severity, costs required)",
+    "context": "Plain-text error page (HTTP 400) when a suspension or cancellation on the registrar's own initiative is posted without the proportionality assessment (Implementing Regulation (EU) 2025/848, art. 9(4))."
+  },
+  "server.operator.lifecycle_reason_required": {
+    "text": "A detailed reason for the decision is mandatory",
+    "context": "Plain-text error page (HTTP 400) when a lifecycle decision is posted without a reason."
+  },
+  "server.operator.lifecycle_not_allowed": {
+    "text": "This action does not apply to an organisation whose status is {1}: a suspension applies to a registered organisation, a lifting of the suspension to a suspended one, a cancellation to a registered or suspended one, and a cancellation is final.",
+    "context": "Plain-text error page (HTTP 409) when an operator posts a lifecycle action that the current status does not allow; {1} = status code of the organisation (e.g. CANCELLED)."
+  },
+  "server.operator.lifecycle_done": {
+    "text": "Status change recorded. The notices to the organisation and to the certificate providers are queued for delivery.",
+    "context": "Operator WRP page: success banner after a suspension, reinstatement or cancellation."
+  },
+  "server.operator.lifecycle_done_no_notice": {
+    "text": "Status change recorded. No notice was queued: no mail notifier is configured.",
+    "context": "Operator WRP page: success banner after a suspension, reinstatement or cancellation when no notice could be queued because the deployment has no mail notifier."
+  },
+  "server.operator.wrps_read_error": {
+    "text": "Error reading WRPs",
+    "context": "Operator monitoring page: plain-text error (HTTP 500) when the wallet-relying parties cannot be read."
+  },
+  "server.instruction.version_conflict": {
+    "text": "Content conflict: the registered content of WRP {1} (version {2}) changed after this request was built on version {3}. You can rebase the request on the current record; its identity changes are carried over and checked again.",
+    "context": "Operator review page: conflict warning (followed by a sentence of the page); {1} = identifier of the WRP, {2} = current version number, {3} = version number the request was built on."
+  },
+  "server.instruction.diff_legal_name": {
+    "text": "Official name",
+    "context": "Operator review page, comparison table (registered vs proposed): row label (official name of the WRP (Annex I, point 1)).",
+    "max": 16
+  },
+  "server.instruction.diff_trade_name": {
+    "text": "User-friendly name",
+    "context": "Operator review page, comparison table: row label (user-friendly name of the WRP (Annex I, point 2: a trade name or a service name)); short form.",
+    "max": 39
+  },
+  "server.instruction.diff_country": {
+    "text": "Country of establishment",
+    "context": "Operator review page, comparison table: row label.",
+    "max": 39
+  },
+  "server.instruction.diff_psb": {
+    "text": "Public sector body (PSB)",
+    "context": "Operator review page, comparison table: row label (values: yes / no).",
+    "max": 39
+  },
+  "server.instruction.diff_url": {
+    "text": "Organisation URL",
+    "context": "Operator review page, comparison table: row label.",
+    "max": 26
+  },
+  "server.instruction.diff_address": {
+    "text": "Official postal address",
+    "context": "Operator review page, comparison table: row label.",
+    "max": 37
+  },
+  "server.instruction.diff_legal_rep": {
+    "text": "Legal representative",
+    "context": "Operator review page, comparison table: row label.",
+    "max": 32
+  },
+  "server.instruction.diff_dpa": {
+    "text": "Supervisory authority (DPA)",
+    "context": "Operator review page, comparison table: row label (data protection supervisory authority).",
+    "max": 44
+  },
+  "server.instruction.diff_dns": {
+    "text": "Domain names (SAN WRPAC)",
+    "context": "Operator review page, comparison table: row label (domain names written in the access certificate).",
+    "max": 39
+  },
+  "server.decision.reason_with_appeals": {
+    "text": "{1}\n\nMeans and deadlines for appeal:\n{2}",
+    "context": "Refusal reason recorded with the decision, shown in the request history and sent by e-mail, in the notification language of the deployment; {1} = reason written by the operator, {2} = means of appeal."
+  },
+  "server.decision.accepted_issued_both": {
+    "text": "Issued by this decision: the access certificate and the registration certificates.",
+    "context": "Sentence added to the message of the notice of an acceptance (e-mail to the declarant), in the notification language, when the record of the application says that an access certificate and registration certificates were issued."
+  },
+  "server.decision.accepted_issued_wrpac": {
+    "text": "Issued by this decision: a new access certificate.",
+    "context": "Sentence added to the message of the notice of an acceptance (e-mail to the declarant), in the notification language, when the record of the application says that only an access certificate was issued."
+  },
+  "server.decision.accepted_issued_wrprc": {
+    "text": "Issued by this decision: the registration certificates.",
+    "context": "Sentence added to the message of the notice of an acceptance (e-mail to the declarant), in the notification language, when the record of the application says that only registration certificates were issued."
+  },
+  "server.decision.accepted_nothing_measure": {
+    "text": "No certificate was issued by this decision: a measure of an operator withholds the certificate until it is lifted.",
+    "context": "Sentence added to the message of the notice of an acceptance (e-mail to the declarant), in the notification language, when the acceptance was confirmed under an operator measure and issued no certificate."
+  },
+  "server.decision.accepted_nothing": {
+    "text": "No certificate was issued by this decision: the change calls for none.",
+    "context": "Sentence added to the message of the notice of an acceptance (e-mail to the declarant), in the notification language, when the acceptance issued no certificate and was not confirmed under a measure."
+  },
+  "server.mandate.rep_not_specified": {
+    "text": "Not specified",
+    "context": "Electronic power of attorney statement (operator, when no power of attorney file was uploaded): shown when the name of the representative is missing."
+  },
+  "server.mandate.rep_role_default": {
+    "text": "Legal representative",
+    "context": "Electronic power of attorney statement: role shown when the role of the representative is missing."
+  },
+  "server.mandate.page_title": {
+    "text": "Power of attorney: statement of the declarant",
+    "context": "Electronic power of attorney statement: browser tab title (<title>)."
+  },
+  "server.mandate.heading": {
+    "text": "Power of attorney, as stated by the declarant",
+    "context": "Electronic power of attorney statement: heading (h2)."
+  },
+  "server.mandate.org_label": {
+    "text": "Mandating organisation",
+    "context": "Electronic power of attorney statement: field label (shown in capitals)."
+  },
+  "server.mandate.rep_label": {
+    "text": "Authorised representative",
+    "context": "Electronic power of attorney statement: field label (shown in capitals)."
+  },
+  "server.mandate.submitted_label": {
+    "text": "Submitted by",
+    "context": "Electronic power of attorney statement: field label (shown in capitals)."
+  },
+  "server.mandate.submitted_value": {
+    "text": "{1} on {2}",
+    "context": "Electronic power of attorney statement: value of « Submitted by »; {1} = user name of the submitter, {2} = date and time (dd/mm/yyyy hh:mm:ss UTC)."
+  },
+  "server.mandate.reference_label": {
+    "text": "Reference given by the declarant",
+    "context": "Power of attorney statement: field label (shown in capitals); the value is the free text the declarant typed in the mandate reference field."
+  },
+  "server.mandate.no_document": {
+    "text": "No power of attorney document is attached. The registrar has not verified any power of attorney or any signature: this page only repeats what the declarant stated.",
+    "context": "Power of attorney statement (operator, when no file was uploaded): note at the bottom of the page. It must never claim that something was verified."
+  },
+  "server.new_request.staff_refused": {
+    "text": "Operators and administrators review requests; they do not file them. Sign in with a declarant account to file a request.",
+    "context": "Error page shown when an operator or administrator opens or submits the registration request wizard, which is reserved to declarants."
+  },
+  "server.operator.abandon_reason_required": {
+    "text": "A reason of 1 to 1,000 characters is mandatory to close a request.",
+    "context": "Plain-text error page (HTTP 400) when an operator closes a request as abandoned without a reason, or with one that is too long."
+  },
+  "server.declarant.reissue_budget_exceeded": {
+    "text": "Too many changes were applied to this organisation in the last 24 hours, and one of your changes already waits for an operator. This change was not recorded. Try again once that one is decided, or withdraw it from its page, or contact the registrar.",
+    "context": "Registration request wizard, error page (HTTP 429) when a change that is normally applied at once cannot be applied because the organisation reached its daily limit of changes applied without review, and a change of the organisation already waits for an operator."
+  },
+  "server.held.reason_limit": {
+    "text": "The organisation reached the daily limit of changes applied without review, which protects the status list of registration certificates.",
+    "context": "Reason why a change waits for an operator (operator queue, record page, review page; declarant's request page): the daily limit of certificates issued without review was reached."
+  },
+  "server.held.reason_conflict": {
+    "text": "The change could not be applied automatically because the record of the organisation was written at the same time.",
+    "context": "Reason why a change waits for an operator (operator queue, record page, review page; declarant's request page): concurrent writes on the record of the organisation."
+  },
+  "server.held.reason_measure": {
+    "text": "An operator withdrew a registration certificate of this organisation: a change that would issue or replace a registration certificate with other content (a new or changed intended use or service, or a change of a field the certificates carry) is reviewed before a certificate is issued.",
+    "context": "Reason why a change waits for an operator (operator queue, record page, review page; declarant's request page): the change would issue or replace a registration certificate with other content while an operator revoked a registration certificate of the organisation and has not lifted the measure."
+  },
+  "server.declarant.held_under_measure": {
+    "text": "This change would issue or replace a registration certificate with other content for an organisation for which the registrar withdrew a registration certificate, so it must be reviewed by an operator, and one of your changes already waits for an operator. This change was not recorded. Try again once that one is decided, or withdraw it from its page, or contact the registrar.",
+    "context": "Registration request wizard, error page (HTTP 409) when a change that needs the review of an operator because of an operator measure cannot be held for review because a change of the organisation already waits for an operator."
+  },
+  "server.held.reason_other": {
+    "text": "The change needs the review of an operator before it is applied.",
+    "context": "Reason why a change waits for an operator when the cause is not one the portal knows by name."
+  },
+  "server.operator.assignee_invalid": {
+    "text": "The assignee must be an active operator or administrator account, other than the person who filed the request.",
+    "context": "Plain-text error page (HTTP 400) when an operator assigns a request to an account that does not exist, is not active staff, filed the request, or whose name is too long."
+  },
+  "server.operator.comment_too_long": {
+    "text": "The text is too long: 4,000 characters at most.",
+    "context": "Plain-text error page (HTTP 400) when an operator's comment, refusal reason, supplement request or override reason exceeds 4,000 characters."
+  },
+  "server.operator.comment_invalid_characters": {
+    "text": "The text contains a control character, which is not accepted. Line breaks are allowed.",
+    "context": "Plain-text error page (HTTP 400) when a comment, refusal reason, supplement request or answer contains a control character other than a line break or a tab (for example a NUL character sent by a script)."
+  },
+  "server.operator.comment_invisible_characters": {
+    "text": "The text contains an invisible or text-direction character (for example a zero-width space or a right-to-left mark), which is not accepted. Remove it and send the text again. Line breaks are allowed.",
+    "context": "Plain-text error page (HTTP 400) when a comment, refusal reason, request for documents or answer contains a bidirectional or invisible formatting character (Unicode category Cf: for example U+202E, U+200B, U+FEFF, or the zero-width joiner)."
+  },
+  "server.operator.line_invalid_characters": {
+    "text": "The text contains a control character, a line break or an invisible formatting character, which is not accepted. Write it on one line.",
+    "context": "Plain-text error page (HTTP 400) when a field that holds one line (a reference, a short reason such as the reason to revoke a certificate, to lift a measure, to close a request or to acknowledge a notice) contains a control character, a line break, or an invisible or bidirectional formatting character (for example a right-to-left override)."
+  },
+  "server.operator.hold_reason_too_long": {
+    "text": "The reason is too long: 1,000 characters at most.",
+    "context": "Plain-text error page (HTTP 400) when the reason to revoke a certificate or to lift the measure on a certificate exceeds 1,000 characters."
+  },
+  "server.declarant.domains_staff_refused": {
+    "text": "Operators and administrators review requests; they do not file them. Sign in with a declarant account to change the domain names of an organisation, or use the organisation page of the operator area.",
+    "context": "Error page (HTTP 403) when an operator or administrator opens or submits the domain names page, which is reserved to declarants."
+  },
+  "server.declarant.domains_unchanged": {
+    "text": "These domain names are already the registered ones: there is nothing to change.",
+    "context": "Error page (HTTP 409) when a domain-name change would not change anything."
+  },
+  "server.declarant.respond_forbidden": {
+    "text": "Only the declarants of the organisation answer a request for more information.",
+    "context": "Plain-text error page (HTTP 403) when an operator or administrator answers a request for more information in the declarant's place."
+  },
+  "server.declarant.respond_invalid": {
+    "text": "Write an answer of 1 to 4,000 characters.",
+    "context": "Plain-text error page (HTTP 400) when the answer to a request for more information is empty or too long."
+  },
+  "server.declarant.respond_not_awaited": {
+    "text": "This request is no longer waiting for an answer: it was withdrawn or closed.",
+    "context": "Plain-text error page (HTTP 409) when the declarant answers a request that is no longer in the 'information required' state."
+  },
+  "server.api.json_required": {
+    "text": "The request body must be declared as application/json",
+    "context": "JSON error (HTTP 415) of /api/catalog/validate when the request does not have the application/json content type."
+  },
+  "server.operator.rebased": {
+    "text": "The request was rebased on the current record",
+    "context": "Operator review page: success message after a request is rebased on the current registered record."
+  },
+  "server.operator.rebase_nothing": {
+    "text": "The request holds no identity change to carry over; abandon it instead",
+    "context": "Plain-text error page (HTTP 409) when a rebase finds nothing to carry onto the current record."
+  },
+  "server.operator.rebase_base_unavailable": {
+    "text": "The version this request was built on is no longer available; abandon it and ask for a new one",
+    "context": "Plain-text error page (HTTP 409) when a rebase cannot read the registered version the request was built on."
+  },
+  "server.operator.rebase_conflict": {
+    "text": "The same field was changed in the register and in the request; abandon the request and ask for a new one",
+    "context": "Plain-text error page (HTTP 409) when a rebase finds the request and the register changed the same field differently."
+  },
+  "server.operator.rebase_invalid": {
+    "text": "The rebased request does not pass the checks: {1}",
+    "context": "Plain-text error page (HTTP 409) when the request, once rebased, fails the validation checks; {1} = the failed checks."
+  },
+  "server.declarant.application_conflict": {
+    "text": "The record of your organisation was changed at the same time and your change could not be applied. It was not recorded: reload the page and try again.",
+    "context": "Registration request wizard, error page (HTTP 409) when a change that is normally applied at once could not be written because of concurrent changes, and cannot wait for an operator."
+  },
+  "server.operator.hold_lifted": {
+    "text": "The revocation was lifted and a new certificate was issued",
+    "context": "Operator record of a relying party (WRP): success message after the revocation an operator imposed on a certificate was lifted."
+  },
+  "server.operator.hold_lifted_several": {
+    "text": "The revocation was lifted and {1} new certificates were issued",
+    "context": "Operator record of a relying party (WRP): success message after the revocation an operator imposed was lifted and several certificates were issued (one for each intermediary); {1} = number of certificates issued."
+  },
+  "server.operator.hold_lifted_nothing_issued": {
+    "text": "The revocation was lifted. No certificate was issued: the record no longer calls for one, or a valid one already covers it",
+    "context": "Operator record of a relying party (WRP): success message after the revocation an operator imposed was lifted and nothing had to be issued."
+  },
+  "server.operator.hold_lifted_access": {
+    "text": "The revocation was lifted and a new access certificate was issued. Its private key waits for the declarant, who can download it only once.",
+    "context": "Operator record of a relying party (WRP): success message after the revocation an operator imposed on an access certificate was lifted and a new access certificate was issued, with no registration certificate."
+  },
+  "server.operator.hold_lifted_access_and_registration": {
+    "text": "The revocation was lifted. A new access certificate and registration certificates ({1}) were issued. The private key of the access certificate waits for the declarant, who can download it only once.",
+    "context": "Operator record of a relying party (WRP): success message after the revocation an operator imposed on an access certificate was lifted and a new access certificate and registration certificates were issued; {1} = number of registration certificates issued."
+  },
+  "server.operator.hold_reason_required": {
+    "text": "A reason is required to lift the revocation",
+    "context": "Plain-text error page (HTTP 400) when the revocation of a certificate is lifted without a reason."
+  },
+  "server.operator.hold_digest_required": {
+    "text": "The content that was shown is missing: reload the page and lift the revocation from it",
+    "context": "Plain-text error page (HTTP 400) when the revocation of a registration certificate is lifted without the digest of the content that was shown."
+  },
+  "server.operator.hold_content_changed": {
+    "text": "The content to be signed changed since the page was shown. Nothing was issued and the revocation stays: reload the page and read the content again",
+    "context": "Plain-text error page (HTTP 409) when the content a lift would sign is not the content the operator was shown; nothing was issued and the revocation stays."
+  },
+  "server.operator.hold_measures_changed": {
+    "text": "The measures on this use changed since the page was shown. Nothing was issued and the revocation stays: reload the page and read the measures again",
+    "context": "Plain-text error page (HTTP 409) when a lift is refused because another operator took or lifted a measure on the same use after the page was shown, while the content to be signed is the one that was shown; nothing was issued and the revocation stays."
+  },
+  "server.operator.hold_lift_no_access_certificate": {
+    "text": "The revocation was not lifted: the organisation has no valid access certificate, so no registration certificate can be signed. A new access certificate must be issued first",
+    "context": "Plain-text error page (HTTP 409) when a lift is refused because the organisation has no valid access certificate; the revocation stays."
+  },
+  "server.operator.hold_lift_not_registered": {
+    "text": "The revocation was not lifted: the organisation is suspended or cancelled. Lift the suspension first, then lift the revocation on the content shown at that time",
+    "context": "Plain-text error page (HTTP 409) when a lift is refused because the organisation is suspended or cancelled; the revocation stays."
+  },
+  "server.operator.hold_lift_failed": {
+    "text": "The revocation was not lifted: the certificate could not be issued. Nothing was changed; try again",
+    "context": "Plain-text error page (HTTP 500) when the certificate to be issued in place of a revoked one could not be issued; nothing was written and the revocation stays."
+  },
+  "server.operator.hold_unavailable": {
+    "text": "The issuance service is not available",
+    "context": "Plain-text error page (HTTP 503) when the issuance service is not configured."
+  },
+  "server.operator.hold_none": {
+    "text": "This certificate is not held by an operator revocation",
+    "context": "Plain-text error page (HTTP 409) when the revocation of a certificate is lifted although no operator revocation holds it."
+  },
+  "server.operator.hold_error": {
+    "text": "The revocation could not be lifted",
+    "context": "Plain-text error page (HTTP 500) when lifting the revocation of a certificate fails."
+  },
+  "server.operator.identifier_taken": {
+    "text": "Another organisation of the register already has one of the identifiers of this request: it cannot be accepted",
+    "context": "Plain-text error page (HTTP 409) when a request is accepted although another organisation of the register has one of its identifiers."
+  },
+  "server.operator.resume_content_changed": {
+    "text": "An operator withdrew a registration certificate of this organisation, and the resumption would issue a registration certificate with content that differs from the one it had: nothing was issued. Lift the measure on the withdrawn certificate first.",
+    "context": "Plain-text error page (HTTP 409) when an operator lifts a suspension while a registration certificate of the organisation is under an operator measure and a certificate would be issued with other content than before."
+  },
+  "server.operator.certificate_on_hold": {
+    "text": "An operator revoked the access certificate of this organisation: lift the revocation on the record page first",
+    "context": "Plain-text error page (HTTP 409) when a request is applied or a suspension lifted while the access certificate is held by an operator revocation."
+  },
+  "server.operator.notice_not_found": {
+    "text": "No undelivered legal notice has this identifier (it may have been delivered, acknowledged or sent again).",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 404."
+  },
+  "server.operator.notice_org_not_found": {
+    "text": "The organisation of this notice is not in the register.",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 404."
+  },
+  "server.operator.notice_pending": {
+    "text": "This notice is still being retried: it cannot be sent again. Acknowledge it or wait.",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 409."
+  },
+  "server.operator.notice_no_address": {
+    "text": "There is no valid e-mail address to send this notice to. Correct the address in the register (or the provider address of the registrar) first.",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 400."
+  },
+  "server.operator.notice_reason_required": {
+    "text": "A reason is required to acknowledge a notice.",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 400, acknowledgement without a reason."
+  },
+  "server.operator.notice_reason_too_long": {
+    "text": "The reason is too long (at most {1} characters).",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 400; {1} = maximum length."
+  },
+  "server.operator.notice_error": {
+    "text": "The action on the notice could not be done. Nothing was changed; try again, and check the application log if it persists.",
+    "context": "Plain-text error page for the operator actions on an undelivered legal notice: HTTP 500."
+  },
+  "server.held.reason_certificate_measure": {
+    "text": "An operator revoked the access certificate of this organisation: an operator must lift the measure before a change is applied.",
+    "context": "Reason why a change waits for an operator (operator queue, record page, review page; declarant's request page): the access certificate of the organisation was revoked by an operator and the measure is not lifted."
+  },
+  "server.declarant.held_certificate_measure": {
+    "text": "An operator revoked the access certificate of this organisation, so this change must be reviewed by an operator, and one of your changes already waits for an operator. This change was not recorded. Try again once that one is decided, or withdraw it from its page, or contact the registrar.",
+    "context": "Registration request wizard, error page (HTTP 409) when a change cannot be held for review because a change of the organisation already waits for an operator, the access certificate having been revoked by an operator."
+  },
+  "server.operator.measure_unconfirmed": {
+    "text": "The acceptance would issue or replace a certificate under an operator measure ({1}). Read the measure on the review page and confirm each such use, then accept again. Nothing was issued.",
+    "context": "Plain-text error page (HTTP 409) when an operator accepts a request that would issue or replace a registration certificate while an operator measure is in force, without confirming it; {1} = service and intended use."
+  },
+  "server.operator.request_ref_required": {
+    "text": "The reference of the organisation's request is mandatory when the origin of the decision is the organisation",
+    "context": "Plain-text error page (HTTP 400) when an operator records a suspension or a cancellation asked for by the organisation without the reference of its request."
+  },
+  "server.declarant.access_certificate_other_identifier": {
+    "text": "This change was not applied and nothing was recorded: the access certificate of this organisation does not carry the organisation identifier under which it is registered, so no registration certificate can be signed under it. Contact the registrar: a change of the organisation that an operator accepts issues a new access certificate.",
+    "context": "Registration request wizard, error page (HTTP 409) when a change applied without review cannot be signed because the access certificate of the organisation does not carry the organisation identifier of its record."
+  }
+}

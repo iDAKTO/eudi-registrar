@@ -1,0 +1,217 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "content"}}
+<div class="container py-4">
+  <nav aria-label="{{T .Lang "admin.common.breadcrumb_aria"}}" class="breadcrumb">
+    <ol>
+      <li><a href="/declarant?lang={{.Lang}}">{{T .Lang "common.nav_home"}}</a></li>
+      <li>/</li>
+      <li aria-current="page">{{T .Lang "admin.accounts.breadcrumb"}}</li>
+    </ol>
+  </nav>
+
+  <div class="grid-row grid-row--middle mb-4">
+    <div class="col-12 col-md-8">
+      <h1 style="font-size:26px; margin:0 0 8px; color:var(--idk-navy, #00057B);">{{T .Lang "admin.accounts.page_title"}}</h1>
+      <p class="lead text-muted mb-0">
+        {{T .Lang "admin.accounts.lead"}}
+      </p>
+    </div>
+    <div class="col-12 col-md-4 text-right">
+      <button type="button" class="idk-btn idk-btn--primary" data-modal-open="invite-modal">
+        {{T .Lang "theme.topbar.invite"}}
+      </button>
+    </div>
+  </div>
+
+  {{if .SuccessMessage}}
+  <div class="card p-3 mb-4" role="status" style="background:#F0FDF4; border-left:4px solid #16A34A; color:#166534;">
+    <strong>{{T .Lang "admin.common.success_label"}}</strong> {{.SuccessMessage}}
+  </div>
+  {{end}}
+
+  {{if .ErrorMessage}}
+  <div class="card p-3 mb-4" role="alert" style="background:#FEF2F2; border-left:4px solid #DC2626; color:#991B1B;">
+    <strong>{{T .Lang "admin.common.error_label"}}</strong> {{.ErrorMessage}}
+  </div>
+  {{end}}
+
+  <div class="table-container" tabindex="0" role="region" aria-label="{{T .Lang "admin.accounts.table_aria"}}">
+    <table class="table table--sticky-action" style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th scope="col">{{T .Lang "admin.accounts.col_user"}}</th>
+          <th scope="col">{{T .Lang "admin.accounts.col_email"}}</th>
+          <th scope="col">{{T .Lang "admin.accounts.col_role"}}</th>
+          <th scope="col">{{T .Lang "admin.accounts.col_status"}}</th>
+          <th scope="col">{{T .Lang "admin.accounts.col_wrps"}}</th>
+          <th scope="col">{{T .Lang "admin.accounts.col_providers"}}</th>
+          <th scope="col" style="text-align:right;">{{T .Lang "admin.accounts.col_actions"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Users}}
+        <tr>
+          <td>
+            <strong style="color:var(--idk-navy, #00057B);">{{.Username}}</strong>
+            {{if .DisplayName}}<br><small class="text-muted">{{.DisplayName}}</small>{{end}}
+          </td>
+          <td><code>{{.Email}}</code></td>
+          <td>
+            {{if eq .Role "admin"}}
+              <span class="idk-badge idk-badge--warning" style="background:#FEE2E2; color:#991B1B; font-weight:700;">{{T $.Lang "admin.role.admin"}}</span>
+            {{else if eq .Role "operator"}}
+              <span class="idk-badge idk-badge--info" style="background:#DBEAFE; color:#1E40AF; font-weight:700;">{{T $.Lang "admin.role.operator"}}</span>
+            {{else}}
+              <span class="idk-badge" style="background:#F1F5F9; color:#475569; font-weight:600;">{{T $.Lang "admin.role.declarant"}}</span>
+            {{end}}
+          </td>
+          {{/* Actual account state: an empty status means "active". */}}
+          {{$status := .EffectiveStatus}}
+          <td>
+            {{if eq $status "active"}}
+              <span class="idk-badge idk-badge--success">{{T $.Lang "common.user_status.active"}}</span>
+            {{else if eq $status "invited"}}
+              <span class="idk-badge idk-badge--warning">{{T $.Lang "common.user_status.invited"}}</span>
+            {{else}}
+              <span class="idk-badge idk-badge--danger">{{T $.Lang "common.user_status.disabled"}}</span>
+            {{end}}
+          </td>
+          <td>
+            {{if .WRPIdentifiers}}
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                {{range .WRPIdentifiers}}
+                  <span style="display:inline-block; padding:2px 8px; font-size:11px; font-family:monospace; background:#E2E8F0; border-radius:4px; color:#1E293B;">{{.}}</span>
+                {{end}}
+              </div>
+            {{else}}
+              <span class="text-muted text-sm">{{T $.Lang "admin.accounts.wrps_all"}}</span>
+            {{end}}
+          </td>
+          <td>
+            {{if .AllowedProviders}}
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                {{range .AllowedProviders}}
+                  <span style="display:inline-block; padding:2px 8px; font-size:11px; font-weight:600; background:#EEF2FF; color:#3730A3; border-radius:4px;">{{.}}</span>
+                {{end}}
+              </div>
+            {{else}}
+              <span class="text-muted text-sm">{{T $.Lang "admin.accounts.providers_all"}}</span>
+            {{end}}
+          </td>
+          <td style="text-align:right;">
+            {{if not .ID}}
+              {{/* The accounts of the demonstration mode have no identifier: the forms below could not name them. */}}
+              <span class="text-muted text-sm">{{T $.Lang "admin.accounts.no_actions"}}</span>
+            {{else if eq $status "disabled"}}
+              <form method="POST" action="/admin/accounts/{{.ID}}/reactivate" style="display:inline-block;" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <button type="submit" class="idk-btn idk-btn--secondary idk-btn--sm" title="{{T $.Lang "admin.accounts.reactivate_title"}}">
+                  {{T $.Lang "admin.accounts.reactivate_button"}}
+                </button>
+              </form>
+            {{else}}
+              <form method="POST" action="/admin/accounts/{{.ID}}/reinvite" data-confirm="{{T $.Lang "admin.accounts.reinvite_confirm"}}" style="display:inline-block;" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <button type="submit" class="idk-btn idk-btn--secondary idk-btn--sm" title="{{T $.Lang "admin.accounts.reinvite_title"}}">
+                  {{T $.Lang "admin.accounts.reinvite_button"}}
+                </button>
+              </form>
+              <form method="POST" action="/admin/accounts/{{.ID}}/deactivate" data-confirm="{{T $.Lang "admin.accounts.deactivate_confirm"}}" style="display:inline-block;" data-single-submit>
+                <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+                <button type="submit" class="idk-btn idk-btn--tertiary idk-btn--sm" style="color:#DC2626; border-color:#DC2626;" title="{{T $.Lang "admin.accounts.deactivate_title"}}">
+                  {{T $.Lang "admin.accounts.deactivate_button"}}
+                </button>
+              </form>
+            {{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Invite user modal -->
+<dialog id="invite-modal" style="border:none; border-radius:12px; padding:0; max-width:620px; width:92%; box-shadow:0 20px 40px rgba(0,5,123,0.25);">
+  <div style="padding:28px; background:#fff; font-family:var(--idk-font, 'Poppins', sans-serif);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #E2E8F0; padding-bottom:14px;">
+      <h3 style="font-size:20px; font-weight:700; color:var(--idk-navy, #00057B); margin:0;">
+        {{T .Lang "admin.accounts.invite.title"}}
+      </h3>
+      <button type="button" data-modal-close="invite-modal" style="background:none; border:none; font-size:26px; cursor:pointer; color:#64748B; line-height:1;">&times;</button>
+    </div>
+
+    <p style="font-size:14px; color:#475569; margin:0 0 20px; line-height:1.5;">
+      {{T .Lang "admin.accounts.invite.intro"}}
+    </p>
+
+    <form method="POST" action="/admin/accounts/invite" data-single-submit>
+      <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
+
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-email">
+          {{T .Lang "admin.accounts.invite.email_label"}} <span style="color:#DC2626;">*</span>
+        </label>
+        <input type="email" id="invite-email" name="email" required placeholder="{{T .Lang "admin.accounts.invite.email_placeholder"}}"
+               style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; box-sizing:border-box;">
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-role">
+          {{T .Lang "admin.accounts.invite.role_label"}} <span style="color:#DC2626;">*</span>
+        </label>
+        <select id="invite-role" name="role" required
+                style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; background:#fff; box-sizing:border-box;">
+          <option value="operator">{{T .Lang "admin.accounts.invite.role_operator"}}</option>
+          <option value="admin">{{T .Lang "admin.accounts.invite.role_admin"}}</option>
+          <option value="declarant" selected>{{T .Lang "admin.accounts.invite.role_declarant"}}</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:6px;" for="invite-wrp">
+          {{T .Lang "admin.accounts.invite.wrp_label"}}
+        </label>
+        <input type="text" id="invite-wrp" name="wrp_identifiers" placeholder="{{T .Lang "admin.accounts.invite.wrp_placeholder"}}"
+               style="width:100%; height:44px; padding:0 14px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:14px; font-family:inherit; box-sizing:border-box;">
+        <small style="display:block; font-size:12px; color:#64748B; margin-top:4px;">{{T .Lang "admin.accounts.invite.wrp_hint"}}</small>
+      </div>
+
+      <div id="invite-providers" data-none-selected="{{T .Lang "account.error.provider_required"}}" style="margin-bottom:24px; background:#F8FAFC; padding:16px; border-radius:8px; border:1px solid #E2E8F0;">
+        <span style="display:block; font-size:13px; font-weight:600; color:var(--idk-navy, #00057B); margin-bottom:10px;">
+          {{T .Lang "admin.accounts.invite.providers_label"}} <span style="color:#DC2626;">*</span>
+        </span>
+        <small style="display:block; font-size:12px; color:#64748B; margin:-4px 0 10px;">{{T .Lang "admin.accounts.invite.providers_hint"}}</small>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" name="providers" value="google" style="width:18px; height:18px; accent-color:#00057B;">
+            <span><strong>Google</strong> {{T .Lang "admin.accounts.invite.google_hint"}}</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" name="providers" value="entraid" style="width:18px; height:18px; accent-color:#00057B;">
+            <span><strong>Microsoft Entra ID</strong></span>
+          </label>
+          <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" name="providers" value="keycloak" style="width:18px; height:18px; accent-color:#00057B;">
+            <span><strong>Keycloak</strong></span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:12px; border-top:1px solid #E2E8F0; padding-top:18px;">
+        <button type="button" data-modal-close="invite-modal"
+                class="idk-btn idk-btn--tertiary">
+          {{T .Lang "admin.common.cancel"}}
+        </button>
+        <button type="submit" class="idk-btn idk-btn--primary">
+          {{T .Lang "admin.accounts.invite.submit"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<script src="/static/js/admin-accounts.js" defer></script>
+{{end}}

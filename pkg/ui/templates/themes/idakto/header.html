@@ -1,0 +1,38 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "header"}}
+<header class="idk-header" role="banner">
+  <div class="idk-container">
+    <div class="idk-header__inner">
+      <div style="display:flex; align-items:center;">
+        <a href="/?lang={{.Lang}}" class="idk-header__brand" title="{{T .Lang "theme.header.home_title" (siteTitle .Lang)}}">
+          <img src="/static/idakto/logo-idakto.svg" alt="iDAKTO" class="idk-header__logo">
+          <span class="idk-header__service">{{T .Lang "theme.service_name"}}</span>
+        </a>
+      </div>
+      <nav class="idk-header__nav" role="navigation" aria-label="{{T .Lang "theme.header.nav_aria"}}">
+        <a href="/services?lang={{.Lang}}" class="idk-header__link">{{T .Lang "theme.nav.directory"}}</a>
+        <a href="/trust?lang={{.Lang}}" class="idk-header__link">{{T .Lang "theme.nav.trust"}}</a>
+        <a href="/registration-policy?lang={{.Lang}}" class="idk-header__link">{{T .Lang "theme.nav.policy"}}</a>
+        <a href="/policies/general-access?lang={{.Lang}}" class="idk-header__link">{{T .Lang "theme.nav.general_access"}}</a>
+        {{if .User}}
+          {{if eq .User.Role "operator"}}
+            <a href="/operator?lang={{.Lang}}" class="idk-header__link" style="color:var(--idk-orange); font-weight:700;">{{T .Lang "theme.nav.operator_queue"}}</a>
+          {{else}}
+            <a href="/declarant?lang={{.Lang}}" class="idk-header__link" style="color:var(--idk-orange); font-weight:700;">{{T .Lang "theme.nav.my_portal"}}</a>
+          {{end}}
+          <form method="post" action="/logout?lang={{.Lang}}" style="display:inline; margin:0;">
+            <input type="hidden" name="csrf_token" value="{{csrfToken .}}">
+            <button type="submit" class="idk-btn idk-btn--sm idk-btn--tertiary">{{T .Lang "theme.sign_out"}}</button>
+          </form>
+        {{else}}
+          <a href="/login?lang={{.Lang}}" class="idk-btn idk-btn--sm idk-btn--primary">{{T .Lang "theme.sign_in"}}</a>
+        {{end}}
+        {{template "lang-switch" .}}
+      </nav>
+    </div>
+  </div>
+</header>
+{{end}}

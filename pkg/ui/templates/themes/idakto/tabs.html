@@ -1,0 +1,15 @@
+{{- /*
+  Copyright 2026 iDAKTO SAS. Licensed under the EUFL-1.0-EUPL-1.2 (see LICENSE).
+  SPDX-License-Identifier: LicenseRef-EUFL-1.0-EUPL-1.2
+*/ -}}
+{{define "tabs"}}
+<div class="idk-tabs{{if .Class}} {{.Class}}{{end}}" id="{{.ID}}">
+  <ul class="idk-tabs__list" role="tablist">
+    {{range .Tabs}}
+      <li role="presentation">
+        <button class="idk-tabs__btn{{if .Active}} active{{end}}" id="tab-{{.ID}}" role="tab" aria-selected="{{if .Active}}true{{else}}false{{end}}" aria-controls="panel-{{.ID}}" tabindex="{{if .Active}}0{{else}}-1{{end}}">{{.Label}}</button>
+      </li>
+    {{end}}
+  </ul>
+</div>
+{{end}}
